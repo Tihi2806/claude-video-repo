@@ -1,0 +1,13 @@
+kit/kokoro/
+**/out/
+**/mix/
+*.wav
+*.mp4
+cues.json
+cues_raw.json
+events.json
+align_check.json
+align.txt
+test.jpg
+t*.jpg
+__pycache__/
