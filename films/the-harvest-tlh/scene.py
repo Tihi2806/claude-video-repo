@@ -1,6 +1,6 @@
-"""The Harvest (tax-loss harvesting): fifth film of format standard v1. A copy of scene_the_swap.py (with The Hold's inx helper)
-with the topic changed: wire models, words on labels / stamps / cards / receipt, figures and word keys.
-Stations, camera, positions and timings are The Swap's.
+"""The Harvest v2 (tax-loss harvesting): fifth film, and the first made under the CEO's note of 1.12.2026 ("too alike; same manner, own animations").
+Same style, characters, voice, stepper, receipt and outro as The Swap; its own hook, first frame and station animations
+(falling chart, gain stack, balance, year line, rolling wheel, 30-day timeline, salary sliver). Camera and timings are The Swap's.
 Run from the film folder (cues.json there): python3 scene.py test 30 200 | events | part A B out.mp4  (normally through $KIT/build.sh)"""
 import os, sys; sys.path.insert(0, os.environ.get("KIT", os.path.dirname(os.path.abspath(__file__))))
 from engine import *
@@ -15,12 +15,12 @@ configure(
          ("K", CS("s12"), "glide", dict(z=1750, ty=330)), ("L", CS("s13"), "glide"), ("M", CS("s15"), "whip"), ("N", CS("s16"), "glide"),
          ("O", CS("s17"), "whip"), ("P", CS("s19"), "glide"), ("Q", CS("s20"), "whip")],
     steps=[WF("s7", "one"), WF("s8", "two"), WF("s11", "three")], step_names=["HARVEST", "OFFSET", "REPEAT"], step_from=CS("s6"),
-    coral={"tax", "taxable", "catch", "luck", "loser", "count"},
-    teal={"vault", "harvesting", "harvest", "offset", "cancels", "repeat", "shield", "zero", "forward", "fresh", "vanish", "similar", "delayed"})
+    coral={"tax", "taxable", "catch", "panic", "loser", "count", "worst"},
+    teal={"vault", "harvesting", "harvest", "offset", "cancels", "repeat", "shield", "zero", "forward", "fresh", "vanish", "similar", "delayed", "purpose"})
 CHORDS = list("ABCDCDBAEEBFFGAH")
 
 # ---------------------------------------------------------------- wire models
-def chart(cx, up=True, w=300, h=260, y0=40, z=100, d=26):
+def chart(cx, up=True, w=300, h=260, y0=40, z=100, d=26, prog=1.0):
     """a stock chart on a board with two legs: frame, axes, a zigzag line ending in an arrow (up = winner, down = loser)"""
     x0, x1, yt = cx - w / 2, cx + w / 2, y0 + h
     E = []
@@ -34,10 +34,29 @@ def chart(cx, up=True, w=300, h=260, y0=40, z=100, d=26):
     if not up: Q = [(u, 0.96 - v) for u, v in Q]
     gx0, gx1, gy0, gy1 = ax + 12, x1 - 30, ay + 12, yt - 34
     pts = [(gx0 + (gx1 - gx0) * u, gy0 + (gy1 - gy0) * v, z) for u, v in Q]
+    if prog < 1:   # the line is still being drawn
+        seg = [math.dist(a, b) for a, b in zip(pts[:-1], pts[1:])]; left = sum(seg) * max(0.0, prog)
+        for (a, b), s in zip(zip(pts[:-1], pts[1:]), seg):
+            if left <= 0: break
+            t = min(1.0, left / s); E.append((a, tuple(a[i] + (b[i] - a[i]) * t for i in range(3)))); left -= s
+        return E
     E += poly(pts)
     (ax_, ay_, _), (bx_, by_, _) = pts[-2], pts[-1]; ang = math.atan2(by_ - ay_, bx_ - ax_)
     for s in (2.6, -2.6): E.append(((bx_, by_, z), (bx_ + 32 * math.cos(ang + s), by_ + 32 * math.sin(ang + s), z)))
     return E
+
+def balance(cx, ang, bh=400, arm=230, z=60, drop=150, pr=85):
+    """a balance scale; ang in degrees, positive = left side down. Returns (edges, [(x, y) of the left pan, of the right pan])"""
+    a = math.radians(ang); E = box_edges(cx - 80, cx + 80, 0, 22, z - 55, z + 55) + [((cx, 22, z), (cx, bh, z))]
+    E += poly([(cx - 16, bh - 6, z), (cx, bh + 26, z), (cx + 16, bh - 6, z)], True)
+    ends = [(cx - arm * math.cos(a), bh - arm * math.sin(a)), (cx + arm * math.cos(a), bh + arm * math.sin(a))]
+    E += [((ends[0][0], ends[0][1] + k, z), (ends[1][0], ends[1][1] + k, z)) for k in (0, 12)]
+    pans = []
+    for ex, ey in ends:
+        py = ey - drop; E += ring(ex, py, z, pr, 14)
+        for t in (0.5, 2.6, 4.7): E.append(((ex, ey, z), (ex + pr * math.cos(t), py, z + pr * math.sin(t))))
+        pans.append((ex, py))
+    return E, pans
 
 def fund(cx, w=220, h=200, d=200):
     """the replacement fund: a box with three small bars on its face (a basket of stocks)"""
@@ -124,126 +143,147 @@ def render(f):
     wire = lambda E, col, th=3, a=1.0, off=(0, 0, 0): (draw_edges(L, cam, E, col, th, 0.2 * a, mirror=True, off=off), draw_edges(L, cam, E, col, th, a, off=off))
     post = []
 
-    # ===== A: hook. A winning chart, the gains rolling from the first frame, tax $0
+    # ===== A: hook. A losing stock falling from the first frame, sold on purpose; Mr. Vault is already there
     def _blk():
-        x0 = X["A"]; wire(chart(x0 - 40, True, w=380, h=440, y0=40, z=60), TEAL)
-        fw = WF("s2", "called") - 4
+        x0 = X["A"]; cxh = x0 - 170
+        wire(chart(cxh, False, w=380, h=440, y0=40, z=60, prog=0.12 + 0.88 * lin(f, 0, 34)), WHITE)
+        fon = WF("s1", "on")
         def a_ui():
-            x, y = P([x0 - 40, 640, 0]); a = 1 - lin(f, CS("s3") - 8, CS("s3"))
-            paste(canvas, text_sprite("STOCK GAINS THIS YEAR", 40, 800, WHITE, stroke=3), x, y - 88, alpha=a)
-            paste(canvas, text_sprite(money(roll(0, 1_000_000, f, 0, 36, "a")), 104, 900, TEAL, stroke=6, glow=7), x, y, alpha=a)
-            sx, sy = P([x0 - 40, 250, 100]); stamp(canvas, "SOLD", sx, sy, f, WF("s1", "investors"), color=WHITE, size=66, angle=-8, until=CS("s3") - 6)
-            stamp(canvas, "TAX: $0", 540, 420, f, WF("s1", "tax"), color=TEAL, size=86, angle=-5, until=CS("s2") + 2)
-            label(canvas, "LUCK?", 540, 420, f, WF("s2", "luck"), size=76, color=CORAL, until=WF("s2", "called") - 2)
+            x, y = P([cxh, 640, 0]); x = inx(x, "-$50,000", 104, 900); a = 1 - lin(f, CS("s3") - 8, CS("s3"))
+            paste(canvas, text_sprite("A LOSING STOCK", 40, 800, WHITE, stroke=3), x, y - 88, alpha=a)
+            paste(canvas, text_sprite("-" + money(roll(0, 50_000, f, 0, 36, "a")), 104, 900, CORAL, stroke=6, glow=7), x, y, alpha=a)
+            sx, sy = P([cxh, 250, 100]); stamp(canvas, "SOLD", sx, sy, f, WF("s1", "sell"), color=WHITE, size=66, angle=-8, until=CS("s3") - 6)
+            stamp(canvas, "DEC 31", 540, 420, f, WF("s1", "december"), color=TEAL, size=86, angle=-5, until=WF("s1", "stocks"))
+            stamp(canvas, "ON PURPOSE", 540, 420, f, fon, color=TEAL, size=86, angle=-5, until=CS("s2") + 2)
+            label(canvas, "PANIC?", 540, 420, f, WF("s2", "panic"), size=76, color=CORAL, until=WF("s2", "called") - 2)
             stamp(canvas, "TAX-LOSS HARVESTING", 540, 420, f, WF("s2", "tax"), color=TEAL, size=60, angle=4, until=CS("s4") - 6)
-            st = draw_char(canvas, cam, "vault", [(fw, x0 + 900), (fw + 22, x0 + 340)], f, [(0, "idle"), (CS("s3"), "hat"), (CE("s3") - 4, "idle")])
+            st = draw_char(canvas, cam, "vault", x0 + 330, f, [(0, "think"), (fon, "cheer"), (CS("s2") + 4, "idle"), (CS("s3"), "hat"), (CE("s3") - 4, "idle")])
             if st: label(canvas, "MR. VAULT", min(st["head"][0], 850), st["head"][1] - 20, f, WF("s3", "mister"), size=56, color=TEAL)
         post.append(a_ui)
 
     if near("A"): _blk()
-    # ===== C: Sam sells his winning stock
+    # ===== C: Sam sells his winning stock; the gain stacks up beside him
     def _blk():
         x0 = X["C"]; fs, f5 = WF("s4", "sells"), WF("s4", "fifty")
-        wire(chart(x0 + 220, True), WHITE, a=0.95)
-        stream(L, cam, [x0 + 220, 220, 100], [x0 - 250, 330, 60], f, f5, f5 + 40, 8, TEAL, "coin", lift=240)
+        wire(chart(x0 - 230, True, prog=lin(f, CS("s4") - 6, CS("s4") + 10)), WHITE, a=0.95)
+        n = min(5, int((f - f5) // 5) + 1) if f >= f5 else 0
+        for i in range(5): snd("coin", f5 + 5 * i, "c%d" % i, gain=0.5, pitch=1.0 + 0.06 * i)
+        if n: wire(slabs(x0 + 60, n, w=190, d=120, h=34, gap=8), TEAL, off=(0, 0, 80))
         def c_ui():
-            st = draw_char(canvas, cam, "sam", x0 - 290, f, [(0, "idle"), (fs, "point"), (f5 + 22, "cheer")])
-            if st: label(canvas, "SAM", st["head"][0], st["head"][1] - 10, f, WF("s4", "sam"), size=54)
-            x, y = P([x0 + 220, 350, 100]); label(canvas, "WINNER", inx(x, "WINNER", 48), y, f, WF("s4", "winning"), size=48)
-            x, y = P([x0 + 220, 110, 100]); stamp(canvas, "SOLD", x, y, f, fs, color=WHITE, size=64, angle=-7)
-            x, y = P([x0 - 40, 640, 0]); x = inx(x, "+$50,000", 96, 900, 80, 1000)
+            st = draw_char(canvas, cam, "sam", x0 + 330, f, [(0, "idle"), (fs, "pointL"), (f5 + 22, "cheer")])
+            if st: label(canvas, "SAM", min(st["head"][0], 940), st["head"][1] - 10, f, WF("s4", "sam"), size=54)
+            x, y = P([x0 - 230, 350, 100]); label(canvas, "WINNER", inx(x, "WINNER", 48), y, f, WF("s4", "winning"), size=48)
+            x, y = P([x0 - 230, 130, 100]); stamp(canvas, "SOLD", sinx(x, "SOLD", 64), y, f, fs, color=WHITE, size=64, angle=-7)
+            x, y = P([x0 + 60, 640, 0]); x = inx(x, "+$50,000", 96, 900, 80, 1000)
             big(canvas, "+" + money(roll(0, 50_000, f, f5, 30, "c")), x, y, f, f5, TEAL, 96)
             label(canvas, "GAIN", x, y - 84, f, f5 + 2, size=42)
         post.append(c_ui)
 
     if near("C"): _blk()
-    # ===== D: the tax office takes its share
+    # ===== D: the tax office takes one slab in five
     def _blk():
         x0 = X["D"]; ft, f10 = WF("s5", "take"), WF("s5", "ten")
         wire(bank(x0 + 310), CORAL, a=0.95)
-        stream(L, cam, [x0 - 290, 300, 60], [x0 + 230, 250, 100], f, ft, f10 + 30, 8, CORAL, "coin", lift=260)
+        sx_ = x0 - 110; u = ease((f - ft) / 18)
+        wire(slabs(sx_, 5 if f < ft else 4, w=190, d=120, h=34, gap=8), TEAL, off=(0, 0, 80))
+        if ft <= f < ft + 18:
+            snd("slide", ft, "d", gain=0.6); snd("coin", ft + 18, "d", gain=0.6)
+            ax, ay = sx_ + (x0 + 250 - sx_) * u, 168 + 40 * u + 220 * math.sin(math.pi * u)
+            wire(box_edges(ax - 95, ax + 95, ay, ay + 34, 20, 140), CORAL)
         def d_ui():
-            draw_char(canvas, cam, "sam", x0 - 310, f, [(0, "hold"), (ft, "worry"), (f10 + 16, "sad")])
+            draw_char(canvas, cam, "sam", x0 - 330, f, [(0, "hold"), (ft, "worry"), (f10 + 16, "sad")])
             x, y = P([x0 + 310, 500, 0]); label(canvas, "TAX OFFICE", min(x, 800), y, f, WF("s5", "tax"), size=54, color=CORAL)
             big(canvas, "-" + money(roll(0, 10_000, f, f10, 28, "d")), 470, 470, f, f10, CORAL, 100)
             label(canvas, "AT THE 20% RATE", 470, 560, f, f10 + 12, size=40)
-            sx, sy = P([x0 - 310, 560, 60]); stamp(canvas, "TAXED", max(sx, 250), sy + 40, f, f10 + 22, color=CORAL, size=70)
+            sx, sy = P([x0 - 330, 560, 60]); stamp(canvas, "TAXED", max(sx, 250), sy + 40, f, f10 + 22, color=CORAL, size=70)
         post.append(d_ui)
 
     if near("D"): _blk()
-    # ===== E: Mr. Vault sells a winner too, but never alone
+    # ===== E: Mr. Vault sells a winner too, but never alone: a loser rises beside it
     def _blk():
-        x0 = X["E"]; fs, fnv = WF("s6", "sells"), WF("s6", "never")
-        wire(chart(x0 + 270, True, w=300, h=300), TEAL)
-        if f >= fs + 6: draw_edges(L, cam, slabs(x0 - 20, 6, w=120, d=80, h=14, gap=6), TEAL, 3, lin(f, fs + 6, fs + 14), off=(0, 0, 140))
+        x0 = X["E"]; fs, fwn, fnv = WF("s6", "sells"), WF("s6", "winner"), WF("s6", "never")
+        wire(chart(x0 - 20, True, w=260, h=280), TEAL)
+        if f >= fnv - 2: snd("rise", fnv, "e", gain=0.5, dur=0.45); wire(grow(chart(x0 + 320, False, w=260, h=280), ease((f - fnv + 2) / 12)), WHITE)
         def e_ui():
-            draw_char(canvas, cam, "vault", x0 - 340, f, [(0, "idle"), (fs, "point"), (fnv, "shrug")])
-            x, y = P([x0 + 270, 190, 100]); stamp(canvas, "SOLD", x, y, f, fs, color=TEAL, size=64, angle=-7)
-            x, y = P([x0 - 20, 6 * 20 + 60, 140]); label(canvas, "THE GAIN", x, y - 44, f, fs + 12, size=44)
-            if f >= fnv: snd("lock", fnv, "e"); lock_icon(canvas, x, y + 4, 1.5 * out_back((f - fnv) / 7), WHITE)
+            draw_char(canvas, cam, "vault", x0 - 380, f, [(0, "idle"), (fs, "point"), (fnv, "shrug")])
+            x, y = P([x0 - 20, 150, 100]); stamp(canvas, "SOLD", x, y, f, fs, color=TEAL, size=60, angle=-7)
+            x, y = P([x0 - 20, 372, 100]); label(canvas, "WINNER", inx(x, "WINNER", 44), y, f, fwn, size=44, color=TEAL)
+            x, y = P([x0 + 320, 372, 100]); label(canvas, "LOSER", inx(x, "LOSER", 44), y, f, fnv + 10, size=44)
             stamp(canvas, "NEVER ALONE", 540, 430, f, fnv, color=TEAL, size=84, angle=-5)
         post.append(e_ui)
 
     if near("E"): _blk()
-    # ===== F: step 1, harvest. He sells a loser; the money goes into a similar fund
+    # ===== F: step 1, harvest. The loser is sold; the money flies over into a similar fund
     def _blk():
         x0 = X["F"]; fm, fls, fby = WF("s7", "sells"), WF("s7", "loser"), WF("s7", "buys")
-        wire(fund(x0 + 120), WHITE, a=0.95)
-        stream(L, cam, [x0 - 560, 280, 60], [x0 + 120, 215, 0], f, fm, fby + 26, 12, TEAL, "bill", lift=280, dur=26)
+        wire(chart(x0 - 330, False, w=260, h=280), WHITE, a=0.95)
+        wire(fund(x0 + 330), TEAL if f >= fby else WHITE, a=0.95)
+        stream(L, cam, [x0 - 330, 250, 100], [x0 + 330, 215, 0], f, fls + 4, fby + 32, 12, TEAL, "bill", lift=380, dur=26)
         def f_ui():
-            x, y = P([x0 + 120, 330, 0]); label(canvas, "SIMILAR FUND", inx(x, "SIMILAR FUND", 58), y - 30, f, fby, size=58)
-            label(canvas, "NOT THE SAME STOCK", min(max(x, 330), 750), y + 24, f, fby + 8, size=34, wght=700, glow=0)
-            lx, ly = P([x0 + 120, 100, 100])
-            if f >= fby + 12: snd("lock", fby + 12, "f"); lock_icon(canvas, lx, ly, 1.6 * out_back((f - fby - 12) / 7), WHITE)
-            st = draw_char(canvas, cam, "vault", x0 - 330, f, [(0, "think"), (fls, "shrug"), (fby, "point")])
-            if st: stamp(canvas, "SOLD AT A LOSS", sinx(st["head"][0], "SOLD AT A LOSS", 50, lo=90), st["head"][1] - 40, f, fls, color=CORAL, size=50, angle=5)
+            draw_char(canvas, cam, "vault", x0 - 90, f, [(0, "think"), (fm, "pointL"), (fby, "point")], z=-60)
+            x, y = P([x0 - 330, 372, 100]); label(canvas, "LOSER", inx(x, "LOSER", 44), y, f, CS("s7") + 4, size=44, until=fls - 2)
+            label(canvas, "AT A LOSS", inx(x, "AT A LOSS", 44), y, f, fls + 6, size=44, color=CORAL)
+            x, y = P([x0 - 330, 150, 100]); stamp(canvas, "SOLD", sinx(x, "SOLD", 60), y, f, fls, color=CORAL, size=60, angle=-7)
+            x, y = P([x0 + 330, 330, 0]); label(canvas, "SIMILAR FUND", inx(x, "SIMILAR FUND", 44), y - 30, f, fby, size=44)
+            label(canvas, "NOT THE SAME STOCK", inx(x, "NOT THE SAME STOCK", 34, 700), y + 24, f, fby + 8, size=34, wght=700, glow=0)
         post.append(f_ui)
 
     if near("F"): _blk()
-    # ===== G: step 2, offset. The $50,000 loss cancels his gain
+    # ===== G: step 2, offset. A balance: the $50,000 loss lands opposite the gain and the beam levels
     def _blk():
         x0 = X["G"]; f50, fcn = WF("s8", "fifty"), WF("s8", "cancels")
-        wire(chart(x0 + 290, False, w=300, h=300), TEAL if f >= fcn else WHITE)
+        land = f50 + 8; ang = 14 * (1 - out_back((f - land) / 16)) if f >= land else 14
+        E, pans = balance(x0 + 190, ang, arm=220); wire(E, WHITE)
+        (lx, ly), (rx, ry) = pans
+        wire(box_edges(lx - 50, lx + 50, ly, ly + 80, 20, 100), TEAL)
+        if f >= f50:
+            snd("fall", f50, "g", gain=0.6); snd("coin", land, "g", gain=0.6)
+            dy = 320 * (1 - ease((f - f50) / 8)); wire(box_edges(rx - 50, rx + 50, ry + dy, ry + 80 + dy, 20, 100), WHITE)
         def g_ui():
-            d = roll(0, 50_000, f, f50, 34, "g")
-            big(canvas, money(d), 540, 440, f, f50 - 4, TEAL, 110)
-            if f >= f50 - 4: bar(canvas, 540, 540, 640, 30, d / 50_000, TEAL)
-            label(canvas, "LOSS, HARVESTED", 540, 606, f, WF("s8", "loss"), size=40, wght=700)
-            x, y = P([x0 + 290, 470, 100]); stamp(canvas, "OFFSET", sinx(min(x, 820), "OFFSET", 58), y, f, fcn, color=TEAL, size=58, angle=6)
-            draw_char(canvas, cam, "vault", x0 - 340, f, [(0, "think"), (fcn, "point")])
+            x, y = P([lx, ly + 215, 60]); label(canvas, "+$50,000", inx(x, "+$50,000", 50), y, f, CS("s8") + 4, size=50, color=TEAL)
+            x, y = P([rx, ry + 215, 60]); label(canvas, "-$50,000", inx(x, "-$50,000", 50), y, f, land, size=50)
+            stamp(canvas, "CANCELS OUT", 540, 430, f, fcn, color=TEAL, size=84, angle=-5)
+            draw_char(canvas, cam, "vault", x0 - 300, f, [(0, "think"), (fcn, "point")])
         post.append(g_ui)
 
     if near("G"): _blk()
-    # ===== H: his taxable gain drops to zero this year
+    # ===== H: the balance is level; his taxable gain counts down to zero
     def _blk():
         x0 = X["H"]; f1, fz = WF("s9", "taxable"), WF("s9", "zero")
-        wire(chart(x0 + 290, False, w=300, h=300), TEAL)
-        stream(L, cam, [x0 + 290, 230, 100], [x0 - 340, 330, 60], f, fz - 10, fz + 26, 8, TEAL, "bill", lift=300, dur=24)
+        E, pans = balance(x0 + 190, 1.5 * math.sin(f / 9), arm=220); wire(E, WHITE)
+        (lx, ly), (rx, ry) = pans
+        wire(box_edges(lx - 50, lx + 50, ly, ly + 80, 20, 100), TEAL); wire(box_edges(rx - 50, rx + 50, ry, ry + 80, 20, 100), WHITE)
         def h_ui():
             d = roll(50_000, 0, f, f1, max(20, fz - f1 - 4), "h")
             big(canvas, money(d), 540, 440, f, CS("s9") - 2, TEAL, 110)
             bar(canvas, 540, 540, 640, 30, d / 50_000, TEAL)
             label(canvas, "TAXABLE GAIN", 540, 606, f, WF("s9", "gain"), size=40, wght=700)
-            x, y = P([x0 + 290, 470, 100]); stamp(canvas, "TAX: $0", sinx(min(x, 810), "TAX: $0", 62), y, f, fz, color=TEAL, size=62, angle=-6)
-            draw_char(canvas, cam, "vault", x0 - 340, f, [(0, "point"), (fz, "cheer")])
+            for (px_, py_), t, c in (((lx, ly), "+$50,000", TEAL), ((rx, ry), "-$50,000", WHITE)):
+                x, y = P([px_, py_ + 215, 60]); paste(canvas, text_sprite(t, 50, 800, c, stroke=5, glow=5), inx(x, t, 50), y)
+            x, y = P([x0 + 190, 140, 60]); stamp(canvas, "TAX: $0", sinx(x, "TAX: $0", 62), y, f, fz, color=TEAL, size=62, angle=-6)
+            draw_char(canvas, cam, "vault", x0 - 250, f, [(0, "point"), (fz, "cheer")])
         post.append(h_ui)
 
     if near("H"): _blk()
-    # ===== I: the new fund starts lower, so the tax is pushed to later
+    # ===== I: the new fund starts lower, so the tax bill hops over the year line into "later"
     def _blk():
-        x0 = X["I"]; fst, ftx, fd = WF("s10", "starts"), WF("s10", "tax"), WF("s10", "pushed")
-        wire(fund(x0 - 380), TEAL, a=0.6)
-        E = [((x0 - 150 + i * 60, 4, 160), (x0 - 120 + i * 60, 4, 160)) for i in range(14)]; draw_edges(L, cam, E, WHITE, 3, 0.7)
+        x0 = X["I"]; fst, flw, ftx, fd = WF("s10", "starts"), WF("s10", "lower"), WF("s10", "tax"), WF("s10", "pushed")
+        wire(fund(x0 - 400), TEAL, a=0.6); gx = x0 + 290
+        draw_edges(L, cam, [((gx, 4, -220 + i * 60), (gx, 4, -190 + i * 60)) for i in range(7)], WHITE, 3, 0.8)
         def i_ui():
-            u = ease((f - fst) / max(1, fd - fst + 6)); x, y = P([x0 + 130 + 260 * u, 250, 160]); x = min(x, 830)
+            x, y = P([x0 - 400, 270, 0]); label(canvas, "STARTS LOWER", inx(x, "STARTS LOWER", 34), y, f, flw, size=34)
+            x, y = P([x0 + 120, 0, 60]); label(canvas, "THIS YEAR", x, y + 60, f, CS("s10") + 6, size=40)
+            x, y = P([x0 + 480, 0, 60]); label(canvas, "LATER", inx(x, "LATER", 40), y + 60, f, fd + 8, size=40, color=TEAL)
+            u = ease((f - fd) / 14); x, y = P([x0 + 170 + 280 * u, 250 + 170 * math.sin(math.pi * u), 160]); x = min(x, 830)
+            if f >= fd: snd("slide", fd, "i", gain=0.6)
             if f >= fst - 6: paste(canvas, card((("TAX ON THE GAIN", 40, 800, CORAL), ("$10,000", 64, 900, CORAL)), CORAL), x, y, scale=out_back((f - fst + 6) / 7), angle=-4 + 8 * u)
             stamp(canvas, "DELAYED", 540, 430, f, fd, color=TEAL, size=92, angle=-5)
-            label(canvas, "UNTIL HE SELLS THE FUND", 540, 545, f, fd + 8, size=44)
-            draw_char(canvas, cam, "vault", x0 - 130, f, [(0, "idle"), (ftx, "point"), (fd, "wave")], z=-40)
+            label(canvas, "UNTIL HE SELLS THE FUND", 540, 545, f, fd + 10, size=44)
+            draw_char(canvas, cam, "vault", x0 - 110, f, [(0, "idle"), (ftx, "point"), (fd, "wave")], z=-40)
         post.append(i_ui)
 
     if near("I"): _blk()
-    # ===== J + K: step 3, repeat. Dip -> loss -> shield, and unused losses roll forward
+    # ===== J + K: step 3, repeat. Dip -> loss -> shield; then the unused loss rolls forward through the years
     def _blk():
         x0 = X["J"]; fh, fb, ft = WF("s11", "dip"), WF("s11", "loss"), WF("s11", "shield")
         bx = (x0 - 560, x0 - 60, x0 + 500)
@@ -252,17 +292,20 @@ def render(f):
         if f >= ft - 2: snd("rise", ft, "jt", gain=0.6, dur=0.55); wire(grow(shield(bx[2]), ease((f - ft + 2) / 16)), TEAL)
         stream(L, cam, [bx[0], 300, 0], [bx[1], 440, 0], f, fb - 10, fb + 14, 4, TEAL, "bill", lift=200, dur=16)
         stream(L, cam, [bx[1], 440, 0], [bx[2], 700, 0], f, ft - 10, ft + 16, 4, TEAL, "bill", lift=200, dur=18)
-        k1, k2 = WF("s12", "roll"), WF("s12", "year")
+        k0, k1, kend = CS("s12") - 8, WF("s12", "roll"), CE("s12") - 4
+        yx = (x0 - 300, x0 + 130, x0 + 560); uu = ease(lin(f, k1, kend)); wx = yx[0] + (yx[2] - yx[0]) * uu; R = 100
+        if f >= k0:
+            snd("slide", k1, "k", gain=0.6); r = R * out_back((f - k0) / 7); rot = -(wx - yx[0]) / R
+            Ew = poly([(wx + r * math.cos(t), r + r * math.sin(t), 230) for t in np.linspace(0, 2 * math.pi, 25)])
+            Ew += [((wx, r, 230), (wx + r * math.cos(rot + k * math.pi / 3), r + r * math.sin(rot + k * math.pi / 3), 230)) for k in range(6)]
+            wire(Ew, TEAL)
         def j_ui():
             for i, (nm, at, hh) in enumerate((("DIP", fh, 340), ("LOSS", fb + 8, 440), ("SHIELD", ft + 10, 680))):
                 x, y = P([bx[i], hh, 0]); label(canvas, nm, inx(x, nm, 46), y, f, at, size=46, until=CS("s12") - 2 if i == 0 else None)
-            if f >= CS("s12") - 8:
-                u1, u2 = ease((f - k1) / 12), ease((f - k2) / 14)
-                wx = bx[0] + (bx[1] - bx[0]) * u1 + (bx[2] - bx[1]) * u2; hop = 170 * (math.sin(math.pi * u1) + math.sin(math.pi * u2))
-                x, y = P([wx, 70 + hop, 230]); snd("pop", k1, "k1", gain=0.6); snd("pop", k2, "k2", gain=0.6)
-                paste(canvas, card((("UNUSED LOSS", 44, 900, TEAL),), TEAL), x, y, scale=out_back((f - CS("s12") + 8) / 7), angle=-6 + 360 * (u1 + u2))
-                for i, (yr, at) in enumerate((("2026", CS("s12") + 2), ("2027", k1 + 12), ("2028", k2 + 14))):
-                    lx, ly = P([bx[i], 30, 230]); label(canvas, yr, lx, ly + 86, f, at, size=40, color=TEAL, until=(k1, k2, None)[i])
+            if f >= k0:
+                x, y = P([wx, 2 * R + 70, 230]); paste(canvas, card((("UNUSED LOSS", 44, 900, TEAL),), TEAL), x, y, scale=out_back((f - k0) / 7), angle=-4)
+                for i, (yr, at) in enumerate((("2026", CS("s12") + 2), ("2027", (k1 + kend) // 2 - 2), ("2028", kend - 5))):
+                    lx, ly = P([yx[i], 0, 230]); label(canvas, yr, inx(lx, yr, 40), ly + 66, f, at, size=40, color=TEAL)
             draw_char(canvas, cam, "vault", x0 + 880, f, [(0, "idle"), (ft, "pointL"), (WF("s12", "forward"), "cheer")], z=200)
         post.append(j_ui)
 
@@ -291,29 +334,44 @@ def render(f):
         post.append(l_ui)
 
     if near("L"): _blk()
-    # ===== M: the catch. Buy it back inside 30 days and the loss doesn't count
+    # ===== M: the catch. A timeline: the sale in the middle, 30 days each side; a rebuy on day 12 lands inside it
     def _blk():
-        x0 = X["M"]; fc, fm, fw = WF("s15", "catch"), WF("s15", "buy"), WF("s15", "loss")
+        x0 = X["M"]; fc, fm, f30, fw = WF("s15", "catch"), WF("s15", "buy"), WF("s15", "thirty"), WF("s15", "loss")
         wire(chart(x0 + 300, False, w=300, h=300), WHITE, a=0.5)
         def m_ui():
             stamp(canvas, "THE CATCH", 540, 420, f, fc, color=CORAL, size=92, angle=-5)
-            d = roll(0, 12, f, fm, 16, "m"); inside = f >= fm + 14
-            big(canvas, "DAY %d" % d, 540, 600, f, fm - 4, CORAL if inside else WHITE, 100)
-            if f >= fm - 4: bar(canvas, 540, 692, 600, 28, d / 30, CORAL if inside else WHITE)
-            label(canvas, "BOUGHT BACK INSIDE 30 DAYS", 540, 756, f, WF("s15", "thirty") + 6, size=40, color=CORAL)
+            t0, yl = fm - 6, 640
+            if f >= t0:
+                ov = canvas.copy(); hot = lin(f, f30, f30 + 6)
+                if hot > 0: cv2.rectangle(ov, (240, yl - 28), (840, yl + 28), tuple(int(c * 0.5 * hot) for c in CORAL), -1)
+                cv2.rectangle(ov, (240, yl - 28), (840, yl + 28), CORAL, 4, cv2.LINE_AA)
+                cv2.line(ov, (120, yl), (960, yl), WHITE, 4, cv2.LINE_AA); cv2.circle(ov, (540, yl), 13, WHITE, -1, cv2.LINE_AA)
+                a = lin(f, t0, t0 + 6); cv2.addWeighted(ov, a, canvas, 1 - a, 0, dst=canvas)
+            label(canvas, "SALE", 540, 712, f, t0 + 4, size=36)
+            label(canvas, "-30 DAYS", 240, 712, f, f30, size=34, color=CORAL); label(canvas, "+30 DAYS", 840, 712, f, f30 + 3, size=34, color=CORAL)
+            if f >= fm:
+                snd("fall", fm, "m0", gain=0.6); my = yl - 170 * (1 - ease((f - fm) / 6)); mx = 660
+                cv2.fillPoly(canvas, [np.array([(mx, my - 22), (mx + 18, my), (mx, my + 22), (mx - 18, my)], np.int32)], WHITE, cv2.LINE_AA)
+            label(canvas, "BOUGHT BACK · DAY 12", 660, 566, f, fm + 6, size=36)
             if f >= fw: snd("rumble", fw, "m", gain=0.8)
             stamp(canvas, "LOSS DISALLOWED", 540, 1385, f, fw, color=CORAL, size=72, angle=4)
             draw_char(canvas, cam, "vault", x0 - 330, f, [(0, "idle"), (fm, "worry")], shake=6 * math.sin(f * 2.1) * (1 - lin(f, fw, fw + 14)) * (f >= fw))
         post.append(m_ui)
 
     if near("M"): _blk()
-    # ===== N: only $3,000 a year can offset his salary
+    # ===== N: only a $3,000 sliver of his salary can be offset each year
     def _blk():
         x0 = X["N"]; f3, fof = WF("s16", "three"), WF("s16", "offset")
-        wire(box_edges(x0 + 190, x0 + 410, 0, 200, -100, 100), WHITE, a=0.95)
-        stream(L, cam, [x0 + 300, 215, 0], [x0 - 250, 330, 60], f, f3 - 4, fof + 12, 6, TEAL, "bill", lift=260, dur=22)
+        bxs, top = x0 + 310, 420
+        wire(box_edges(bxs - 110, bxs + 110, 0, top, -100, 100), WHITE, a=0.95)
+        u = ease((f - f3) / 20)
+        if f >= f3:
+            snd("slide", f3, "n", gain=0.6)
+            ax, ay, hw, zc, hd = bxs + (x0 - 205 - bxs) * u, top + (300 - top) * u + 150 * math.sin(math.pi * u), 110 - 45 * u, 60 * u, 100 - 45 * u
+            wire(box_edges(ax - hw, ax + hw, ay, ay + 22, zc - hd, zc + hd), TEAL)
+        else: wire(box_edges(bxs - 110, bxs + 110, top, top + 22, -100, 100), TEAL)
         def n_ui():
-            x, y = P([x0 + 300, 330, 0]); label(canvas, "HIS SALARY", inx(min(x, 820), "HIS SALARY", 46), y - 20, f, CS("s16") + 2, size=46)
+            x, y = P([bxs, top + 90, 0]); label(canvas, "HIS SALARY", inx(x, "HIS SALARY", 46), y, f, CS("s16") + 2, size=46)
             st = draw_char(canvas, cam, "vault", x0 - 310, f, [(0, "idle"), (f3, "hold"), (fof, "sad")])
             if st: label(canvas, "PER YEAR", inx(st["head"][0], "PER YEAR", 50), st["head"][1] - 20, f, WF("s16", "year"), size=50)
             stamp(canvas, "MAX $3,000", 420, 470, f, fof, color=CORAL, size=96, angle=-6)
