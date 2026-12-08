@@ -1,0 +1,80 @@
+{
+ "speed": 1.0,
+ "gap": 0.48,
+ "lead": 0.75,
+ "tail": 2.8,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "Gross pay starts as one number: a year of salary.",
+   "gap": 0.56
+  },
+  {
+   "id": "c2",
+   "text": "For Walt's owner, about sixty-four thousand dollars.",
+   "show": "For Walt's owner, about $64K.",
+   "gap": 0.8
+  },
+  {
+   "id": "c3",
+   "text": "Nobody gets it in one piece. The employer cuts it into paychecks.",
+   "gap": 0.88
+  },
+  {
+   "id": "c4",
+   "text": "Paid every week, it's fifty-two pieces of twelve hundred thirty-two dollars.",
+   "show": "Paid every week, it's 52 pieces of $1,232.",
+   "gap": 0.8
+  },
+  {
+   "id": "c5",
+   "text": "Every two weeks: twenty-six pieces, twice the size.",
+   "show": "Every two weeks: 26 pieces, twice the size.",
+   "gap": 0.8
+  },
+  {
+   "id": "c6",
+   "text": "Twice a month sounds like the same thing. It's twenty-four pieces, each a bit bigger.",
+   "show": "Twice a month sounds like the same thing. It's 24 pieces, each a bit bigger.",
+   "gap": 0.8
+  },
+  {
+   "id": "c7",
+   "text": "Once a month: twelve big ones.",
+   "show": "Once a month: 12 big ones.",
+   "gap": 2.7
+  },
+  {
+   "id": "c8",
+   "text": "Same year, same money. Only the size of the piece changes.",
+   "gap": 0.96
+  },
+  {
+   "id": "c9",
+   "text": "And twenty-six is not twenty-four: paid every two weeks, two months a year bring a third paycheck.",
+   "show": "And 26 is not 24: paid every two weeks, two months a year bring a third paycheck.",
+   "gap": 1.04
+  },
+  {
+   "id": "c10",
+   "text": "Hourly pay is built the other way: the rate times the hours.",
+   "gap": 0.72
+  },
+  {
+   "id": "c11",
+   "text": "Forty hours at thirty dollars eighty is the same twelve hundred thirty-two.",
+   "show": "40 hours at $30.80 is the same $1,232.",
+   "gap": 1.04
+  },
+  {
+   "id": "c12",
+   "text": "Either way, gross pay is the whole strip, before a single cut.",
+   "gap": 0.8
+  },
+  {
+   "id": "c13",
+   "text": "And the first cut can come before income tax is even counted.",
+   "gap": 0.0
+  }
+ ]
+}

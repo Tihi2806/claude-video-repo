@@ -1,0 +1,97 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 2.4,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "Federal income tax is the same in every state.",
+   "gap": 0.6
+  },
+  {
+   "id": "c2",
+   "text": "The next line on the stub depends on the wallet's address.",
+   "show": "The next line on the stub | depends on the wallet's address.",
+   "gap": 0.9
+  },
+  {
+   "id": "c3",
+   "text": "In nine states, that line is zero. They don't tax wages at all.",
+   "show": "In 9 states, that line is $0. | They don't tax wages at all.",
+   "gap": 0.7
+  },
+  {
+   "id": "c4",
+   "text": "Texas is one of them. It still collects money, mostly through sales tax.",
+   "show": "Texas is one of them. | It still collects money, mostly through sales tax.",
+   "gap": 0.8
+  },
+  {
+   "id": "c5",
+   "text": "Most states do take a cut, and each one writes its own rules.",
+   "show": "Most states do take a cut, | and each one writes its own rules.",
+   "gap": 0.8
+  },
+  {
+   "id": "c6",
+   "text": "Illinois uses one flat rate, almost five percent, on nearly every dollar.",
+   "show": "Illinois uses one flat rate, almost 5%, | on nearly every dollar.",
+   "gap": 0.6
+  },
+  {
+   "id": "c7",
+   "text": "For this paycheck, that's about fifty dollars a week.",
+   "show": "For this paycheck, that's about $50 a week.",
+   "gap": 0.9
+  },
+  {
+   "id": "c8",
+   "text": "California uses stairs, like the federal ones. Its top step is over twelve percent.",
+   "show": "California uses stairs, like the federal ones. | Its top step is over 12%.",
+   "gap": 0.7
+  },
+  {
+   "id": "c9",
+   "text": "But this paycheck stops on the six percent step.",
+   "show": "But this paycheck stops on the 6% step.",
+   "gap": 0.6
+  },
+  {
+   "id": "c10",
+   "text": "That's about thirty dollars a week. Less than Illinois.",
+   "show": "That's about $30 a week. | Less than Illinois.",
+   "gap": 1.0
+  },
+  {
+   "id": "c11",
+   "text": "Some places add one more line: the city.",
+   "show": "Some places add one more line: | the city.",
+   "gap": 0.6
+  },
+  {
+   "id": "c12",
+   "text": "In New York City, that's about forty dollars more, on top of the state's.",
+   "show": "In New York City, that's about $40 more, | on top of the state's.",
+   "gap": 2.6
+  },
+  {
+   "id": "c13",
+   "text": "Same job, same paycheck. Only the address changed.",
+   "show": "Same job, same paycheck. | Only the address changed.",
+   "gap": 0.9
+  },
+  {
+   "id": "c14",
+   "text": "In this video, the wallet's address stays in Texas, so its state line stays at zero.",
+   "show": "In this video, the wallet's address stays in Texas, | so its state line stays at $0.",
+   "gap": 0.8
+  },
+  {
+   "id": "c15",
+   "text": "Next: what comes out after the taxes are done.",
+   "show": "Next: | what comes out after the taxes are done.",
+   "gap": 0.0
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 4.4,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "By April, that W two goes into a tax return.",
+   "show": "By April, that W-2 goes into a tax return.",
+   "gap": 0.7
+  },
+  {
+   "id": "c2",
+   "text": "Payroll could only guess the year. The return counts the one that actually happened.",
+   "show": "Payroll could only guess the year. | The return counts the one that actually happened.",
+   "gap": 0.8
+  },
+  {
+   "id": "c3",
+   "text": "Same stairs as before: about forty-eight hundred dollars of income tax for the whole year.",
+   "show": "Same stairs as before: | about $4,800 of income tax for the whole year.",
+   "gap": 0.8
+  },
+  {
+   "id": "c4",
+   "text": "And payroll already took about forty-eight hundred, one paycheck at a time.",
+   "show": "And payroll already took about $4,800, | one paycheck at a time.",
+   "gap": 0.8
+  },
+  {
+   "id": "c5",
+   "text": "Fifty-two weeks, all alike, so the guess was almost perfect. Nothing comes back. Nothing is owed.",
+   "show": "52 weeks, all alike, | so the guess was almost perfect. | Nothing comes back. Nothing is owed.",
+   "gap": 1.0
+  },
+  {
+   "id": "c6",
+   "text": "Now take away one month of pay.",
+   "gap": 0.8
+  },
+  {
+   "id": "c7",
+   "text": "Payroll taxed the other forty-eight paychecks as if all fifty-two were coming. Too much. About one hundred seventy dollars comes back.",
+   "show": "Payroll taxed the other 48 paychecks | as if all 52 were coming. | Too much. About $170 comes back.",
+   "gap": 0.9
+  },
+  {
+   "id": "c8",
+   "text": "That's a refund. Not a gift: Walt's own money, coming home.",
+   "show": "That's a refund. | Not a gift: Walt's own money, coming home.",
+   "gap": 2.6
+  },
+  {
+   "id": "c9",
+   "text": "Or add a weekend job, paying one hundred fifty dollars a week.",
+   "show": "Or add a weekend job, | paying $150 a week.",
+   "gap": 0.7
+  },
+  {
+   "id": "c10",
+   "text": "Its payroll guesses too, as if it were the only job. So it takes no income tax at all.",
+   "show": "Its payroll guesses too, as if it were the only job. | So it takes no income tax at all.",
+   "gap": 0.8
+  },
+  {
+   "id": "c11",
+   "text": "On the return, both jobs climb the same stairs, and about nine hundred forty dollars is still owed.",
+   "show": "On the return, both jobs climb the same stairs, | and about $940 is still owed.",
+   "gap": 1.0
+  },
+  {
+   "id": "c12",
+   "text": "A refund or a bill, the tax is what the stairs say. April just settles the difference.",
+   "show": "A refund or a bill, the tax is what the stairs say. | April just settles the difference.",
+   "gap": 0.7
+  },
+  {
+   "id": "c13",
+   "text": "And the guess itself can be changed, with a new W four.",
+   "show": "And the guess itself can be changed, | with a new W-4.",
+   "gap": 1.0
+  },
+  {
+   "id": "c14",
+   "text": "So, back on the plate: one paycheck, with every cut from this video.",
+   "show": "So, back on the plate: | one paycheck, with every cut from this video.",
+   "gap": 0.8
+  },
+  {
+   "id": "c15",
+   "text": "Twelve hundred thirty-two dollars goes in. About nine hundred forty-seven reaches the bank.",
+   "show": "$1,232 goes in. | About $947 reaches the bank.",
+   "gap": 0.8
+  },
+  {
+   "id": "c16",
+   "text": "The simple version said about one thousand thirty-three. That was before the four oh one kay and the health insurance.",
+   "show": "The simple version said about $1,033. | That was before the 401(k) and the health insurance.",
+   "gap": 0.8
+  },
+  {
+   "id": "c17",
+   "text": "Of the roughly two hundred eighty-five dollars that never arrive, about one hundred one still work for the owner. The other one hundred eighty-four are taxes.",
+   "show": "Of the roughly $285 that never arrive, | about $101 still work for the owner. | The other $184 are taxes.",
+   "gap": 0.9
+  },
+  {
+   "id": "c18",
+   "text": "Nobody stole it. Every line has a name.",
+   "gap": 2.8
+  },
+  {
+   "id": "c19",
+   "text": "Here's the receipt: every number in this video, and where it came from.",
+   "show": "Here's the receipt: | every number in this video, and where it came from.",
+   "gap": 0.9
+  },
+  {
+   "id": "c20",
+   "text": "Next: the anatomy of a tax reefund. Last season, the average one was about thirty-four hundred dollars.",
+   "show": "Next: the anatomy of a tax refund. | Last season, the average one was about $3,400.",
+   "gap": 0.0
+  }
+ ]
+}

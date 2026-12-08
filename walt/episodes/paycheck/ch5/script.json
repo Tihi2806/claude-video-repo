@@ -1,0 +1,108 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 2.4,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "Federal income tax is figured on a whole year. Payroll has to take it now, paycheck by paycheck.",
+   "show": "Federal income tax is figured | on a whole year. | Payroll has to take it now, | paycheck by paycheck.",
+   "gap": 0.7
+  },
+  {
+   "id": "c2",
+   "text": "So it pretends every week of the year looks exactly like this one.",
+   "show": "So it pretends every week of the year | looks exactly like this one.",
+   "gap": 0.8
+  },
+  {
+   "id": "c3",
+   "text": "Fifty-two copies of this paycheck: around sixty thousand dollars a year.",
+   "show": "52 copies of this paycheck: | around $60K a year.",
+   "gap": 1.0
+  },
+  {
+   "id": "c4",
+   "text": "That pretend year goes up the tax stairs.",
+   "gap": 0.7
+  },
+  {
+   "id": "c5",
+   "text": "The first seventeen thousand dollars or so: no tax at all.",
+   "show": "The first $17K or so: | no tax at all.",
+   "gap": 0.7
+  },
+  {
+   "id": "c6",
+   "text": "The next thirteen thousand: ten percent.",
+   "show": "The next $13K: 10%.",
+   "gap": 0.7
+  },
+  {
+   "id": "c7",
+   "text": "Everything above that: twelve percent.",
+   "show": "Everything above that: 12%.",
+   "gap": 0.9
+  },
+  {
+   "id": "c8",
+   "text": "That puts this paycheck in the twelve percent bracket. But twelve is only the rate on the top step.",
+   "show": "That puts this paycheck | in the 12% bracket. | But 12 is only the rate | on the top step.",
+   "gap": 0.8
+  },
+  {
+   "id": "c9",
+   "text": "All three steps together: about forty-eight hundred dollars a year. About eight cents on each dollar, not twelve.",
+   "show": "All three steps together: | about $4,800 a year. | About 8 cents on each dollar, | not 12.",
+   "gap": 0.9
+  },
+  {
+   "id": "c10",
+   "text": "A raise only adds dollars at the top. The steps below don't move.",
+   "show": "A raise only adds dollars at the top. | The steps below don't move.",
+   "gap": 0.9
+  },
+  {
+   "id": "c11",
+   "text": "Cut back into fifty-two slices, this week's share is about ninety-two dollars.",
+   "show": "Cut back into 52 slices, | this week's share is about $92.",
+   "gap": 1.0
+  },
+  {
+   "id": "c12",
+   "text": "Payroll's only other clue is one form, filled in when the job started: the W four.",
+   "show": "Payroll's only other clue is one form, | filled in when the job started: | the W-4.",
+   "gap": 2.6
+  },
+  {
+   "id": "c13",
+   "text": "Single or married. A second job. Kids.",
+   "gap": 0.8
+  },
+  {
+   "id": "c14",
+   "text": "Anything the form leaves out, payroll never sees: a month without work, or money earned somewhere else.",
+   "show": "Anything the form leaves out, | payroll never sees: | a month without work, | or money earned somewhere else.",
+   "gap": 0.8
+  },
+  {
+   "id": "c15",
+   "text": "The real count happens once, after the year is over, on a tax return.",
+   "show": "The real count happens once, | after the year is over, | on a tax return.",
+   "gap": 0.7
+  },
+  {
+   "id": "c16",
+   "text": "Too much taken, and the difference comes back. Too little, and there's a bill.",
+   "show": "Too much taken, | and the difference comes back. | Too little, and there's a bill.",
+   "gap": 1.0
+  },
+  {
+   "id": "c17",
+   "text": "Next: the cut that depends on the wallet's address.",
+   "show": "Next: the cut that depends | on the wallet's address.",
+   "gap": 0.0
+  }
+ ]
+}

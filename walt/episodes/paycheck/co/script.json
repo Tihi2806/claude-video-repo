@@ -1,0 +1,8 @@
+{"speed": 1.0, "gap": 0.45, "lead": 0.5, "tail": 3.6, "cues": [
+ {"id": "c1", "text": "Almost two hundred dollars just vanished from Walt's paycheck.", "gap": 0.5},
+ {"id": "c2", "text": "He never even saw it.", "gap": 0.4},
+ {"id": "c3", "text": "It happens every Friday.", "gap": 0.6},
+ {"id": "c4", "text": "That's about ten thousand dollars a year.", "gap": 0.7},
+ {"id": "c5", "text": "Nobody stole it.", "gap": 0.5},
+ {"id": "c6", "text": "It's printed right on the pay stub.", "gap": 0.0}
+]}

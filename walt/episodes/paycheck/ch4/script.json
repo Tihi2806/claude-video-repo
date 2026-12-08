@@ -1,0 +1,89 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 2.4,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "On a pay stub, the next two cuts often hide behind four letters: F, I, C, A.",
+   "show": "On a pay stub, the next two cuts | often hide behind four letters: | F, I, C, A.",
+   "gap": 0.7
+  },
+  {
+   "id": "c2",
+   "text": "Federal. Insurance. Contributions. Act.",
+   "gap": 0.8
+  },
+  {
+   "id": "c3",
+   "text": "Fyka, for short: one law, two taxes.",
+   "show": "FICA, for short: | one law, two taxes.",
+   "gap": 0.7
+  },
+  {
+   "id": "c4",
+   "text": "Social Security takes six point two percent. Medicare takes one point four five.",
+   "show": "Social Security takes 6.2%. | Medicare takes 1.45%.",
+   "gap": 0.7
+  },
+  {
+   "id": "c5",
+   "text": "This week, that's about seventy-four dollars, and about seventeen.",
+   "show": "This week, that's about $74, | and about $17.",
+   "gap": 0.9
+  },
+  {
+   "id": "c6",
+   "text": "Income tax leaves the first part of every paycheck alone. These two start at the very first dollar.",
+   "show": "Income tax leaves the first part | of every paycheck alone. | These two start | at the very first dollar.",
+   "gap": 2.6
+  },
+  {
+   "id": "c7",
+   "text": "Social Security does have a ceiling. For twenty twenty-seven, it stops counting at about one hundred ninety thousand dollars.",
+   "show": "Social Security does have a ceiling. | For 2027, it stops counting | at about $190K.",
+   "gap": 0.8
+  },
+  {
+   "id": "c8",
+   "text": "A full year of Walt's paychecks counts about sixty-two thousand. Not even a third of the way.",
+   "show": "A full year of Walt's paychecks | counts about $62K. | Not even a third of the way.",
+   "gap": 0.9
+  },
+  {
+   "id": "c9",
+   "text": "Someone paid twice the ceiling gets there by the end of June, and pays no Social Security tax for the rest of the year.",
+   "show": "Someone paid twice the ceiling | gets there by the end of June, | and pays no Social Security tax | for the rest of the year.",
+   "gap": 0.8
+  },
+  {
+   "id": "c10",
+   "text": "Medicare has no ceiling. It counts every dollar.",
+   "gap": 0.8
+  },
+  {
+   "id": "c11",
+   "text": "And every January, the count starts over.",
+   "gap": 1.0
+  },
+  {
+   "id": "c12",
+   "text": "There's also a half that never passes through Walt. His employer pays both taxes again, out of its own money.",
+   "show": "There's also a half | that never passes through Walt. | His employer pays both taxes again, | out of its own money.",
+   "gap": 0.9
+  },
+  {
+   "id": "c13",
+   "text": "So Walt gives up about ninety-one dollars a week, and the Treasury receives about one hundred eighty-two.",
+   "show": "So Walt gives up about $91 a week, | and the Treasury receives | about $182.",
+   "gap": 1.0
+  },
+  {
+   "id": "c14",
+   "text": "Next: the biggest cut, and the first one that's only an estimate.",
+   "show": "Next: the biggest cut, | and the first one | that's only an estimate.",
+   "gap": 0.0
+  }
+ ]
+}

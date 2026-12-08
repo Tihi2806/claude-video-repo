@@ -1,0 +1,101 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 2.8,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "Once the taxes are done, a few lines can still come out.",
+   "show": "Once the taxes are done, | a few lines can still come out.",
+   "gap": 0.8
+  },
+  {
+   "id": "c2",
+   "text": "These come out of money that's already been taxed.",
+   "gap": 1.0
+  },
+  {
+   "id": "c3",
+   "text": "One of them can be a Roth four oh one kay.",
+   "show": "One of them can be a Roth 401(k).",
+   "gap": 0.8
+  },
+  {
+   "id": "c4",
+   "text": "Same kind of savings as the four oh one kay from earlier, in the opposite order.",
+   "show": "Same kind of savings as the 401(k) from earlier, | in the opposite order.",
+   "gap": 0.5
+  },
+  {
+   "id": "c5",
+   "text": "Tax first. Then savings.",
+   "gap": 0.9
+  },
+  {
+   "id": "c6",
+   "text": "If Walt's owner had picked Roth for the same five percent, this week's tax would be about seven dollars higher.",
+   "show": "If Walt's owner had picked Roth for the same 5%, | this week's tax would be about $7 higher.",
+   "gap": 1.0
+  },
+  {
+   "id": "c7",
+   "text": "In return, when it comes out in retirement, the income tax is already paid.",
+   "show": "In return, when it comes out in retirement, | the income tax is already paid.",
+   "gap": 2.6
+  },
+  {
+   "id": "c8",
+   "text": "Another line nobody signs up for: a court order, for child support or an unpaid debt.",
+   "show": "Another line nobody signs up for: | a court order, for child support or an unpaid debt.",
+   "gap": 0.8
+  },
+  {
+   "id": "c9",
+   "text": "For most debts, federal law protects at least three quarters of the pay left after taxes.",
+   "show": "For most debts, federal law protects at least 3/4 | of the pay left after taxes.",
+   "gap": 0.9
+  },
+  {
+   "id": "c10",
+   "text": "In this example, both lines stay empty.",
+   "gap": 1.0
+  },
+  {
+   "id": "c11",
+   "text": "So the net pay is about nine hundred forty-seven dollars, with the four oh one kay and health insurance already out.",
+   "show": "So the net pay is about $947, | with the 401(k) and health insurance already out.",
+   "gap": 0.8
+  },
+  {
+   "id": "c12",
+   "text": "About seventy-seven cents of every dollar the job pays.",
+   "show": "About 77¢ of every $1 the job pays.",
+   "gap": 1.0
+  },
+  {
+   "id": "c13",
+   "text": "And it never lands in Walt. It goes straight to the bank, by direct deposit.",
+   "show": "And it never lands in Walt. | It goes straight to the bank, by direct deposit.",
+   "gap": 1.3
+  },
+  {
+   "id": "c14",
+   "text": "Next to every line, the stub keeps a running total for the year.",
+   "show": "Next to every line, | the stub keeps a running total for the year.",
+   "gap": 0.8
+  },
+  {
+   "id": "c15",
+   "text": "When the year ends, those totals go on one form: the W two.",
+   "show": "When the year ends, those totals go on one form: | the W-2.",
+   "gap": 0.9
+  },
+  {
+   "id": "c16",
+   "text": "Next: what happens to that form in April.",
+   "show": "Next: | what happens to that form in April.",
+   "gap": 0.0
+  }
+ ]
+}

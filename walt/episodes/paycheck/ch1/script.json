@@ -1,0 +1,82 @@
+{
+ "speed": 1.0,
+ "gap": 0.4,
+ "lead": 0.75,
+ "tail": 2.8,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "This is Walt's whole paycheck: twelve hundred thirty-two dollars for one week.",
+   "show": "This is Walt's whole paycheck: $1,232 for one week.",
+   "gap": 0.44
+  },
+  {
+   "id": "c2",
+   "text": "That's the median for a full-time worker in America.",
+   "gap": 0.64
+  },
+  {
+   "id": "c3",
+   "text": "On paper, it's called gross pay.",
+   "gap": 0.72
+  },
+  {
+   "id": "c4",
+   "text": "What Walt actually ends up holding is about one thousand thirty-three dollars.",
+   "show": "What Walt actually ends up holding is about $1,033.",
+   "gap": 2.7
+  },
+  {
+   "id": "c5",
+   "text": "So the paycheck goes on the table.",
+   "gap": 0.88
+  },
+  {
+   "id": "c6",
+   "text": "Cut to scale, it comes apart in four pieces.",
+   "gap": 1.28
+  },
+  {
+   "id": "c7",
+   "text": "Social Security takes six point two percent.",
+   "show": "Social Security takes 6.2%.",
+   "gap": 0.8
+  },
+  {
+   "id": "c8",
+   "text": "Medicare takes one point four five percent. That's the thin one.",
+   "show": "Medicare takes 1.45%. That's the thin one.",
+   "gap": 0.8
+  },
+  {
+   "id": "c9",
+   "text": "Federal income tax takes the biggest piece.",
+   "gap": 0.8
+  },
+  {
+   "id": "c10",
+   "text": "The rest is what Walt gets to hold.",
+   "gap": 0.8
+  },
+  {
+   "id": "c11",
+   "text": "The three cuts never reach him. His employer holds them back before payday.",
+   "gap": 0.96
+  },
+  {
+   "id": "c12",
+   "text": "And this is the simple version: no state tax, no health insurance, no retirement plan.",
+   "gap": 0.8
+  },
+  {
+   "id": "c13",
+   "text": "Every piece has its own rules.",
+   "gap": 0.56
+  },
+  {
+   "id": "c14",
+   "text": "This video takes them one at a time.",
+   "gap": 0.0
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "speed": 1.0,
+ "gap": 0.48,
+ "lead": 0.5,
+ "tail": 2.4,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "The first cut isn't a tax at all.",
+   "gap": 0.8
+  },
+  {
+   "id": "c2",
+   "text": "Walt's owner signed up for it: five percent of every paycheck, into a traditional four oh one kay.",
+   "show": "Walt's owner signed up for it: | 5% of every paycheck, | into a traditional 401(k).",
+   "gap": 0.8
+  },
+  {
+   "id": "c3",
+   "text": "This week, that's about sixty-two dollars.",
+   "show": "This week, that's about $62.",
+   "gap": 2.6
+  },
+  {
+   "id": "c4",
+   "text": "Then three taxes get counted. And they don't all count the same paycheck.",
+   "gap": 0.72
+  },
+  {
+   "id": "c5",
+   "text": "Federal income tax skips the four oh one kay money. It takes about seven dollars less.",
+   "show": "Federal income tax skips | the 401(k) money. | It takes about $7 less.",
+   "gap": 0.96
+  },
+  {
+   "id": "c6",
+   "text": "Social Security and Medicare don't skip it. They still count all twelve hundred thirty-two.",
+   "show": "Social Security and Medicare | don't skip it. | They still count all $1,232.",
+   "gap": 0.96
+  },
+  {
+   "id": "c7",
+   "text": "Health insurance is the second cut: about thirty-nine dollars a week.",
+   "show": "Health insurance is the second cut: | about $39 a week.",
+   "gap": 0.8
+  },
+  {
+   "id": "c8",
+   "text": "Paid through the employer's plan, it usually slips past all three taxes.",
+   "gap": 0.96
+  },
+  {
+   "id": "c9",
+   "text": "A health savings account or a flexible spending account can leave the same way.",
+   "gap": 0.8
+  },
+  {
+   "id": "c10",
+   "text": "The income tax on the four oh one kay isn't gone. It waits until the money comes out.",
+   "show": "The income tax on the 401(k) isn't gone. It waits until the money comes out.",
+   "gap": 0.96
+  },
+  {
+   "id": "c11",
+   "text": "So about one hundred one dollars left the paycheck, and Walt ended up only eighty-six lighter.",
+   "show": "So about $101 left the paycheck, and Walt ended up only $86 lighter.",
+   "gap": 1.04
+  },
+  {
+   "id": "c12",
+   "text": "On the plate, this is figure two: what leaves before income tax is counted.",
+   "show": "On the plate, this is Figure 2: what leaves before income tax is counted.",
+   "gap": 0.8
+  },
+  {
+   "id": "c13",
+   "text": "Next: the two taxes that counted almost everything.",
+   "show": "Next: the two taxes | that counted almost everything.",
+   "gap": 0.0
+  }
+ ]
+}

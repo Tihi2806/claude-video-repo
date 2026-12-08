@@ -1,0 +1,22 @@
+#!/bin/bash
+# walt: one entry for the Walt films (waltkit, Phase 1). The environment comes from the package: PYTHONPATH = this folder, fonts inside
+# waltkit/assets/fonts (no sitecustomize redirect), models in models/, on the Mac VM also wheels/ and syslibs/.
+#   walt setup                          the Python packages, the Kokoro model (Mac VM: from wheels/; cloud: pip + GitHub)
+#   walt build <episode>/<part> [phase ...] [--from <phase>] [--force]   voice align events sound render concat mux
+#   walt sheet <episode>/<part> T ...   test frames (OUT=file.jpg; BLUR=1 for the blurred frame)
+#   walt rawhash <episode>/<part> [out.txt] [procs]   every 10th raw frame (proof ladder, rung 3)
+#   walt py <module> [args]             any waltkit module, e.g. walt py waltkit.checks.ladder ast old.py new.py
+set -e
+WALT_ROOT="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"; export WALT_ROOT
+export PYTHONPATH="$WALT_ROOT${PYTHONPATH:+:$PYTHONPATH}" FPS="${FPS:-60}" HANDS="${HANDS:-mitt}"
+[ -d "$WALT_ROOT/syslibs/root/usr/lib/aarch64-linux-gnu" ] && export LD_LIBRARY_PATH="$WALT_ROOT/syslibs/root/usr/lib/aarch64-linux-gnu"   # Mac VM: libEGL
+[ -x "$HOME/waltenv/bin/python" ] && export PATH="$HOME/waltenv/bin:$PATH"                                                                  # Mac VM: venv from walt setup
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  setup)   exec bash "$WALT_ROOT/waltkit/setup.sh" "$@" ;;
+  build)   exec python3 -m waltkit.build "$@" ;;
+  sheet)   p="$1"; shift; ep="${p%%/*}"; part="${p##*/}"; exec python3 -m "episodes.$ep.$part.scenes" test "$@" ;;
+  rawhash) p="$1"; out="${2:-$WALT_ROOT/build/$1/rawhash.txt}"; exec python3 -m waltkit.checks.rawhash "$p" "$out" "${3:-2}" ;;
+  py)      exec python3 -m "$@" ;;
+  *)       sed -n '2,9p' "$0" ;;
+esac
