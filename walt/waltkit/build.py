@@ -8,11 +8,12 @@ goes on gives the same cues.json as a build from zero.
 with WALT_BUDGET=<seconds> the build stops before a phase that would not fit and says what is next.
 Picture parts (Phase 2c): an episode can fix their number (episode.json "pieces"; paycheck: 2, its approved reference); otherwise a part gets
 ceil(frames / 2400), at least 2. Render: all picture parts at once, two at a time (one process each, draws and encodes), or, when WALT_BUDGET is
-set and that would not fit, in steps: frames drawn by 4 workers into zstd files in WALT_TMP (default /tmp/walt), each step inside the budget,
+set and that would not fit, in steps: frames drawn by 4 workers into zstd files in WALT_TMP (default /tmp/walt-<user>: every chat is another
+user of the VM and /tmp outlives the chat, so a folder made by another chat cannot be written; Phase 3), each step inside the budget,
 then one x264 run per picture part with the same command (same bytes). A picture part is one x264 run: if that run cannot fit in the budget,
 the build says so and stops before drawing anything; bytes are not changed to make it fit.
 usage: python3 -m waltkit.build <episode>/<part> [phase ...] [--from <phase>] [--force] [--dry]"""
-import hashlib, json, math, os, shutil, subprocess, sys, time
+import ast, hashlib, json, math, os, re, shutil, subprocess, sys, time
 from . import paths
 
 PHASES = ["voice", "align", "events", "sound", "render", "concat", "mux"]
@@ -21,7 +22,10 @@ MAX_PIECE = 2400                       # frames of a picture part, new episodes 
 SEG = 60                               # frames per drawing step (render in steps)
 ENC_FPS, DRAW_S = 55.0, 0.15           # first-run guesses: x264 frames per second (Mac VM: ~60), seconds per frame per drawing worker
 MARGIN = 8                             # seconds kept free in a budget
-TMP = os.environ.get("WALT_TMP", "/tmp/walt")
+def _user():
+    try: import pwd; return pwd.getpwuid(os.getuid()).pw_name
+    except Exception: return str(os.getuid())
+TMP = os.environ.get("WALT_TMP") or f"/tmp/walt-{_user()}"                  # one per chat (Phase 3, error 1 of the Phase 2 review)
 
 def md5(p):
     if not os.path.exists(p): return None
@@ -39,6 +43,46 @@ def kit_files(scene=False):
 def font_files(): return sorted(os.path.join(paths.FONTS, f) for f in os.listdir(paths.FONTS))
 
 ENV_VARS = ("FPS", "HANDS", "FONTS", "CUES", "SCRIPT")                               # read by the kit or the scenes (finding 4 of the Phase 1 review)
+# Phase 3 (error 2 of the Phase 2 review): the variables a part's own code reads (Short #1: TITLE, HOOK_TAG) are found in its code and recorded
+# with the ones above; a read the scan cannot name stops the build unless part.json "env" names the variables. Unset = null, the same as a
+# record made before Phase 3 (why() compares with .get), so records of unset variables stay valid.
+ENV_READ = re.compile(r"""(?:environ\.get|environ\.setdefault|getenv)\(\s*["']([A-Za-z_][A-Za-z0-9_]*)["']|environ\[\s*["']([A-Za-z_][A-Za-z0-9_]*)["']\s*\]""")
+ENV_ANY = re.compile(r"\benviron\b|\bgetenv\b")
+
+def _module_file(dotted):
+    """waltkit.a.b -> its file (package -> __init__.py), None outside waltkit or when it does not exist"""
+    if dotted != "waltkit" and not dotted.startswith("waltkit."): return None
+    p = os.path.join(paths.ROOT, *dotted.split("."))
+    if os.path.isfile(os.path.join(p, "__init__.py")): return os.path.join(p, "__init__.py")
+    return p + ".py" if os.path.isfile(p + ".py") else None
+def _imported(f):
+    """dotted names a file imports (relative imports resolved), with each name of a from-import as a possible submodule"""
+    rel = os.path.relpath(f, paths.ROOT)[:-3].split(os.sep); pkg = rel[:-1] if rel[-1] != "__init__" else rel[:-1]
+    out = []
+    for n in ast.walk(ast.parse(open(f).read())):
+        if isinstance(n, ast.Import): out += [a.name for a in n.names]
+        elif isinstance(n, ast.ImportFrom):
+            base = ".".join(pkg[:len(pkg) - n.level + 1]) if n.level else ""
+            mod = ".".join(x for x in (base, n.module or "") if x); out += [mod] + [f"{mod}.{a.name}" for a in n.names if a.name != "*"]
+    return out
+def kit_deps(files):
+    """kit files in subpackages (waltkit/<pkg>/...) that the given code reaches through imports, with each package's __init__.py.
+    Top-level kit files are inputs of every part anyway (kit_files); tools (TOOLING) are not followed. Paycheck reaches none (Phase 3)."""
+    seen, todo, deps = set(), list(files), set()
+    while todo:
+        f = todo.pop()
+        if f in seen or not f.endswith(".py"): continue
+        seen.add(f)
+        for name in _imported(f):
+            p = _module_file(name)
+            if not p: continue
+            r = os.path.relpath(p, os.path.join(paths.ROOT, "waltkit")).split(os.sep)
+            if len(r) == 1 and r[0] in TOOLING: continue
+            if len(r) > 1:
+                deps.add(p); init = os.path.join(paths.ROOT, "waltkit", r[0], "__init__.py")
+                if os.path.isfile(init): deps.add(init)
+            todo.append(p)
+    return sorted(deps)
 ENV_OF = {"voice": ("name", "kokoro-onnx", "onnxruntime", "numpy", "praat-parselmouth", "soundfile"), "align": ("name", "ffmpeg", "pocketsphinx"),
           "events": ("name",), "sound": ("name", "ffmpeg", "numpy", "soundfile"), "render": ("name", "ffmpeg", "x264_threads", "skia-python", "numpy"),
           "concat": ("name", "ffmpeg"), "mux": ("name", "ffmpeg")}
@@ -69,7 +113,26 @@ class Part:
         for dep in self.cfg.get("after", []):
             d = paths.source_dir(self.ep, dep)
             if os.path.isdir(d): fs += [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith((".py", ".json"))] + [os.path.join(paths.build_dir(self.ep, dep), "cues.json")]
-        return fs
+        return fs + kit_deps(self.code_files(own=True))                                    # Phase 3: waltkit subpackages the part imports
+    def code_files(self, own=False):
+        """the Python the part runs that is not the top-level kit: its folder, the episode's folder, the parts it comes after (+ kit subpackages)"""
+        ep = os.path.join(paths.EPISODES, self.ep); dirs = [self.src, ep] + [paths.source_dir(self.ep, d) for d in self.cfg.get("after", [])]
+        fs = [os.path.join(d, f) for d in dirs if os.path.isdir(d) for f in sorted(os.listdir(d)) if f.endswith(".py")]
+        return fs if own else fs + kit_deps(fs)
+    def part_env(self):
+        """environment variables the part's code reads, besides ENV_VARS (Phase 3); stops on a read it cannot name, unless part.json "env" names them"""
+        if getattr(self, "_penv", None) is None:
+            names, loose = set(self.cfg.get("env", [])), []
+            for f in self.code_files():
+                for i, line in enumerate(open(f), 1):
+                    if line.lstrip().startswith("#") or not ENV_ANY.search(line): continue
+                    found = [a or b for a, b in ENV_READ.findall(line)]
+                    if found: names.update(found)
+                    else: loose.append(f"{os.path.relpath(f, paths.ROOT)}:{i}")
+            if loose and "env" not in self.cfg:
+                raise SystemExit(f"STOP: {', '.join(loose)} reads the environment without a name the build can record; list the variables in part.json \"env\". Nothing changed.")
+            self._penv = sorted(names - set(ENV_VARS))
+        return self._penv
     def inputs(self, ph):
         o, s, k = self.out, self.src, os.path.join(paths.ROOT, "waltkit")
         if ph == "voice": return [os.path.join(s, "script.json"), os.path.join(k, "voice.py"), os.path.join(paths.MODELS, "kokoro-v1.0.onnx"), os.path.join(paths.MODELS, "voices-v1.0.bin")]
@@ -83,7 +146,7 @@ class Part:
                 "render": [f"out/{c}" for c in self.piece_files()], "concat": ["out/pic.mp4"], "mux": [f"out/{self.cfg['out']}.mp4"]}[ph]
     def input_record(self, ph):
         fp = self.fingerprint(); r = {os.path.relpath(f, paths.ROOT): md5(f) for f in self.inputs(ph)}
-        if ph in ("events", "render"): r.update({f"env:{v}": os.environ.get(v, self.env.get(v)) for v in ENV_VARS})
+        if ph in ("events", "render"): r.update({f"env:{v}": os.environ.get(v, self.env.get(v)) for v in list(ENV_VARS) + self.part_env()})
         if ph == "render": r["pieces"] = self.pieces()
         r.update({f"env.{e}": fp.get(e) for e in ENV_OF[ph]}); return r
     def key(self, ph): return hashlib.md5(json.dumps(sorted(self.input_record(ph).items())).encode()).hexdigest()
@@ -138,7 +201,9 @@ class Part:
             print(f"STOP: a picture part of {max(b - a for a, b in rng)} frames is one x264 run of ~{need:.0f} s; this command may take {budget:.0f} s. "
                   f"Nothing drawn, nothing changed. Run it where the measured command limit is at least {need + MARGIN + 5:.0f} s"
                   + ("" if self.ep_cfg.get("pieces") else f" (or lower MAX_PIECE)") + "."); return None
-        tmp = os.path.join(TMP, self.ep, self.name, self.key("render")[:12]); os.makedirs(tmp, exist_ok=True)
+        tmp = os.path.join(TMP, self.ep, self.name, self.key("render")[:12])
+        try: os.makedirs(tmp, exist_ok=True); open(os.path.join(tmp, ".w"), "w").close()
+        except OSError as e: print(f"STOP: cannot write {tmp} ({e.strerror}); it was made by another chat. Set WALT_TMP=<a new folder>. Nothing changed."); return None
         st = self.rec.get("render.steps", {}); st = st if st.get("key") == self.key("render") else {"key": self.key("render"), "encoded": {}}
         self.rec["render.steps"] = st
         for i, (a, b) in enumerate(rng):

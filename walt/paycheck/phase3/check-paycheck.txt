@@ -1,0 +1,120 @@
+walt check paycheck/co
+  build     ok       every phase up to date
+  verify    ok       8/8 layers as mac.json
+  align     ok       35 words in 6 cues in order · align moved 23 words (largest 0.22 s)
+  loudness  ok       -15.2 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    ok       997 frames · still >= 1.0 s: 0
+  cuts      ok       4 cuts · beats < 0.15 s before a cut: 0 · moves across a cut: 0 · blinks into a cut: 0
+  labels    ok       4 chips, 8 subtitles · too wide: 0 · chips at the same time: 0
+  figures   skipped  no episodes/paycheck/figures.py
+  frames    ok       100 frames, the same as the reference (bd4677b7) · from the last rawhash
+no FAIL · 8 ok, 0 WARN, 1 skipped
+exit 0
+walt check paycheck/ch1
+  build     ok       every phase up to date
+  verify    ok       8/8 layers as mac.json
+  align     ok       130 words in 14 cues in order · align moved 109 words (largest 0.38 s)
+  loudness  ok       -15.2 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    WARN     3244 frames · still >= 1.0 s: 3 (4.50-5.50 s, 10.25-11.25 s, 52.25-53.25 s)
+  cuts      WARN     3 cuts · beats < 0.15 s before a cut: 0 · moves across a cut: 1 · blinks into a cut: 0 (A.turn 17.29+0.40)
+  labels    ok       9 chips, 23 subtitles · too wide: 0 · chips at the same time: 0
+  figures   skipped  no episodes/paycheck/figures.py
+  frames    ok       325 frames, the same as the reference (b5841893) · from the last rawhash
+no FAIL · 6 ok, 2 WARN, 1 skipped
+exit 0
+walt check paycheck/ch2
+  build     ok       every phase up to date
+  verify    ok       8/8 layers as mac.json
+  align     WARN     145 words in 13 cues in order · align moved 121 words (largest 1.19 s) · words with no length: c9 'is', c9 'not', c9 'twenty-four:'
+  loudness  ok       -15.3 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    WARN     3569 frames · still >= 1.0 s: 5 (9.00-10.00 s, 17.75-19.00 s, 38.00-39.00 s, 48.75-49.75 s ...)
+  cuts      ok       4 cuts · beats < 0.15 s before a cut: 0 · moves across a cut: 0 · blinks into a cut: 0
+  labels    ok       10 chips, 24 subtitles · too wide: 0 · chips at the same time: 0
+  figures   skipped  no episodes/paycheck/figures.py
+  frames    ok       357 frames, the same as the reference (2877171e) · from the last rawhash
+no FAIL · 6 ok, 2 WARN, 1 skipped
+exit 0
+walt check paycheck/ch3
+  build     ok       every phase up to date
+  verify    ok       8/8 layers as mac.json
+  align     WARN     168 words in 13 cues in order · align moved 139 words (largest 1.65 s) · words with no length: c2 'owner', c2 'signed', c2 'up'
+  loudness  ok       -15.3 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    WARN     4042 frames · still >= 1.0 s: 2 (22.75-24.00 s, 61.25-62.25 s)
+  cuts      ok       4 cuts · beats < 0.15 s before a cut: 0 · moves across a cut: 0 · blinks into a cut: 0
+  labels    ok       12 chips, 28 subtitles · too wide: 0 · chips at the same time: 0
+  figures   skipped  no episodes/paycheck/figures.py
+  frames    ok       405 frames, the same as the reference (4d463793) · from the last rawhash
+no FAIL · 6 ok, 2 WARN, 1 skipped
+exit 0
+walt check paycheck/ch4
+  build     ok       every phase up to date
+  verify    ok       8/8 layers as mac.json
+  align     WARN     192 words in 14 cues in order · align moved 164 words (largest 0.90 s) · words with no length: c7 'For', c9 'for', c9 'the'
+  loudness  ok       -15.1 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    WARN     4693 frames · still >= 1.0 s: 5 (41.75-43.00 s, 50.00-51.25 s, 53.50-54.75 s, 55.00-56.00 s ...)
+  cuts      WARN     4 cuts · beats < 0.15 s before a cut: 0 · moves across a cut: 3 · blinks into a cut: 1 (A.AL 11.44+0.45, A.AR 11.48+0.45, A.turn 30.02+0.40, A 30.17)
+  labels    ok       19 chips, 39 subtitles · too wide: 0 · chips at the same time: 0
+  figures   skipped  no episodes/paycheck/figures.py
+  frames    ok       470 frames, the same as the reference (ac7ab58b) · from the last rawhash
+no FAIL · 5 ok, 3 WARN, 1 skipped
+exit 0
+walt check paycheck/ch5
+  build     ok       every phase up to date
+  verify    ok       8/8 layers as mac.json
+  align     WARN     211 words in 17 cues in order · align moved 177 words (largest 1.90 s) · words with no length: c14 'never', c14 'sees:', c14 'a'
+  loudness  ok       -15.3 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    WARN     4934 frames · still >= 1.0 s: 4 (14.75-15.75 s, 22.00-23.00 s, 33.50-34.50 s, 43.75-44.75 s)
+  cuts      WARN     4 cuts · beats < 0.15 s before a cut: 0 · moves across a cut: 0 · blinks into a cut: 1 (A 28.09)
+  labels    ok       20 chips, 42 subtitles · too wide: 0 · chips at the same time: 0
+  figures   skipped  no episodes/paycheck/figures.py
+  frames    ok       494 frames, the same as the reference (f3ee972c) · from the last rawhash
+no FAIL · 5 ok, 3 WARN, 1 skipped
+exit 0
+walt check paycheck/ch6
+  build     ok       every phase up to date
+  verify    ok       8/8 layers as mac.json
+  align     WARN     167 words in 15 cues in order · align moved 136 words (largest 0.36 s) · words with no length: c6 'on'
+  loudness  ok       -15.2 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    WARN     3787 frames · still >= 1.0 s: 2 (12.00-13.00 s, 22.75-23.75 s)
+  cuts      WARN     4 cuts · beats < 0.15 s before a cut: 0 · moves across a cut: 2 · blinks into a cut: 0 (A.AR 6.50+0.45, A.look 6.60+0.30)
+  labels    ok       15 chips, 30 subtitles · too wide: 0 · chips at the same time: 0
+  figures   skipped  no episodes/paycheck/figures.py
+  frames    ok       379 frames, the same as the reference (b17c2047) · from the last rawhash
+no FAIL · 5 ok, 3 WARN, 1 skipped
+exit 0
+walt check paycheck/ch7
+  build     ok       every phase up to date
+  verify    ok       8/8 layers as mac.json
+  align     WARN     204 words in 16 cues in order · align moved 168 words (largest 2.85 s) · words with no length: c8 'signs', c8 'up', c8 'for:'
+  loudness  ok       -15.2 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    ok       4546 frames · still >= 1.0 s: 0
+  cuts      WARN     4 cuts · beats < 0.15 s before a cut: 0 · moves across a cut: 1 · blinks into a cut: 1 (A.AR 30.69+0.40, A 63.11)
+  labels    ok       18 chips, 29 subtitles · too wide: 0 · chips at the same time: 0
+  figures   skipped  no episodes/paycheck/figures.py
+  frames    ok       455 frames, the same as the reference (db4cf6a9) · from the last rawhash
+no FAIL · 6 ok, 2 WARN, 1 skipped
+exit 0
+walt check paycheck/ch8
+  build     ok       every phase up to date
+  verify    ok       8/8 layers as mac.json
+  align     WARN     294 words in 20 cues in order · align moved 239 words (largest 1.79 s) · words with no length: c3 'for', c12 'a', c12 'is'
+  loudness  ok       -15.3 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    ok       7027 frames · still >= 1.0 s: 0
+  cuts      WARN     4 cuts · beats < 0.15 s before a cut: 0 · moves across a cut: 3 · blinks into a cut: 2 (A.AL 42.81+0.40, A.AR 42.85+0.40, A.turn 42.86+0.40, A 69.80 ...)
+  labels    ok       21 chips, 42 subtitles · too wide: 0 · chips at the same time: 0
+  figures   skipped  no episodes/paycheck/figures.py
+  frames    ok       703 frames, the same as the reference (4d267359) · from the last rawhash
+no FAIL · 6 ok, 2 WARN, 1 skipped
+exit 0
+walt check paycheck/short1
+  build     ok       every phase up to date
+  verify    ok       8/8 layers as mac.json
+  align     ok       91 words in 13 cues in order · not measured (part.json align: null): estimates
+  loudness  ok       -15.0 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    WARN     2016 frames · still >= 1.0 s: 2 (18.00-19.25 s, 32.50-33.75 s)
+  cuts      ok       2 cuts · beats < 0.15 s before a cut: 0 · moves across a cut: 0 · blinks into a cut: 0
+  labels    skipped  Short layout: wrap() fits its lines itself
+  figures   skipped  no episodes/paycheck/figures.py
+  frames    ok       202 frames, the same as the reference (8a935726) · from the last rawhash
+no FAIL · 6 ok, 1 WARN, 2 skipped
+exit 0

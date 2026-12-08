@@ -2,7 +2,8 @@
 The reference is episodes/<episode>/reference/<env>.json (env = waltkit.env.name(): mac | cloud): per part the MD5 of every layer
 (voice.wav, cues.json, events.json, out/mix.wav, out/c<i>.mp4, out/pic.mp4, out/<film>.mp4), the joined film, the history of every intended
 change (what, why, old and new MD5) and the approvals.
-  walt verify <episode> [part ...]          same / NOT the same / missing, per layer; exit 1 if anything is not the same
+  walt verify <episode> [part ...]          same / NOT the same / missing, per layer; exit 1 if anything is not the same. A part the reference
+                                            does not know, or nothing checked, is an error (Phase 3); "join" is the joined film
   walt approve <episode>[/<part>] "<the CEO's sentence>" [--date "YYYY-MM-DD HH:MM"]
                                             records the approval with the MD5 now on disk (only if verify says "same" for what is approved)
                                             in the reference and in the part's build.json"""
@@ -18,8 +19,11 @@ def load(ep):
     return json.load(open(p))
 def layers(spec): return [k for k in spec if "/" in k or k.endswith((".wav", ".json", ".mp4"))]
 
+def known(R): return list(R["parts"]) + (["join"] if "join" in R else [])
 def verify(ep, only=None, quiet=False):
     R = load(ep); rows, bad = [], 0
+    unknown = [p for p in (only or []) if p not in known(R)]
+    if unknown: raise SystemExit(f"walt verify: {ep} has no part {', '.join(unknown)} in its reference (parts: {' '.join(known(R))}). Nothing checked.")
     for part, spec in R["parts"].items():
         if only and part not in only: continue
         d = paths.build_dir(ep, part); res = []
@@ -27,12 +31,13 @@ def verify(ep, only=None, quiet=False):
             m = md5(os.path.join(d, f)); ok = m == spec[f]; bad += not ok
             res.append((f, "same" if ok else ("missing" if m is None else f"NOT the same ({m[:8]}, reference {spec[f][:8]})")))
         rows.append((part, res))
-    if "join" in R and not only:
+    if "join" in R and (not only or "join" in only):
         d = os.path.join(paths.BUILD, ep); res = []
         for f in layers(R["join"]):
             m = md5(os.path.join(d, f)); ok = m == R["join"][f]; bad += not ok
             res.append((f, "same" if ok else ("missing" if m is None else f"NOT the same ({m[:8]}, reference {R['join'][f][:8]})")))
         rows.append(("join", res))
+    if not sum(len(res) for _, res in rows): raise SystemExit(f"walt verify: nothing to check for {ep} {' '.join(only or [])}. Not a pass.")
     if not quiet:
         print(f"{ep} against {os.path.relpath(ref_path(ep), paths.ROOT)} ({R['env']['name']})")
         for part, res in rows:
@@ -41,7 +46,9 @@ def verify(ep, only=None, quiet=False):
     return bad, R
 
 def approve(target, sentence, date=None):
-    ep, part = (target.split("/") + [None])[:2]; bad, R = verify(ep, [part] if part else None, quiet=True)
+    ep, part = (target.split("/") + [None])[:2]
+    if part == "join": raise SystemExit(f"the joined film is approved as walt approve {ep} \"...\"")
+    bad, R = verify(ep, [part] if part else None, quiet=True)
     if bad: raise SystemExit(f"walt verify {ep} finds {bad} files not the same: approve only what matches its reference")
     spec = R["parts"][part] if part else R.get("join", {}); base = paths.build_dir(ep, part) if part else os.path.join(paths.BUILD, ep)
     a = {"what": target, "date": date or time.strftime("%Y-%m-%d %H:%M %Z"), "by": "CEO", "sentence": sentence, "md5": {f: md5(os.path.join(base, f)) for f in layers(spec)}}

@@ -1,0 +1,11 @@
+walt check demo/ch1
+  build     WARN     events: inputs changed: waltkit/props/pencil.py; render: inputs changed: waltkit/props/pencil.py
+  verify    skipped  no reference for this environment (episodes/demo/reference/mac.json)
+  align     WARN     23 words in 2 cues in order · align moved 19 words (largest 0.49 s) · words with no length: c2 'six', c2 'point', c2 'two'
+  loudness  FAIL     -15.6 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    WARN     649 frames · still >= 1.0 s: 2 (0.00-3.25 s, 3.75-10.25 s)
+  cuts      ok       one scene: no cuts to check
+  labels    ok       1 chips, 3 subtitles · too wide: 0 · chips at the same time: 0
+  figures   FAIL     1 of 7 not figures: c2: $90
+  frames    skipped  no rawhash.txt (walt check --raw draws it)
+FAIL: loudness, figures

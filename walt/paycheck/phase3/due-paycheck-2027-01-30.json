@@ -1,0 +1,56 @@
+[
+ {
+  "source": "bls-wkyeng",
+  "state": "date unknown: check",
+  "on": null,
+  "when": "the Q4 2026 release of Usual Weekly Earnings replaces Q3 2026",
+  "check": "median usual weekly earnings of full-time wage and salary workers in the newest release (the page always shows the newest one)",
+  "url": "https://www.bls.gov/news.release/wkyeng.htm",
+  "opened": "2026-12-03",
+  "figures": {
+   "gross": 1232.0
+  },
+  "changes": [
+   "tax_yr",
+   "fed1",
+   "ss1",
+   "med1",
+   "net1",
+   "gap1",
+   "k401",
+   "fica_wages",
+   "fedw",
+   "ss",
+   "med",
+   "tax0",
+   "fed",
+   "taken0",
+   "diff0",
+   "net"
+  ]
+ },
+ {
+  "source": "irs-pub15t",
+  "state": "date unknown: check",
+  "on": null,
+  "when": "the final Pub. 15-T for 2027 replaces the draft",
+  "check": "the 2027 percentage method for a weekly payroll, single: does it still give the draft's result",
+  "url": "https://www.irs.gov/individuals/employees/tax-withholding",
+  "opened": "2026-12-03",
+  "figures": {},
+  "changes": []
+ },
+ {
+  "source": "irs-season",
+  "state": "date unknown: check",
+  "on": null,
+  "when": "the 2027 filing season: \"last filing season\" holds while it runs, then the 2027 statistics replace it",
+  "check": "average refund in the newest filing season statistics",
+  "url": "https://www.irs.gov/node/167596",
+  "opened": "2026-12-06",
+  "figures": {
+   "avg_refund": 3366.0
+  },
+  "changes": []
+ }
+]

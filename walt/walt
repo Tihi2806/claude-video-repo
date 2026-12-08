@@ -1,5 +1,5 @@
 #!/bin/bash
-# walt: one entry for the Walt films (waltkit, Phases 1-2). The environment comes from the package: PYTHONPATH = this folder, fonts inside
+# walt: one entry for the Walt films (waltkit, Phases 1-3). The environment comes from the package: PYTHONPATH = this folder, fonts inside
 # waltkit/assets/fonts (no sitecustomize redirect), models in models/, on the Mac VM also wheels/ and syslibs/.
 #   walt setup                          the Python packages, the Kokoro model (Mac VM: from wheels/; cloud: pip + GitHub)
 #   walt build <episode>/<part> [phase ...] [--from <phase>] [--force]   voice align events sound render concat mux
@@ -9,6 +9,9 @@
 #   walt verify <episode> [part ...]    files on disk against episodes/<episode>/reference/<env>.json, without building
 #   walt approve <episode>[/<part>] "<CEO's sentence>" [--date ...]   the approval, with the MD5 on disk, into the reference and build.json
 #   walt rawhash <episode>/<part> [out.txt] [procs]   every 10th raw frame (proof ladder, rung 3)
+#   walt new <episode> <part> ["what happens"]          the skeleton of a long-form part (+ the episode's episode.json, figures.py, sources.json)
+#   walt check <episode>/<part> [--raw]                 every check of a built part in one report (build, verify, align, loudness, motion, cuts, labels, figures, frames)
+#   walt facts <episode|folder> [--description | --due YYYY-MM-DD [--days N] [--json] | --show <part> ...]   figures and sources (Phase 3a)
 #   walt py <module> [args]             any waltkit module, e.g. walt py waltkit.checks.ladder ast old.py new.py
 set -e
 WALT_ROOT="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"; export WALT_ROOT
@@ -24,6 +27,9 @@ case "$cmd" in
   verify)  exec python3 -m waltkit.verify "$@" ;;
   approve) exec python3 -m waltkit.verify approve "$@" ;;
   rawhash) p="$1"; out="${2:-$WALT_ROOT/build/$1/rawhash.txt}"; exec python3 -m waltkit.checks.rawhash "$p" "$out" "${3:-2}" ;;
+  new)     exec python3 -m waltkit.tools.new "$@" ;;
+  check)   exec python3 -m waltkit.checks.report "$@" ;;
+  facts)   exec python3 -m waltkit.facts "$@" ;;
   py)      exec python3 -m "$@" ;;
-  *)       sed -n '2,14p' "$0" ;;
+  *)       sed -n '2,/^set -e/p' "$0" | sed '$d' ;;
 esac

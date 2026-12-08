@@ -1,0 +1,3 @@
+34 checks the same
+numbers on screen (show text) that the test figures do not explain: {"co": [], "ch1": []}
+exit 0
