@@ -1,0 +1,8 @@
+{
+ "title": "The Anatomy of a Paycheck",
+ "out": "walt-anatomy-of-a-paycheck",
+ "pieces": 2,
+ "pieces_why": "approved reference (Mac 8.12.2026, cloud 6.12.2026): every part is 2 picture parts; another number changes the bytes (CEO 8.12.2026: paycheck stays on 2)",
+ "join": [["Cold open", "co"], ["1 On the table", "ch1"], ["2 Gross pay", "ch2"], ["3 Before the count", "ch3"], ["4 FICA", "ch4"], ["5 Federal withholding", "ch5"],
+          ["6 State and local", "ch6"], ["7 After-tax, net pay", "ch7"], ["8 April, the plate, the receipt", "ch8"]]
+}

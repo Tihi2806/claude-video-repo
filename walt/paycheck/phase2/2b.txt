@@ -1,0 +1,14 @@
+2b walt join paycheck (Mac, 2026-12-08 20:26)
+md5 8d2ac2265fddcc58be80d71f39dfa938
+pic_all 49efc037bb240bd0f5492811e754e594
+mix_all 628c07727db07c6ed49563ea15434d4d
+frames 36839
+seconds 613.983
+largest_step 1.0
+last_frame 0.0
+copied_packets_same 34839/34839
+head_packets_same 1992/2000 (+ 8 first packets with SPS+PPS in front)
+head_frames_decoded_same 2000/2000
+seconds_to_join 72.3
+ponovljen spoj: 11/11 fajlova isti MD5 (film, pic_all, mix_all, 8 početaka)
+glasnoća filma: -15,2 LUFS, LRA 3,7

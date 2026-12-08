@@ -1,0 +1,339 @@
+{
+ "episode": "paycheck",
+ "env": {
+  "name": "mac",
+  "arch": "aarch64",
+  "os": "Ubuntu 22.04.5 LTS",
+  "ffmpeg": "4.4.2-0ubuntu0.22.04.1",
+  "x264": "x264 - core 163 r3060 5db6aa6",
+  "x264_threads": "6",
+  "cores": "4 when made; since Phase 2d the bytes do not depend on them (x264 threads written in the command)",
+  "python": "3.13.18",
+  "skia-python": "144.1",
+  "numpy": "2.5.3",
+  "kokoro-onnx": "0.6.1",
+  "onnxruntime": "1.29.0",
+  "picture_parts": 2
+ },
+ "made": "2026-12-08",
+ "what": "Mac (desktop app Linux VM) reference of The Anatomy of a Paycheck: every layer of every part and the joined film. Valid only in this environment.",
+ "from": "paycheck/ref/reference-mac.json (8.12.2026, pre-waltkit code; Phase 1: waltkit gives the same bytes) + Phase 2 (below)",
+ "inputs_of_8_12": {
+  "kit": {
+   "anim15.py": "78486cd9a0e596473ee1dda08361ee47",
+   "identity.py": "9f4ac16ebdd4103a42347200de1d29fa",
+   "sound.py": "9fb7c2618fe6045357dfa48248a06a24",
+   "tts_d.py": "65f2368207be0696dbf7cf0cdb4a22d7",
+   "walt15.py": "489d33477ee1ae3dde71e03cfe0bf04a",
+   "walt2.py": "a010fb9367c2b8b230f91f580afccf2f",
+   "waltlib.py": "d6e2acdd246267a3136acd05671c3f57"
+  },
+  "models": {
+   "kokoro-v1.0.onnx": "9579b435abd94a5af3d00d3cd39df548",
+   "voices-v1.0.bin": "29895103243c07818862043c051e1db0"
+  },
+  "fonts": {
+   "Caveat[wght].ttf": "ccf2f844ded8bfd50efbed532a60d068",
+   "Montserrat[wght].ttf": "ef2306ad45ba56fcc5c30ea7d9f0ddab",
+   "SpecialElite-Regular.ttf": "380c56cefb3c2b2e0b42668dda82f233"
+  },
+  "code": {
+   "ch1/align_fix.py": "b56e56406bdf2faacd803cb1c88b76a3",
+   "ch1/ch1.py": "507a515397737dfb5d1f4c42a0dfa3ed",
+   "ch2/align_fix.py": "b56e56406bdf2faacd803cb1c88b76a3",
+   "ch2/ch2.py": "600bf62d8ab5fc81ac055fcaa65e8b4b",
+   "ch3/align_fix.py": "b56e56406bdf2faacd803cb1c88b76a3",
+   "ch3/ch3.py": "6e2762c991dbb51b4c7546f031aeec04",
+   "ch4/align_fix4.py": "032da11022c6a87c2cc85cfff6eca6ea",
+   "ch4/ch4.py": "4b76839360287ce33a2f71a0e1ae0586",
+   "ch5/align_fix5.py": "f0ee7b1f0e16952e334f46f41810c382",
+   "ch5/ch5r.py": "7091cf6f2f0bb0534b526c6c5f3a153d",
+   "ch5/patch_r.py": "c194b9781937525e77bcbfebb71a3ff1",
+   "ch6/align_fix6.py": "f0ee7b1f0e16952e334f46f41810c382",
+   "ch6/ch6.py": "8b993266ea16716107ec58b47633efe3",
+   "ch7/align_fix7.py": "f0ee7b1f0e16952e334f46f41810c382",
+   "ch7/ch7.py": "f8cb1237942d9d2c47d0066210833e77",
+   "ch8/align_fix8.py": "a8d4899877357a391f3796d716d18d1b",
+   "ch8/calc8.py": "c41779ae8a3603f518b9cd50e08da1c6",
+   "ch8/ch8.py": "78fb9a76b8e78247361e4d0b87b47998",
+   "co/align_fix.py": "b56e56406bdf2faacd803cb1c88b76a3",
+   "co/coldopen15.py": "70d87619a25ac99298cd10be79d49277",
+   "short1/short1.py": "a787498b0bfef017b9f2ebc2b3869c25",
+   "ch1/script-ch1.json": "3a0e47dc58f50f61481e7c6b492199f3",
+   "ch2/script-ch2.json": "c5963fb6fb55845e02bc22f31626bf83",
+   "ch3/script-ch3.json": "c363b37b7ae9034ce827dc7d0589fd8f",
+   "ch4/script-ch4.json": "091e22e4b5562bcdad927b60255ff732",
+   "ch5/script-ch5r.json": "b076b65e109b1e074da1109acdfe273e",
+   "ch6/script-ch6.json": "6b38e54671f2f93f4cb76f072afb3926",
+   "ch7/script-ch7.json": "8c6af65ec0d77c6060e159148a720be3",
+   "ch8/script-ch8.json": "f1758f3616e3fef92e72114856c4d6c6",
+   "co/script-long.json": "9b4bcd5001511bfbf8e8a3f23a58c45f",
+   "short1/script-short.json": "1b845df19ea6b397765975dbbed8c1f5"
+  }
+ },
+ "parts": {
+  "co": {
+   "voice.wav": "e9d8b5fadc0d2381ef8dce68ed3d9216",
+   "cues.json": "1f8c9dcc3d519ce672d76a7d1e666b84",
+   "events.json": "1b8a24c70691e3f0de0c10fc396e24d1",
+   "out/mix.wav": "da562f12e908bbef040f25ef12329755",
+   "out/c0.mp4": "c6dbe7d125016a8df49dfacf5b3ced72",
+   "out/c1.mp4": "178bca7863d3404f45c867138cdcbe27",
+   "out/pic.mp4": "5e4447bcbdf6c21e927d511f98dfe3b8",
+   "out/walt-paycheck-coldopen.mp4": "8c4a1e8558c3f0398845a7dd5f89f1db",
+   "frames": 997,
+   "seconds": 16.617,
+   "raw_every_10th": "bd4677b7857382c9a3002d65f04b5556",
+   "largest_step": 1.0
+  },
+  "ch1": {
+   "voice.wav": "ce7b178b6597dd941ae146a8e0d6b218",
+   "cues.json": "19a00d0cf9c2c92032438de62b04e140",
+   "events.json": "04fd48982b2459d39473337574066c0d",
+   "out/mix.wav": "254ced699cb46329e88b21f8f9c90358",
+   "out/c0.mp4": "837ea6ff71c04583ecac0b647cbd110e",
+   "out/c1.mp4": "5d354ca9ed3454d3718dfddf6cb7c094",
+   "out/pic.mp4": "56e12b618593aee8168fd2f44675746b",
+   "out/walt-paycheck-ch1.mp4": "4c2a4cd9a477732f49e42bd6fdf59706",
+   "frames": 3244,
+   "seconds": 54.068,
+   "raw_every_10th": "b5841893583dbc8d57a2bd2df7ab1b7d",
+   "largest_step": 1.0
+  },
+  "ch2": {
+   "voice.wav": "f10d20d25602a5e1b1e96456a48d1425",
+   "cues.json": "162e0dcdaec373c061936203a3195307",
+   "events.json": "19ee8e91590b9c19838c44738679d2c2",
+   "out/mix.wav": "5bc03af691e71ad58ae4b04ba138506e",
+   "out/c0.mp4": "567fce2af92d3d87d36b5871bd214922",
+   "out/c1.mp4": "68c4465582375cce30aac313d7031227",
+   "out/pic.mp4": "cc997956a112d326aff38881a52a7bcc",
+   "out/walt-paycheck-ch2.mp4": "42b5cfd07a8ec052e6897cae815dc9af",
+   "frames": 3569,
+   "seconds": 59.484,
+   "raw_every_10th": "2877171eafb9dfc2c4724809e285b19c",
+   "largest_step": 1.0
+  },
+  "ch3": {
+   "voice.wav": "ab7c34f7f4f9a78fbc35f76ceb2c0512",
+   "cues.json": "5e23c76c65e8cff81f10f2326f22d258",
+   "events.json": "b91864eef66e269dccc73c427e608d3a",
+   "out/mix.wav": "2d73fc92b1890cd42cd080c227f3f756",
+   "out/c0.mp4": "c41aaae33367a889cf1fa4a4291f62cf",
+   "out/c1.mp4": "f326d0f092c6cabed24358520ace8b47",
+   "out/pic.mp4": "199b80331eb469267b03e72f0b1f7d65",
+   "out/walt-paycheck-ch3.mp4": "628a5e8e1805364bf3cd9a07d818e4a6",
+   "frames": 4042,
+   "seconds": 67.368,
+   "raw_every_10th": "4d463793cde52395abe87ac5117884b6",
+   "largest_step": 1.0
+  },
+  "ch4": {
+   "voice.wav": "74255fc9c8525f6e98e5aa41d429f53e",
+   "cues.json": "3daf9891b0f23b4f24241be1c597cc20",
+   "events.json": "604acbab79c79895281be8e36a513dfc",
+   "out/mix.wav": "e5df5924a200700895ae481287c24bf8",
+   "out/c0.mp4": "311f160fabda45b04108e4ae781a4074",
+   "out/c1.mp4": "43748b1e352d87abde0496482ba0e2d0",
+   "out/pic.mp4": "e0048b6122fbe26c9c5b7bda6f00b6ac",
+   "out/walt-paycheck-ch4.mp4": "5620c158a72b5f4465e3c06888f71118",
+   "frames": 4693,
+   "seconds": 78.217,
+   "raw_every_10th": "ac7ab58b07b4111898a516c81c12248c",
+   "largest_step": 1.0
+  },
+  "ch5": {
+   "voice.wav": "f62ef50d224b2a0b14efecaf41c446a3",
+   "cues.json": "ede57032f7948e5f4657f9814019da97",
+   "events.json": "4ce7150e4aa3922247243d5684539c93",
+   "out/mix.wav": "ae20edd213f57d220c5b39667f762914",
+   "out/c0.mp4": "85a0dd2a2338e3d8d7536243a9c72865",
+   "out/c1.mp4": "8f9a81f72afbcfe717936e1f4a2a0a76",
+   "out/pic.mp4": "cee0216f6b1427bffbd3dd0cfa6117a4",
+   "out/walt-paycheck-ch5-v2.mp4": "635ef3db366083acce2fc0db3a28a24a",
+   "frames": 4934,
+   "seconds": 82.234,
+   "raw_every_10th": "f3ee972c12ed866c8baa69c873293069",
+   "largest_step": 1.0
+  },
+  "ch6": {
+   "voice.wav": "75e9538b421cee2300fd6c0f83ae13bc",
+   "cues.json": "0284638b8e48c0a0eff19ba74561c27b",
+   "events.json": "5f141fc9657e025d59d7d9a038d775fb",
+   "out/mix.wav": "7343abfd7bdd27836bb386cfd6e1e2eb",
+   "out/c0.mp4": "3b10ff1f2484077063d8d8616abc117b",
+   "out/c1.mp4": "d2d833a8ca5f72bb7d7ab93a89bb41a3",
+   "out/pic.mp4": "6404e23897de08a54eeeddced2217b2c",
+   "out/walt-paycheck-ch6.mp4": "7f2997d9c9d6cb5fb42f657026205240",
+   "frames": 3787,
+   "seconds": 63.117,
+   "raw_every_10th": "b17c20471af6a8215d8b8783f6344d7a",
+   "largest_step": 1.0
+  },
+  "ch7": {
+   "voice.wav": "9dd921cdcf08be8c0265cf050c28e267",
+   "cues.json": "209d13350c40134e1f7d25a83bf378b5",
+   "events.json": "03e0fef3a5403e05332697a03aaa3220",
+   "out/mix.wav": "468adeb10c647dd3b7781411747a2a1f",
+   "out/c0.mp4": "ccabf061b1329f631ed939229fe0a702",
+   "out/c1.mp4": "efbe7582a39107d0c4549584a6a67910",
+   "out/pic.mp4": "4f5c558e576e126d90b203a43bfbdd35",
+   "out/walt-paycheck-ch7.mp4": "37b06f65b44afeaa7a4cc7fa9def2d11",
+   "frames": 4546,
+   "seconds": 75.768,
+   "raw_every_10th": "db4cf6a9c56f96a9e7faaaad3a86a000",
+   "largest_step": 1.0
+  },
+  "ch8": {
+   "voice.wav": "ac0bc18af4155c10ec401118d491762a",
+   "cues.json": "c980e0adc04a130fea3f11919527964b",
+   "events.json": "1a043c8f4514083ab58d586b0665bc1f",
+   "out/mix.wav": "99b2a9bb61041521f739cbff80a0cc5d",
+   "out/c0.mp4": "344c439013d2416037934b684e058cdc",
+   "out/c1.mp4": "506f5833064a5c3244768c778a91a20f",
+   "out/pic.mp4": "62bb5a288b720dcc21eebe5dda5cf576",
+   "out/walt-paycheck-ch8.mp4": "16fae57ce412f8573f7914df13bd218d",
+   "frames": 7027,
+   "seconds": 117.117,
+   "raw_every_10th": "4d2673599e2014f6c512d0b2442fa883",
+   "largest_step": 1.0
+  },
+  "short1": {
+   "voice.wav": "2d31a2df101e441df797cb053b009631",
+   "cues.json": "e09384c9d298772e2213f8d9dd4c69eb",
+   "events.json": "71260bfeb90108d4cf4f7f194b7ceb56",
+   "out/mix.wav": "88d3b857442a86f781b00c8316c67df2",
+   "out/c0.mp4": "474d7bc00ffc26d97d4eb63bc23a661d",
+   "out/c1.mp4": "f3d465d7ba5eb3469874db08ff587438",
+   "out/pic.mp4": "fc1d0d098734bda5ef16efe2de163d42",
+   "out/walt-short-01-payday-weigh-in-v5.mp4": "f15b467ddfcebb2a50a3028d5be9eca3",
+   "frames": 2016,
+   "seconds": 33.6,
+   "raw_every_10th": "8a935726748e288536d8d5df3d57a7b2",
+   "largest_step": 1.0
+  }
+ },
+ "join": {
+  "final/walt-anatomy-of-a-paycheck.mp4": "8d2ac2265fddcc58be80d71f39dfa938",
+  "final/pic_all.mp4": "49efc037bb240bd0f5492811e754e594",
+  "final/mix_all.wav": "628c07727db07c6ed49563ea15434d4d",
+  "frames": 36839,
+  "seconds": 613.983,
+  "largest_step": 1.0,
+  "copied_packets_same": "34839/34839",
+  "head_frames_decoded_same": "2000/2000",
+  "starts": {
+   "co": 0.0,
+   "ch1": 16.617,
+   "ch2": 70.683,
+   "ch3": 130.167,
+   "ch4": 197.533,
+   "ch5": 275.75,
+   "ch6": 357.983,
+   "ch7": 421.1,
+   "ch8": 496.867
+  }
+ },
+ "history": [
+  {
+   "date": "2026-12-08",
+   "phase": "1",
+   "what": "reference made with the pre-waltkit code; waltkit (Phase 1) gives the same MD5 for every layer of all 10 parts",
+   "changed": {}
+  },
+  {
+   "date": "2026-12-08",
+   "phase": "2a",
+   "what": "a \"duration\" line per file in the concat list of the picture parts",
+   "why": "ffmpeg 4.4.2 rounds a file's length to 1 ms in concat: the second picture part started 0.3-0.7 ms late (largest step 1.039 / 1.020 frames). Now 1.000. Video packets and decoded frames 100 % the same, sound in the film the same; only the frame times of the second picture part changed",
+   "changed": {
+    "ch1": {
+     "out/pic.mp4": [
+      "3d11ea766f6fc1578ac7b869a12c0206",
+      "56e12b618593aee8168fd2f44675746b"
+     ],
+     "out/walt-paycheck-ch1.mp4": [
+      "91f57580f9562c20c6f2ae2b86eb69fe",
+      "4c2a4cd9a477732f49e42bd6fdf59706"
+     ]
+    },
+    "ch2": {
+     "out/pic.mp4": [
+      "f2fa5b4a683a2425d7094d6f07d60473",
+      "cc997956a112d326aff38881a52a7bcc"
+     ],
+     "out/walt-paycheck-ch2.mp4": [
+      "c67dfa8e622119f4301c6b900eb565f2",
+      "42b5cfd07a8ec052e6897cae815dc9af"
+     ]
+    },
+    "ch3": {
+     "out/pic.mp4": [
+      "c16872600e40462ce03fe63b80474f92",
+      "199b80331eb469267b03e72f0b1f7d65"
+     ],
+     "out/walt-paycheck-ch3.mp4": [
+      "cd8b8cb715027f396ae636a301d4c016",
+      "628a5e8e1805364bf3cd9a07d818e4a6"
+     ]
+    },
+    "ch5": {
+     "out/pic.mp4": [
+      "891368fe810415719398f6062a8b50b0",
+      "cee0216f6b1427bffbd3dd0cfa6117a4"
+     ],
+     "out/walt-paycheck-ch5-v2.mp4": [
+      "b8560e03d2bcd0b38ba911de0b35e2d3",
+      "635ef3db366083acce2fc0db3a28a24a"
+     ]
+    },
+    "ch7": {
+     "out/pic.mp4": [
+      "3d70bd60dc5c8e2dc2ca39b801b7eed3",
+      "4f5c558e576e126d90b203a43bfbdd35"
+     ],
+     "out/walt-paycheck-ch7.mp4": [
+      "a27e20f026838cf3af708335ed938847",
+      "37b06f65b44afeaa7a4cc7fa9def2d11"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "phase": "2b",
+   "what": "walt join: the first joined film on the Mac (new: duration lines, checks of frames, frame times, copied packets, head frames)",
+   "why": "the old join failed its own check on the Mac (ffmpeg 4.4.2); the joined film was not part of the reference",
+   "changed": {
+    "join": {
+     "final/walt-anatomy-of-a-paycheck.mp4": [
+      null,
+      "8d2ac2265fddcc58be80d71f39dfa938"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "phase": "2c",
+   "what": "render in steps inside walt build (chosen by WALT_BUDGET); picture parts of new episodes at most 2400 frames; paycheck stays on 2 (CEO 8.12.2026)",
+   "changed": {}
+  },
+  {
+   "date": "2026-12-08",
+   "phase": "2d",
+   "what": "-threads 6 in every x264 command on the Mac (what x264 chose by itself on 4 cores; the same bytes on 1, 2, 3 and 4 cores)",
+   "changed": {}
+  },
+  {
+   "date": "2026-12-08",
+   "phase": "2e",
+   "what": "build.json (every input incl. environment variables, fonts, both models, the environment; outputs checked), align always from cues.est.json, walt verify, walt approve, this reference",
+   "why": "findings 4 and 5 of the Phase 1 review",
+   "proof": "all 10 parts built from zero with the final Phase 2 code on the Mac, then walt join: 83/83 MD5 as in this reference",
+   "changed": {}
+  }
+ ],
+ "approved": [],
+ "published": "The published film is the cloud build approved 6.12.2026 (reference/cloud.json). The Mac files are a reference: the same drawn frames (raw hash), another encoder."
+}

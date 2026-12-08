@@ -1,9 +1,13 @@
 #!/bin/bash
-# walt: one entry for the Walt films (waltkit, Phase 1). The environment comes from the package: PYTHONPATH = this folder, fonts inside
+# walt: one entry for the Walt films (waltkit, Phases 1-2). The environment comes from the package: PYTHONPATH = this folder, fonts inside
 # waltkit/assets/fonts (no sitecustomize redirect), models in models/, on the Mac VM also wheels/ and syslibs/.
 #   walt setup                          the Python packages, the Kokoro model (Mac VM: from wheels/; cloud: pip + GitHub)
 #   walt build <episode>/<part> [phase ...] [--from <phase>] [--force]   voice align events sound render concat mux
+#                                       a chat with a command limit: measure it (sleep) and set WALT_BUDGET=<limit - 10>; render then goes in steps when needed
 #   walt sheet <episode>/<part> T ...   test frames (OUT=file.jpg; BLUR=1 for the blurred frame)
+#   walt join <episode>                 all parts -> one film, with its checks (frames, even frame times, copied packets the same)
+#   walt verify <episode> [part ...]    files on disk against episodes/<episode>/reference/<env>.json, without building
+#   walt approve <episode>[/<part>] "<CEO's sentence>" [--date ...]   the approval, with the MD5 on disk, into the reference and build.json
 #   walt rawhash <episode>/<part> [out.txt] [procs]   every 10th raw frame (proof ladder, rung 3)
 #   walt py <module> [args]             any waltkit module, e.g. walt py waltkit.checks.ladder ast old.py new.py
 set -e
@@ -16,7 +20,10 @@ case "$cmd" in
   setup)   exec bash "$WALT_ROOT/waltkit/setup.sh" "$@" ;;
   build)   exec python3 -m waltkit.build "$@" ;;
   sheet)   p="$1"; shift; ep="${p%%/*}"; part="${p##*/}"; exec python3 -m "episodes.$ep.$part.scenes" test "$@" ;;
+  join)    exec python3 -m waltkit.join "$@" ;;
+  verify)  exec python3 -m waltkit.verify "$@" ;;
+  approve) exec python3 -m waltkit.verify approve "$@" ;;
   rawhash) p="$1"; out="${2:-$WALT_ROOT/build/$1/rawhash.txt}"; exec python3 -m waltkit.checks.rawhash "$p" "$out" "${3:-2}" ;;
   py)      exec python3 -m "$@" ;;
-  *)       sed -n '2,9p' "$0" ;;
+  *)       sed -n '2,14p' "$0" ;;
 esac

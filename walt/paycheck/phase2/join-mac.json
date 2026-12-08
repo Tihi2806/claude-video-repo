@@ -1,0 +1,90 @@
+{
+ "episode": "paycheck",
+ "film": "walt-anatomy-of-a-paycheck.mp4",
+ "md5": "8d2ac2265fddcc58be80d71f39dfa938",
+ "pic_all": "49efc037bb240bd0f5492811e754e594",
+ "mix_all": "628c07727db07c6ed49563ea15434d4d",
+ "frames": 36839,
+ "seconds": 613.983,
+ "largest_step": 1.0,
+ "last_frame": 0.0,
+ "copied_packets_same": "34839/34839",
+ "head_packets_same": "1992/2000 (+ 8 first packets with SPS+PPS in front)",
+ "head_frames_decoded_same": "2000/2000",
+ "parts": [
+  {
+   "part": "Cold open",
+   "folder": "co",
+   "start": 0.0,
+   "frames": 997,
+   "seconds": 16.617,
+   "pic": "5e4447bcbdf6c21e927d511f98dfe3b8"
+  },
+  {
+   "part": "1 On the table",
+   "folder": "ch1",
+   "start": 16.617,
+   "frames": 3244,
+   "seconds": 54.067,
+   "pic": "56e12b618593aee8168fd2f44675746b"
+  },
+  {
+   "part": "2 Gross pay",
+   "folder": "ch2",
+   "start": 70.683,
+   "frames": 3569,
+   "seconds": 59.483,
+   "pic": "cc997956a112d326aff38881a52a7bcc"
+  },
+  {
+   "part": "3 Before the count",
+   "folder": "ch3",
+   "start": 130.167,
+   "frames": 4042,
+   "seconds": 67.367,
+   "pic": "199b80331eb469267b03e72f0b1f7d65"
+  },
+  {
+   "part": "4 FICA",
+   "folder": "ch4",
+   "start": 197.533,
+   "frames": 4693,
+   "seconds": 78.217,
+   "pic": "e0048b6122fbe26c9c5b7bda6f00b6ac"
+  },
+  {
+   "part": "5 Federal withholding",
+   "folder": "ch5",
+   "start": 275.75,
+   "frames": 4934,
+   "seconds": 82.233,
+   "pic": "cee0216f6b1427bffbd3dd0cfa6117a4"
+  },
+  {
+   "part": "6 State and local",
+   "folder": "ch6",
+   "start": 357.983,
+   "frames": 3787,
+   "seconds": 63.117,
+   "pic": "6404e23897de08a54eeeddced2217b2c"
+  },
+  {
+   "part": "7 After-tax, net pay",
+   "folder": "ch7",
+   "start": 421.1,
+   "frames": 4546,
+   "seconds": 75.767,
+   "pic": "4f5c558e576e126d90b203a43bfbdd35"
+  },
+  {
+   "part": "8 April, the plate, the receipt",
+   "folder": "ch8",
+   "start": 496.867,
+   "frames": 7027,
+   "seconds": 117.117,
+   "pic": "62bb5a288b720dcc21eebe5dda5cf576"
+  }
+ ],
+ "at": "2026-12-08 20:26:49",
+ "seconds_to_join": 72.3
+}

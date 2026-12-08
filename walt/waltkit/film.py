@@ -6,7 +6,7 @@ Taken from (the bodies are the same text; a global X became self.X):
   chips, _chunks, subtitle, render, frame   chapters 3-8 (chips: chapter 8, with *side; render: with ZOOM, from chapter 3 on)
   _chunks_words                             the cold open (subtitles from the spoken words, no `show`)
   wrap, chips_short, subtitle_short, render_short, frame_short     Short #1
-  the command line                          chapter 8 (n, cuts, events, test, full, chunk) + the Short's seg
+  the command line                          chapter 8 (n, cuts, events, test, full, chunk) + the Short's seg; raw and enc (render in steps)
 Parameters of a part: tail (seconds of the voice file cut from the end: 1.2 for the chapters, None for the cold open and the Short),
 lead and strip (WT: the cold open used lead 0.08 and no ":"), subs ("show" or "words"), span (the cold open's scenes take t0, t1).
 In a part:  film = Film(__file__); WT, CS, CE, DUR = film.timing() ... film.scenes(CUT, SCENES, ZOOM); film.chips(CHIPS) ...
@@ -17,6 +17,13 @@ from .anim import *
 from . import paths as _paths
 
 def _norm(s): return s.lower().strip(".,?!:").replace("'s", "")
+def threads():
+    """["-threads", N] where waltkit.env has the thread count for this environment (Mac: 6, Phase 2d), else nothing (x264 chooses)"""
+    from .env import x264_threads; t = x264_threads(); return ["-threads", t] if t else []
+def x264(w, h, fps, crf, out):
+    """the one encoder command of a picture part (chunk, seg and enc use it): raw RGBA on stdin -> H.264 crf, veryfast, yuv420p"""
+    return ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-",
+            "-c:v", "libx264", *threads(), "-crf", crf, "-preset", "veryfast", "-pix_fmt", "yuv420p", out]
 
 class Film:
     SUB = (-1 / 240, 0.0, 1 / 240)                                             # 180 deg shutter at 60 fps; samples never cross a cut
@@ -196,12 +203,14 @@ class Film:
         elif mode in ("chunk", "seg"):
             if mode == "chunk": i, n, out = int(argv[2]), int(argv[3]), argv[4]; N = round(DUR * FPS); a, b = N * i // n, N * (i + 1) // n; crf = "17"
             else: a_, b_, out = float(argv[2]), float(argv[3]), argv[4]; a, b = round(a_ * FPS), round(b_ * FPS); crf = "18"   # a time range only (Short: hook comparison)
-            p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{w_}x{h_}", "-r", str(FPS), "-i", "-",
-                                  "-c:v", "libx264", "-crf", crf, "-preset", "veryfast", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+            p = subprocess.Popen(x264(w_, h_, FPS, crf, out), stdin=subprocess.PIPE)
             for q in range(a, b): p.stdin.write(self.frame(q / FPS).tobytes())
             p.stdin.close(); p.wait(); print("done", out, b - a)
         elif mode == "raw":                                                       # frames A..B-1 as raw RGBA on stdout (render in steps; the encoder reads them later)
             a, b = int(argv[2]), int(argv[3]); o = sys.stdout.buffer
             for q in range(a, b): o.write(self.frame(q / FPS).tobytes())
             o.flush()
-        else: raise SystemExit(f"unknown mode {mode}: n | cuts | events | test T... | full T | chunk I N out.mp4 | seg A B out.mp4 | raw A B")
+        elif mode == "enc":                                                       # picture part I of N from raw RGBA frames on stdin (render in steps), the chunk command
+            i, n, out = int(argv[2]), int(argv[3]), argv[4]; N = round(DUR * FPS); a, b = N * i // n, N * (i + 1) // n
+            subprocess.run(x264(w_, h_, FPS, "17", out), check=True); print("done", out, b - a)
+        else: raise SystemExit(f"unknown mode {mode}: n | cuts | events | test T... | full T | chunk I N out.mp4 | seg A B out.mp4 | raw A B | enc I N out.mp4")

@@ -1,0 +1,78 @@
+{
+ "episode": "paycheck",
+ "env": {
+  "name": "cloud",
+  "arch": "x86_64",
+  "ffmpeg": "6.1.1",
+  "x264_threads": "auto (the cores of the 6.12.2026 container were not recorded)",
+  "picture_parts": 2
+ },
+ "made": "2026-12-08",
+ "from": "claude/walt-cartoon/paycheck-join-notes.md (6.12.2026); Phase 1 rebuilt all 10 films in the cloud with waltkit: the same MD5",
+ "what": "the approved cloud files: only the parts' films and the joined film were written down then (no other layers)",
+ "parts": {
+  "co": {
+   "out/walt-paycheck-coldopen.mp4": "ab67e5690895468d33262077c85da333"
+  },
+  "ch1": {
+   "out/walt-paycheck-ch1.mp4": "48d0dc146c65f923d93a73f6af1965c4"
+  },
+  "ch2": {
+   "out/walt-paycheck-ch2.mp4": "7a4241043a3d47884f4975a2bb0b776c"
+  },
+  "ch3": {
+   "out/walt-paycheck-ch3.mp4": "14b586474d4cbb40dd85b0ea3f40fbb4"
+  },
+  "ch4": {
+   "out/walt-paycheck-ch4.mp4": "f6ef3f42e4524ae4dee72f49fb1c8b21"
+  },
+  "ch5": {
+   "out/walt-paycheck-ch5-v2.mp4": "9089cf5a4beeece9c3112c91208576b3"
+  },
+  "ch6": {
+   "out/walt-paycheck-ch6.mp4": "86a030380a6fb25286b2e921ded3316c"
+  },
+  "ch7": {
+   "out/walt-paycheck-ch7.mp4": "cbb78fa16f5b041d1ba9b60a70008656"
+  },
+  "ch8": {
+   "out/walt-paycheck-ch8.mp4": "94325677ad6dd1d22272dca5801d1956"
+  },
+  "short1": {
+   "out/walt-short-01-payday-weigh-in-v5.mp4": "6d61a68eb75c6dd4f7f14184d9352541"
+  }
+ },
+ "join": {
+  "final/walt-anatomy-of-a-paycheck.mp4": "aeb7069b873c2bb473fba028a78897b8",
+  "frames": 36837
+ },
+ "history": [
+  {
+   "date": "2026-12-08",
+   "phase": "2",
+   "what": "not rebuilt in the cloud after Phase 2. Checked: a \"duration\" line gives the same concat bytes in ffmpeg 6.1.1 (synthetic, 1622 + 1622 frames); x264 threads stay as before in the cloud",
+   "changed": {}
+  }
+ ],
+ "approved": [
+  {
+   "what": "paycheck",
+   "date": "2026-12-06 14:26",
+   "by": "CEO",
+   "sentence": "Sasvim okej video, biće publishovan, ajmo dalje",
+   "md5": {
+    "final/walt-anatomy-of-a-paycheck.mp4": "aeb7069b873c2bb473fba028a78897b8",
+    "co/out/walt-paycheck-coldopen.mp4": "ab67e5690895468d33262077c85da333",
+    "ch1/out/walt-paycheck-ch1.mp4": "48d0dc146c65f923d93a73f6af1965c4",
+    "ch2/out/walt-paycheck-ch2.mp4": "7a4241043a3d47884f4975a2bb0b776c",
+    "ch3/out/walt-paycheck-ch3.mp4": "14b586474d4cbb40dd85b0ea3f40fbb4",
+    "ch4/out/walt-paycheck-ch4.mp4": "f6ef3f42e4524ae4dee72f49fb1c8b21",
+    "ch5/out/walt-paycheck-ch5-v2.mp4": "9089cf5a4beeece9c3112c91208576b3",
+    "ch6/out/walt-paycheck-ch6.mp4": "86a030380a6fb25286b2e921ded3316c",
+    "ch7/out/walt-paycheck-ch7.mp4": "cbb78fa16f5b041d1ba9b60a70008656",
+    "ch8/out/walt-paycheck-ch8.mp4": "94325677ad6dd1d22272dca5801d1956"
+   },
+   "note": "Short #1 v5 was sent with it; the CEO did not mention it separately"
+  }
+ ]
+}

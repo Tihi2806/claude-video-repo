@@ -1,13 +1,27 @@
 """waltkit.build: one part, phase by phase, with the same commands in the same order as paycheck-join/build_part.sh (Phase 1d):
-voice -> align -> events -> sound -> render (2 picture parts in parallel) -> concat -> mux. Outputs go to build/<episode>/<part>/.
-A phase is skipped when its inputs have not changed since it last ran (.phases.json keeps the MD5 of its inputs and its time);
+voice -> align -> events -> sound -> render -> concat -> mux. Outputs go to build/<episode>/<part>/.
+build.json (Phase 2e; was .phases.json) keeps, per phase: every input (files with MD5, environment variables, the environment from waltkit.env),
+every output with its MD5, the time it took. A phase is skipped only when its inputs are the same AND every output is still there with the
+recorded MD5. walt build <part> --dry says what would run and why. Approvals (walt approve) are added to build.json and the episode's reference.
+Word times (Phase 2e): voice writes the estimates once (cues.est.json); align always starts from them and writes cues.json, so a build that
+goes on gives the same cues.json as a build from zero.
 with WALT_BUDGET=<seconds> the build stops before a phase that would not fit and says what is next.
-usage: python3 -m waltkit.build <episode>/<part> [phase ...] [--from <phase>] [--force]"""
-import hashlib, json, os, subprocess, sys, time
+Picture parts (Phase 2c): an episode can fix their number (episode.json "pieces"; paycheck: 2, its approved reference); otherwise a part gets
+ceil(frames / 2400), at least 2. Render: all picture parts at once, two at a time (one process each, draws and encodes), or, when WALT_BUDGET is
+set and that would not fit, in steps: frames drawn by 4 workers into zstd files in WALT_TMP (default /tmp/walt), each step inside the budget,
+then one x264 run per picture part with the same command (same bytes). A picture part is one x264 run: if that run cannot fit in the budget,
+the build says so and stops before drawing anything; bytes are not changed to make it fit.
+usage: python3 -m waltkit.build <episode>/<part> [phase ...] [--from <phase>] [--force] [--dry]"""
+import hashlib, json, math, os, shutil, subprocess, sys, time
 from . import paths
 
 PHASES = ["voice", "align", "events", "sound", "render", "concat", "mux"]
 EST = {"voice": 40, "align": 6, "events": 5, "sound": 6, "concat": 3, "mux": 4}          # first-run guesses (s); render: 1.2 s per second of film
+MAX_PIECE = 2400                       # frames of a picture part, new episodes (Phase 2c, CEO 8.12.2026): one x264 run of ~40 s on the Mac VM
+SEG = 60                               # frames per drawing step (render in steps)
+ENC_FPS, DRAW_S = 55.0, 0.15           # first-run guesses: x264 frames per second (Mac VM: ~60), seconds per frame per drawing worker
+MARGIN = 8                             # seconds kept free in a budget
+TMP = os.environ.get("WALT_TMP", "/tmp/walt")
 
 def md5(p):
     if not os.path.exists(p): return None
@@ -15,51 +29,169 @@ def md5(p):
     with open(p, "rb") as f:
         for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
     return h.hexdigest()
-def kit_files(): d = os.path.join(paths.ROOT, "waltkit"); return sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith(".py"))
+def frames(p):
+    """number of video packets (= frames) in a file"""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", p], capture_output=True, text=True, check=True)
+    return int(r.stdout.strip())
+TOOLING = {"build.py", "join.py", "verify.py", "voice.py", "align.py", "sound.py"}    # kit modules that do not draw: not inputs of events / render
+def kit_files(scene=False):
+    d = os.path.join(paths.ROOT, "waltkit"); return sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith(".py") and not (scene and f in TOOLING))
+def font_files(): return sorted(os.path.join(paths.FONTS, f) for f in os.listdir(paths.FONTS))
+
+ENV_VARS = ("FPS", "HANDS", "FONTS", "CUES", "SCRIPT")                               # read by the kit or the scenes (finding 4 of the Phase 1 review)
+ENV_OF = {"voice": ("name", "kokoro-onnx", "onnxruntime", "numpy", "praat-parselmouth", "soundfile"), "align": ("name", "ffmpeg", "pocketsphinx"),
+          "events": ("name",), "sound": ("name", "ffmpeg", "numpy", "soundfile"), "render": ("name", "ffmpeg", "x264_threads", "skia-python", "numpy"),
+          "concat": ("name", "ffmpeg"), "mux": ("name", "ffmpeg")}
 
 class Part:
     def __init__(self, ref):
         self.ep, self.name = ref.strip("/").split("/"); self.src = paths.source_dir(self.ep, self.name); self.out = paths.build_dir(self.ep, self.name)
         self.cfg = json.load(open(os.path.join(self.src, "part.json"))); os.makedirs(os.path.join(self.out, "out"), exist_ok=True)
+        ep = os.path.join(paths.EPISODES, self.ep, "episode.json"); self.ep_cfg = json.load(open(ep)) if os.path.exists(ep) else {}
         self.module = f"episodes.{self.ep}.{self.name}.scenes"
         self.env = dict(os.environ, PYTHONPATH=paths.ROOT, FPS=os.environ.get("FPS", "60"), HANDS=os.environ.get("HANDS", "mitt"))
-        self.stamp = os.path.join(self.out, ".phases.json")
-        self.done = json.load(open(self.stamp)) if os.path.exists(self.stamp) else {}
+        self.stamp = os.path.join(self.out, "build.json")
+        self.rec = json.load(open(self.stamp)) if os.path.exists(self.stamp) else {"part": f"{self.ep}/{self.name}", "phases": {}}
+        self.done = self.rec["phases"]; self._fp = None
+
+    def fingerprint(self):
+        if self._fp is None:
+            from .env import fingerprint; self._fp = fingerprint()
+            if self._fp["x264_threads"] == "auto": self._fp["x264_threads"] = f"auto ({self._fp['cores']} cores)"     # x264 then depends on the cores
+        return self._fp
+    def save(self): json.dump(self.rec, open(self.stamp, "w"), indent=1)
 
     def scene_inputs(self):
-        """what the picture and the events depend on: the part's code, the episode's shared code, the kit, the word times (+ chapter 1's, if imported)"""
+        """what the picture and the events depend on: the part's code, the episode's shared code and episode.json, the kit, the fonts,
+        the word times (+ chapter 1's code and word times, if imported)"""
         ep = os.path.join(paths.EPISODES, self.ep); fs = [os.path.join(self.src, f) for f in sorted(os.listdir(self.src)) if f.endswith((".py", ".json"))]
-        fs += [os.path.join(ep, f) for f in sorted(os.listdir(ep)) if f.endswith(".py")] + kit_files() + [os.path.join(self.out, "cues.json")]
+        fs += [os.path.join(ep, f) for f in sorted(os.listdir(ep)) if f.endswith((".py", ".json"))] + kit_files(scene=True) + font_files() + [os.path.join(self.out, "cues.json")]
         for dep in self.cfg.get("after", []):
             d = paths.source_dir(self.ep, dep)
             if os.path.isdir(d): fs += [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith((".py", ".json"))] + [os.path.join(paths.build_dir(self.ep, dep), "cues.json")]
         return fs
     def inputs(self, ph):
         o, s, k = self.out, self.src, os.path.join(paths.ROOT, "waltkit")
-        if ph == "voice": return [os.path.join(s, "script.json"), os.path.join(k, "voice.py"), os.path.join(paths.MODELS, "voices-v1.0.bin")]
+        if ph == "voice": return [os.path.join(s, "script.json"), os.path.join(k, "voice.py"), os.path.join(paths.MODELS, "kokoro-v1.0.onnx"), os.path.join(paths.MODELS, "voices-v1.0.bin")]
         if ph == "align": return [os.path.join(s, "part.json"), os.path.join(k, "align.py"), os.path.join(o, "voice.wav"), os.path.join(o, "cues.est.json")]
         if ph in ("events", "render"): return self.scene_inputs()
         if ph == "sound": return [os.path.join(o, "voice.wav"), os.path.join(o, "events.json"), os.path.join(k, "sound.py")]
-        if ph == "concat": return [os.path.join(o, "out", "c0.mp4"), os.path.join(o, "out", "c1.mp4")]
-        if ph == "mux": return [os.path.join(o, "out", "pic.mp4"), os.path.join(o, "out", "mix.wav")]
-    def key(self, ph): return hashlib.md5(json.dumps([(os.path.relpath(f, paths.ROOT), md5(f)) for f in self.inputs(ph)]).encode()).hexdigest()
+        if ph == "concat": return [os.path.join(o, "out", c) for c in self.piece_files()]
+        if ph == "mux": return [os.path.join(s, "part.json"), os.path.join(o, "out", "pic.mp4"), os.path.join(o, "out", "mix.wav")]
+    def outputs(self, ph):
+        return {"voice": ["voice.wav", "cues.est.json"], "align": ["cues.json"], "events": ["events.json"], "sound": ["out/mix.wav"],
+                "render": [f"out/{c}" for c in self.piece_files()], "concat": ["out/pic.mp4"], "mux": [f"out/{self.cfg['out']}.mp4"]}[ph]
+    def input_record(self, ph):
+        fp = self.fingerprint(); r = {os.path.relpath(f, paths.ROOT): md5(f) for f in self.inputs(ph)}
+        if ph in ("events", "render"): r.update({f"env:{v}": os.environ.get(v, self.env.get(v)) for v in ENV_VARS})
+        if ph == "render": r["pieces"] = self.pieces()
+        r.update({f"env.{e}": fp.get(e) for e in ENV_OF[ph]}); return r
+    def key(self, ph): return hashlib.md5(json.dumps(sorted(self.input_record(ph).items())).encode()).hexdigest()
+    def why(self, ph):
+        """None when the phase can be skipped, else the reason it runs"""
+        d = self.done.get(ph)
+        if not d or "inputs" not in d: return "no record"
+        now = self.input_record(ph); ch = [k for k in sorted(set(now) | set(d["inputs"])) if now.get(k) != d["inputs"].get(k)]
+        if ch: return "inputs changed: " + ", ".join(ch[:6]) + (" ..." if len(ch) > 6 else "")
+        bad = [f for f, h in d.get("outputs", {}).items() if md5(os.path.join(self.out, f)) != h]
+        if bad: return "output missing or changed: " + ", ".join(bad)
+        return None
+    def record(self, ph, seconds):
+        self.done[ph] = {"inputs": self.input_record(ph), "outputs": {f: md5(os.path.join(self.out, f)) for f in self.outputs(ph)},
+                         "seconds": round(seconds, 1), "at": time.strftime("%Y-%m-%d %H:%M:%S")}
+        self.rec["env"] = self.fingerprint(); self.rec["kit"] = hashlib.md5("".join(md5(f) for f in kit_files()).encode()).hexdigest(); self.save()
+
+    # ---------------------------------------------------------------- picture parts (Phase 2c)
+    def nframes(self):
+        k = self.key("events")
+        if self.rec.get("frames", {}).get("key") != k:
+            r = subprocess.run(self.py("-m", self.module, "n"), cwd=self.out, env=self.env, capture_output=True, text=True, check=True)
+            self.rec["frames"] = {"key": k, "n": int(r.stdout.split()[-1])}
+        return self.rec["frames"]["n"]
+    def pieces(self):
+        p = self.ep_cfg.get("pieces"); return p if p else max(2, math.ceil(self.nframes() / MAX_PIECE))
+    def ranges(self):
+        N, n = self.nframes(), self.pieces(); return [(N * i // n, N * (i + 1) // n) for i in range(n)]
+    def piece_files(self): return [f"c{i}.mp4" for i in range(self.pieces())]
+    def rate(self, name, default):
+        return self.rec.get("rates", {}).get(name, default)
+    def set_rate(self, name, v): self.rec.setdefault("rates", {})[name] = round(v, 4)
+
+    def steps_started(self):
+        """a render in steps of the same inputs is under way (picture parts encoded or frames drawn): it goes on in steps"""
+        st = self.rec.get("render.steps", {}); tmp = os.path.join(TMP, self.ep, self.name, self.key("render")[:12])
+        return st.get("key") == self.key("render") and (any(st.get("encoded", {}).values()) or (os.path.isdir(tmp) and any(f.endswith(".zst") for f in os.listdir(tmp))))
+
+    def render_direct(self):
+        n = self.pieces(); t0 = time.time()
+        for g in range(0, n, 2):                                                    # two picture parts at a time, as paycheck's 2
+            ps = [subprocess.Popen(self.py("-m", self.module, "chunk", str(i), str(n), f"out/c{i}.mp4"), cwd=self.out, env=self.env) for i in range(g, min(n, g + 2))]
+            assert all(p.wait() == 0 for p in ps), "a picture part failed"
+        shutil.rmtree(os.path.join(TMP, self.ep, self.name), ignore_errors=True); self.rec.pop("render.steps", None)   # frames of an older render in steps
+        print("render seconds", round(time.time() - t0, 1)); return True
+
+    def render_steps(self, budget, t_start):
+        """draw in steps into WALT_TMP, encode each picture part in one run; returns True when every picture part is encoded"""
+        rng = self.ranges(); n = len(rng); left = lambda: budget - (time.time() - t_start) - MARGIN
+        enc = self.rate("enc_fps", ENC_FPS); need = max(b - a for a, b in rng) / enc
+        if need > budget - MARGIN:
+            print(f"STOP: a picture part of {max(b - a for a, b in rng)} frames is one x264 run of ~{need:.0f} s; this command may take {budget:.0f} s. "
+                  f"Nothing drawn, nothing changed. Run it where the measured command limit is at least {need + MARGIN + 5:.0f} s"
+                  + ("" if self.ep_cfg.get("pieces") else f" (or lower MAX_PIECE)") + "."); return None
+        tmp = os.path.join(TMP, self.ep, self.name, self.key("render")[:12]); os.makedirs(tmp, exist_ok=True)
+        st = self.rec.get("render.steps", {}); st = st if st.get("key") == self.key("render") else {"key": self.key("render"), "encoded": {}}
+        self.rec["render.steps"] = st
+        for i, (a, b) in enumerate(rng):
+            out = os.path.join(self.out, "out", f"c{i}.mp4")
+            if st["encoded"].get(f"c{i}.mp4") and st["encoded"][f"c{i}.mp4"] == md5(out): print(f"c{i}: encoded earlier"); continue
+            segs = [(x, min(x + SEG, b)) for x in range(a, b, SEG)]; fn = lambda x, y: os.path.join(tmp, f"c{i}-{x:06d}-{y:06d}.zst")
+            todo = [sg for sg in segs if not os.path.exists(fn(*sg))]; run_ = []; drawn = 0
+            free, need_b = __import__("shutil").disk_usage(tmp).free, sum(y - x for x, y in todo) * 450_000     # zstd -1 frames: 170-330 KB (Phase 1)
+            if free < need_b: print(f"STOP: c{i} needs ~{need_b / 1e9:.1f} GB in {tmp}, {free / 1e9:.1f} GB free. Nothing changed."); return None
+            while todo or run_:
+                per = self.rate("draw_s", DRAW_S) * SEG
+                while todo and len(run_) < 4 and left() > per:
+                    x, y = todo.pop(0); cmd = f"{sys.executable} -m {self.module} raw {x} {y} | zstd -1 -q -f -o {fn(x, y)}.part && mv {fn(x, y)}.part {fn(x, y)}"
+                    run_.append((subprocess.Popen(["bash", "-c", "set -o pipefail; " + cmd], cwd=self.out, env=self.env), time.time(), y - x))
+                if not run_: break
+                time.sleep(0.2)
+                for r in [r for r in run_ if r[0].poll() is not None]:
+                    assert r[0].returncode == 0, "a drawing step failed"; run_.remove(r); drawn += r[2]; self.set_rate("draw_s", (time.time() - r[1]) / r[2])
+            missing = sum(1 for sg in segs if not os.path.exists(fn(*sg)))
+            print(f"c{i}: {drawn} frames drawn now, {len(segs) - missing}/{len(segs)} steps on disk ({tmp})", flush=True)
+            if missing: return False
+            if left() < (b - a) / enc: print(f"c{i}: encoding needs ~{(b - a) / enc:.0f} s, {max(0, left()):.0f} s left in this command"); return False
+            t0 = time.time(); files = " ".join(fn(*sg) for sg in segs)
+            subprocess.run(["bash", "-c", f"set -o pipefail; zstd -dcq {files} | {sys.executable} -m {self.module} enc {i} {n} out/c{i}.mp4"], cwd=self.out, env=self.env, check=True)
+            assert frames(out) == b - a, (out, frames(out), b - a)
+            self.set_rate("enc_fps", (b - a) / (time.time() - t0)); st["encoded"][f"c{i}.mp4"] = md5(out)
+            for sg in segs:                                                         # the drawn frames are not needed any more (WALT_TMP, outside the connected folder)
+                try: os.remove(fn(*sg))
+                except OSError: pass
+            print(f"c{i}: encoded {b - a} frames in {time.time() - t0:.1f} s"); self.save()
+        return True
 
     def run(self, cmd, **kw): print("$", " ".join(cmd), flush=True); subprocess.run(cmd, cwd=self.out, env=self.env, check=True, **kw)
     def py(self, *a): return [sys.executable] + list(a)
 
     def phase(self, ph):
-        if ph == "voice": self.run(self.py("-m", "waltkit.voice", os.path.join(self.src, "script.json"), self.out))
-        elif ph == "align":
-            if self.cfg.get("align") is None: print("align: none for this part (word times stay estimates)")
-            else: self.run(self.py("-m", "waltkit.align", os.path.join(self.src, "part.json"), "cues.json", "voice.wav"))
+        if ph == "voice":
+            self.run(self.py("-m", "waltkit.voice", os.path.join(self.src, "script.json"), self.out))
+            shutil.copyfile(os.path.join(self.out, "cues.json"), os.path.join(self.out, "cues.est.json"))    # the estimates, kept as they came out of the voice
+        elif ph == "align":                                                         # always from the estimates (finding 5 of the Phase 1 review)
+            if self.cfg.get("align") is None:
+                shutil.copyfile(os.path.join(self.out, "cues.est.json"), os.path.join(self.out, "cues.json")); print("align: none for this part (word times stay estimates)")
+            else: self.run(self.py("-m", "waltkit.align", os.path.join(self.src, "part.json"), "cues.est.json", "cues.json", "voice.wav"))
         elif ph == "events": self.run(self.py("-m", self.module, "events"))
         elif ph == "sound": self.run(self.py("-m", "waltkit.sound"))
-        elif ph == "render":
-            t0 = time.time(); ps = [subprocess.Popen(self.py("-m", self.module, "chunk", str(i), "2", f"out/c{i}.mp4"), cwd=self.out, env=self.env) for i in range(2)]
-            assert all(p.wait() == 0 for p in ps), "a picture part failed"; print("render seconds", round(time.time() - t0, 1))
-        elif ph == "concat":
-            open(os.path.join(self.out, "out", "list.txt"), "w").write("file 'c0.mp4'\nfile 'c1.mp4'\n")
+        elif ph == "render": return self.render_direct()
+        elif ph == "concat":                                                     # Phase 2a: a "duration" line per file (ffmpeg 4.4.2 rounds a file's length to 1 ms otherwise)
+            fps = int(self.env["FPS"]); cs = self.piece_files()
+            open(os.path.join(self.out, "out", "list.txt"), "w").write("".join(f"file '{c}'\nduration {frames(os.path.join(self.out, 'out', c)) / fps:.6f}\n" for c in cs))
             self.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "out/list.txt", "-c", "copy", "out/pic.mp4"])
+            from .checks import frames as _fr
+            k, mx, end = _fr.check(os.path.join(self.out, "out", "pic.mp4"), fps, sum(frames(os.path.join(self.out, "out", c)) for c in cs))
+            print(f"pic.mp4: {k} frames, largest step {mx:.4f} frame")
         elif ph == "mux":
             name = self.cfg["out"]
             self.run(["ffmpeg", "-v", "error", "-y", "-i", "out/pic.mp4", "-i", "out/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
@@ -74,20 +206,26 @@ class Part:
             except Exception: return 120
         return EST[ph]
 
-    def build(self, phases, force=False):
+    def build(self, phases, force=False, dry=False):
         budget = float(os.environ.get("WALT_BUDGET", "0")); t_start = time.time()
         for ph in phases:
-            if not force and ph in self.done and self.done[ph].get("key") == self.key(ph): print(f"[{ph}] unchanged, skipped"); continue
-            if budget and time.time() - t_start + self.estimate(ph) > budget:
+            w = "forced" if force else self.why(ph)
+            if dry: print(f"[{ph}] " + (f"would run: {w}" if w else "unchanged")); continue
+            if not w: print(f"[{ph}] unchanged, skipped"); continue
+            if budget and ph != "render" and time.time() - t_start + self.estimate(ph) > budget:
                 print(f"STOP before [{ph}] (budget {budget:.0f} s, ~{self.estimate(ph):.0f} s needed). Next: walt build {self.ep}/{self.name} --from {ph}"); return False
-            if ph == "voice": self.done.pop("align", None)
-            print(f"[{ph}]", flush=True); t0 = time.time(); self.phase(ph)
-            self.done[ph] = {"key": self.key(ph), "seconds": round(time.time() - t0, 1), "at": time.strftime("%Y-%m-%d %H:%M:%S")}
-            json.dump(self.done, open(self.stamp, "w"), indent=1); print(f"[{ph}] {self.done[ph]['seconds']} s", flush=True)
+            print(f"[{ph}] ({w})", flush=True); t0 = time.time()
+            if ph == "render" and budget and (os.environ.get("WALT_RENDER") == "steps" or self.steps_started() or time.time() - t_start + self.estimate(ph) > budget - MARGIN):
+                print(f"[render] in steps (budget {budget:.0f} s)", flush=True); ok = self.render_steps(budget, t_start); self.save()
+                if not ok:
+                    if ok is False: print(f"STOP in [render]: not finished in this command. Next: walt build {self.ep}/{self.name} --from render")
+                    return False
+            else: self.phase(ph)
+            self.record(ph, time.time() - t0); print(f"[{ph}] {self.done[ph]['seconds']} s", flush=True)
         return True
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; ref = a.pop(0); force = "--force" in a; a = [x for x in a if x != "--force"]
+    a = sys.argv[1:]; ref = a.pop(0); force, dry = "--force" in a, "--dry" in a; a = [x for x in a if x not in ("--force", "--dry")]
     if "--from" in a: i = a.index("--from"); ph = PHASES[PHASES.index(a[i + 1]):]
     else: ph = a or PHASES
-    sys.exit(0 if Part(ref).build(ph, force) else 3)
+    sys.exit(0 if Part(ref).build(ph, force, dry) else 3)

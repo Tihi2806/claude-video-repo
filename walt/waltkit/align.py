@@ -1,6 +1,8 @@
 """[waltkit.align = paycheck-ch1/align_fix.py and its copies align_fix4/5/8 (Phase 1). The copies differed only in the words they
 replace before aligning; that list is now the part's data (part.json "align"), applied in order, as the copies chained .replace().
-usage (in the part's build folder): python3 -m waltkit.align part.json [cues.json] [voice.wav]]
+usage (in the part's build folder): python3 -m waltkit.align part.json [cues.est.json] [cues.json] [voice.wav]]
+[Phase 2e: always starts from the estimates (cues.est.json, written once by the voice phase) and writes cues.json; it no longer copies
+cues.json to cues.est.json by file time, which let a second run take measured times as estimates (finding 5 of the Phase 1 review).]
 Replace the estimated word times in cues.json with measured ones (pocketsphinx forced alignment), where a word aligns.
 Keeps the estimate for a word that does not align. Writes cues.json in place (the estimates are saved once as cues.est.json).
 usage: python3 align_fix.py [cues.json] [voice.wav]"""
@@ -9,10 +11,9 @@ from pocketsphinx import Decoder
 def _sub(s, repl):
     for a, b in repl: s = s.replace(a, b)
     return s
-def main(cues, voice, repl):
-    if not os.path.exists("cues.est.json") or os.path.getmtime("cues.est.json") < os.path.getmtime(cues): shutil.copy(cues, "cues.est.json")
+def main(est, cues, voice, repl):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", voice, "-ar", "16000", "-ac", "1", "-sample_fmt", "s16", "_v16.wav"], check=True)
-    w = wave.open("_v16.wav"); pcm = w.readframes(w.getnframes()); sr = 16000; D = json.load(open(cues)); n = tot = 0; worst = 0.0
+    w = wave.open("_v16.wav"); pcm = w.readframes(w.getnframes()); sr = 16000; D = json.load(open(est)); n = tot = 0; worst = 0.0
     for cu in D["cues"]:
         a, b = max(0, cu["start"] - 0.15), cu["end"] + 0.15; seg = pcm[int(a * sr) * 2:int(b * sr) * 2]; tot += len(cu["words"])
         text = _sub(re.sub(r"[^a-z' ]", "", cu["text"].lower().replace("-", " ")).strip(), repl)   # "walt's" is not in the dictionary; "waltz" sounds the same
@@ -33,5 +34,5 @@ def main(cues, voice, repl):
 
 if __name__ == "__main__":
     import json as _json
-    _a = sys.argv[1:] + ["cues.json", "voice.wav"][len(sys.argv) - 2:]
-    main(_a[1], _a[2], [tuple(p) for p in _json.load(open(_a[0]))["align"]])
+    _a = sys.argv[1:] + ["cues.est.json", "cues.json", "voice.wav"][len(sys.argv) - 2:]
+    main(_a[1], _a[2], _a[3], [tuple(p) for p in _json.load(open(_a[0]))["align"]])

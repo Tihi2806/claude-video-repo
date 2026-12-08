@@ -1,0 +1,10 @@
+2e (Mac, 8.12.2026)
+build.json umesto .phases.json: ulazi po fazi (fajlovi + MD5, env FPS/HANDS/FONTS/CUES/SCRIPT, fontovi, kokoro-v1.0.onnx + voices, okruženje iz waltkit.env), izlazi + MD5; faza se preskače samo kad su i ulazi i izlazi isti; --dry kaže zašto.
+render/events zavise samo od modula koji crtaju (bez build, join, verify, voice, align, sound).
+align uvek od cues.est.json (voice ga upiše jednom).
+walt verify paycheck: referenca episodes/paycheck/reference/<env>.json; walt approve: odobrenje + MD5 u referencu i build.json (samo kad verify kaže isto).
+ceo build od nule završnim kodom, 10 delova (WALT_BUDGET 75-165, render direktno ili u koracima), pa walt join: 83/83 isto kao mac.json.
+--dry posle builda: 70/70 faza unchanged. HANDS, FPS, FONTS, CUES: events + render "inputs changed"; pic.mp4 sklonjen: concat "output missing", mux "inputs changed".
+nalaz 5: stari align pri 2. puštanju prepiše cues.est.json izmerenim vremenima (e513d43d -> 19a00d0c); novi ne. Promena spiska zamena (prazan pa pravi): i stari i novi daju 19a00d0c = od nule (rizik se u pogl. 1 nije ostvario).
+walt approve (kopija u /tmp): upisano u referencu i build.json; posle izmene events.json odbijeno ("1 files not the same"). Pravi mac.json: approved [].
+stari .phases.json ostaju u build/ (brisanje nije dozvoljeno); novi kod ih ne čita.

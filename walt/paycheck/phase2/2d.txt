@@ -1,0 +1,11 @@
+2d x264 niti (Mac, 8.12.2026)
+x264 sam bira: threads=6 lookahead_threads=2 (4 jezgra; delovi slike, Short, početci u spoju)
+co c0 (499 kadrova, isti sirovi kadrovi), MD5 prema referenci c6dbe7d1...:
+  4 jezgra auto = ref | 4 jezgra -threads 6 = ref
+  2 jezgra auto: threads=3 lookahead_threads=1 -> NOVO fc65ca7f... | 2 jezgra -threads 6 = ref
+  3 jezgra auto: threads=4 lookahead_threads=1 -> NOVO de6dfb74... | 3 jezgra -threads 6 = ref
+  1 jezgro -threads 6 = ref
+posle izmene (film.x264 i join: -threads 6):
+  co ceo build na 2 jezgra (taskset): c0 c1 pic film = ref
+  short1 ceo build na 4 jezgra: c0 c1 pic film = ref
+  walt join paycheck na 2 jezgra: film 8d2ac226... = 2b, 11/11 fajlova isto

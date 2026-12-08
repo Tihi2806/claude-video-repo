@@ -1,0 +1,16 @@
+co | c0.mp4 isto | c1.mp4 isto | pic.mp4 isto | walt-paycheck-coldopen.mp4 isto | korak 1.0000, kraj +0.0000 kadra
+ch4 | c0.mp4 isto | c1.mp4 isto | pic.mp4 isto | walt-paycheck-ch4.mp4 isto | korak 1.0000, kraj +0.0000 kadra
+ch6 | c0.mp4 isto | c1.mp4 isto | pic.mp4 isto | walt-paycheck-ch6.mp4 isto | korak 1.0000, kraj +0.0000 kadra
+short1 | c0.mp4 isto | c1.mp4 isto | pic.mp4 isto | walt-short-01-payday-weigh-in-v5.mp4 isto | korak 1.0000, kraj -0.0000 kadra
+ch1 | c0.mp4 isto | c1.mp4 isto | pic.mp4 NOVO 56e12b618593aee8168fd2f44675746b | walt-paycheck-ch1.mp4 NOVO 4c2a4cd9a477732f49e42bd6fdf59706 | korak 1.0000, kraj +0.0000 kadra | paketi 3244/3244 isti (3244), dekodirani kadrovi 3244/3244 isti (3244)
+ch2 | c0.mp4 isto | c1.mp4 isto | pic.mp4 NOVO cc997956a112d326aff38881a52a7bcc | walt-paycheck-ch2.mp4 NOVO 42b5cfd07a8ec052e6897cae815dc9af | korak 1.0000, kraj +0.0000 kadra | paketi 3569/3569 isti (3569), dekodirani kadrovi 3569/3569 isti (3569)
+ch3 | c0.mp4 isto | c1.mp4 isto | pic.mp4 NOVO 199b80331eb469267b03e72f0b1f7d65 | walt-paycheck-ch3.mp4 NOVO 628a5e8e1805364bf3cd9a07d818e4a6 | korak 1.0000, kraj +0.0000 kadra | paketi 4042/4042 isti (4042), dekodirani kadrovi 4042/4042 isti (4042)
+ch5 | c0.mp4 isto | c1.mp4 isto | pic.mp4 NOVO cee0216f6b1427bffbd3dd0cfa6117a4 | walt-paycheck-ch5-v2.mp4 NOVO 635ef3db366083acce2fc0db3a28a24a | korak 1.0000, kraj +0.0000 kadra | paketi 4934/4934 isti (4934), dekodirani kadrovi 4934/4934 isti (4934)
+ch7 | c0.mp4 isto | c1.mp4 isto | pic.mp4 NOVO 4f5c558e576e126d90b203a43bfbdd35 | walt-paycheck-ch7.mp4 NOVO 37b06f65b44afeaa7a4cc7fa9def2d11 | korak 1.0000, kraj +0.0000 kadra | paketi 4546/4546 isti (4546), dekodirani kadrovi 4546/4546 isti (4546)
+ch1 zvuk u filmu (paketi): isto
+ch2 zvuk u filmu (paketi): isto
+ch3 zvuk u filmu (paketi): isto
+ch5 zvuk u filmu (paketi): isto
+ch7 zvuk u filmu (paketi): isto
+ch8 (c0/c1 iz reference, u /tmp) | pic.mp4 isto | korak 1.0000
+ch8 | walt build render u jednoj komandi: 123 s | out/c0.mp4 isto out/c1.mp4 isto out/pic.mp4 isto out/walt-paycheck-ch8.mp4 isto 
