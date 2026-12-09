@@ -1,0 +1,21 @@
+[expired] bls-wkyeng: the Q4 2026 release of Usual Weekly Earnings replaces Q3 2026 (on 2027-01-15)
+    check: median usual weekly earnings of full-time wage and salary workers in the newest release (the page always shows the newest one) · https://www.bls.gov/news.release/wkyeng.htm · opened 2026-12-03
+    figures: gross = $1,232 · changes with them: tax_yr, fed1, ss1, med1, net1, gap1, k401, fica_wages, fedw, ss, med, tax0, fed, taken0, diff0, net
+[expired] irs-pub15t: the final Pub. 15-T for 2027 replaces the draft (on 2027-01-04)
+    check: the 2027 percentage method for a weekly payroll, single: does it still give the draft's result · https://www.irs.gov/individuals/employees/tax-withholding · opened 2026-12-03
+    figures: -
+[due soon] state-tax: the 2027 table replaces 2026 (on 2027-02-15)
+    check: Texas: still no individual income tax · opened 2026-12-03
+    figures: state = $0 · changes with them: net
+[due soon] irs-season: the 2027 filing season: "last filing season" holds while it runs, then the 2027 statistics replace it (on 2027-03-01)
+    check: average refund in the newest filing season statistics · https://www.irs.gov/node/167596 · opened 2026-12-06
+    figures: avg_refund = $3,366
+[ok] ssa-cbb: SSA announces the 2028 contribution and benefit base (on 2027-10-15)
+    check: 6.2% and the wage base the description names · https://www.ssa.gov/oact/cola/cbb.html · opened 2026-12-03
+    figures: ss_rate = 6.2% · changes with them: ss1, net1, gap1, ss, net
+[ok] irs-ir-2026-133: the IRS inflation adjustments for tax year 2028 (on 2027-10-15)
+    check: the episode keeps the 2027 figures: is a 2028 note needed · https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts · opened 2026-12-06
+    figures: std = $16,600, b10 = $12,800, b12_top = $52,025 · changes with them: tax_yr, fed1, net1, gap1, tax0, fed, taken0, diff0, net
+[ok] bls-premiums: the March 2027 figures replace March 2026 (on 2027-09-30)
+    check: employee share of the premium, single coverage · https://www.bls.gov/ebs/factsheets/medical-care-premiums-in-the-united-states.htm · opened 2026-12-03
+    figures: health = $39.46 · changes with them: fica_wages, fedw, ss, med, tax0, fed, taken0, diff0, net

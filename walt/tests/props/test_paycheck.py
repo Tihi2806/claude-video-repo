@@ -8,7 +8,7 @@ from waltkit.props.pencil import Note, Pencil, stroke, loop
 from waltkit.props import plate as PL
 from waltkit.props.counter import count, steps, Counter
 from waltkit.props.receipt import Receipt
-from waltkit.facts import load
+from waltkit.facts.report import load
 M = {p: importlib.import_module(f"episodes.paycheck.{p}.scenes") for p in ("ch1", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8")}
 rows = []
 def report(what, same, n, note=""): rows.append((what, same, n, note)); print(f"  {'isto' if same else 'NIJE ISTO':<9} {what}: {n}{(' · ' + note) if note else ''}", flush=True)

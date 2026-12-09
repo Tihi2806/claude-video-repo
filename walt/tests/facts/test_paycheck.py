@@ -3,7 +3,8 @@ description have: the values of chapters 1 and 8, five chips of chapter 1, the c
 Sources block of the description v1. usage: walt py tests.facts.test_paycheck"""
 import json, os
 from waltkit import paths
-from waltkit.facts import load, MINUS
+from waltkit.facts import MINUS
+from waltkit.facts.report import load, description, numbers, due as due_list
 F = load(os.path.join(os.path.dirname(os.path.realpath(__file__)), "paycheck")); ok = 0
 def same(what, a, b):
     global ok; assert a == b, f"{what}:\n  facts: {a!r}\n  paycheck: {b!r}"; ok += 1
@@ -41,11 +42,12 @@ DESC = """Sources (each opened Dec 3–6, 2026)
 • Form W-2: IRS, About Form W-2
 • Refunds, amounts owed, new W-4: IRS Topics 301, 306 and 753
 • Average refund, about $3,400 last filing season: IRS, Filing season statistics for week ending Oct. 16, 2026 · https://www.irs.gov/node/167596"""
-same("description Sources block (v1, as published in the notes)", F.description(), DESC)
-due = F.due("2027-01-30")
-same("due list: sources with an expiry", [r["source"] for r in due], ["bls-wkyeng", "irs-pub15t", "irs-season"])
+same("description Sources block (v1, as published in the notes)", description(F), DESC)
+due = due_list(F, "2027-01-30")
+same("due list: sources with a date of the next look (fix 4; irs-tc751 is never)", [(r["source"], r["state"]) for r in due], [("bls-wkyeng", "expired"), ("irs-pub15t", "expired"),
+     ("state-tax", "due soon"), ("irs-season", "due soon"), ("ssa-cbb", "ok"), ("irs-ir-2026-133", "ok"), ("bls-premiums", "ok")])
 same("due list: BLS Q4 changes the chain", set(due[0]["changes"]) >= {"ss1", "fed1", "net1", "k401", "fed", "net", "diff0"}, True)
-miss = {p: [(c["id"], F.numbers(c.get("show", c["text"]))) for c in json.load(open(os.path.join(paths.EPISODES, "paycheck", p, "script.json")))["cues"]] for p in ("co", "ch1")}
+miss = {p: [(c["id"], numbers(F, c.get("show", c["text"]))) for c in json.load(open(os.path.join(paths.EPISODES, "paycheck", p, "script.json")))["cues"]] for p in ("co", "ch1")}
 miss = {p: [(i, m) for i, m in v if m] for p, v in miss.items()}
 print(f"{ok} checks the same")
 print("numbers on screen (show text) that the test figures do not explain:", json.dumps(miss, ensure_ascii=False))

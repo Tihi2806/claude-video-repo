@@ -1,37 +1,40 @@
 """waltkit.facts (Phase 3a): an episode's numbers and where each one comes from, in one place.
   episodes/<ep>/sources.json   every source: what it backs, how it is named (cite: description, tag: chip, line: receipt), url, opened, expires
   episodes/<ep>/figures.py     every figure: F = Figures(__file__); F.src / F.example / F.const / F.calc / F.same / F.say; F.done()
-From them come the chip "exact: ..." (F.exact, F.cite), a receipt line (F.item), the Sources block of the YouTube description (F.description)
-and the list for the scheduled number check (F.due). A part reads them with `from episodes.<ep>.figures import F`; both files sit in the
-episode folder, so build counts them as inputs of every part's events and render.
+This file is the core a part draws with: values, formats, the chip "exact: ..." (F.exact, F.cite), a receipt line (F.item). It is an input of
+the events and the render of every part that reads F (`from episodes.<ep>.figures import F`). What is made besides the screen (the Sources
+block of the description, the list for the scheduled number check, numbers no figure explains, the table, walt facts) is in
+waltkit.facts.report, which no part imports, so a change there asks for no render. The build does not hash figures.py and sources.json: it
+remembers what they can put on screen (report.screen), so a new opened or expires date asks for no render either (Phase 3a fix 3).
 Expressions are written as on screen: × ÷ − + ( ), names of figures, plain numbers ("52", "0.10", "5%"). A name may carry its own number
 of decimals for one mention: gross:.2 -> $1,232.00. Formats: "$" money (cents only when there are cents), "%" (0.062 -> 6.2%), "n" (7,800).
-usage: walt facts <episode|folder> [--description] [--due YYYY-MM-DD] [--days N] [--json] [--show <part> ...]"""
-import datetime, json, math, os, re, sys
+The arithmetic is decimal (a figure enters as its shortest form: 0.0145 is 0.0145) and every rounding is half up, away from zero, as a
+calculator does it: 1.45% × $1,250 = $18.13, $18.50 said as $19 (fix 1). A percentage is one number: "÷ 5%" divides by 0.05 (fix 2).
+Every source behind F.src, and every source that has expires, says when it is looked at again: {"on": "YYYY-MM-DD"} (the date of the next
+look, always a date) or {"never": "why"}; F.done() stops without it (fix 4)."""
+import datetime, json, math, os, re
+from decimal import Decimal, ROUND_HALF_UP
 
 MINUS = "−"
 _TOK = re.compile(r"(?P<name>[A-Za-z_][A-Za-z0-9_]*)(?::\.(?P<nd>\d))?|(?P<num>\d+(?:\.\d+)?)(?P<pct>%)?|(?P<op>[×÷−+*/()\-])|(?P<sp>\s+)")
 _PY = {"×": "*", "÷": "/", "−": "-", "+": "+", "*": "*", "/": "/", "(": "(", ")": ")", "-": "-"}
 
-NUM = re.compile(r"\$(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)([KkMm]?)|(\d+(?:\.\d+)?)%")      # $1,232 · $76.38 · $60K · 6.2%
+def _dec(v): return v if isinstance(v, Decimal) else Decimal(repr(float(v)))
+def _q(v, nd):
+    """v rounded to nd decimals (nd < 0: to tens, hundreds), half up, away from zero: the calculator's rule (Phase 3a fix 1)"""
+    return _dec(v).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)
+def rnd(v, nd): return float(_q(v, nd))
 def money(v, nd=None, sign=""):
     """$1,232 · $76.38 · nd=2: $1,232.00 · sign "−": −$61.60 (never on zero: $0.00)"""
-    nd = (0 if abs(v - round(v)) < 1e-9 else 2) if nd is None else nd; s = f"${abs(v):,.{nd}f}"
-    return MINUS + s if (v < 0 or sign == MINUS) and round(abs(v), nd) != 0 else s
+    nd = (0 if abs(v - round(v)) < 1e-9 else 2) if nd is None else nd; a = _q(abs(v), nd); s = f"${a:,.{nd}f}"
+    return MINUS + s if (v < 0 or sign == MINUS) and a != 0 else s
 def pct(v, nd=None):
-    s = f"{v * 100:.{nd}f}" if nd is not None else f"{v * 100:.4f}".rstrip("0").rstrip("."); return s + "%"
+    s = f"{_q(_dec(v) * 100, nd):.{nd}f}" if nd is not None else f"{v * 100:.4f}".rstrip("0").rstrip("."); return s + "%"
 def num(v, nd=None):
-    nd = (0 if abs(v - round(v)) < 1e-9 else 2) if nd is None else nd; return f"{v:,.{nd}f}"
+    nd = (0 if abs(v - round(v)) < 1e-9 else 2) if nd is None else nd; return f"{_q(v, nd):,.{nd}f}"
 FMT = {"$": money, "%": pct, "n": num}
 def fmt(v, kind, nd=None): return FMT[kind](v, nd)
 def _date(s): return datetime.date.fromisoformat(s) if s else None
-def span(dates):
-    """Dec 3–6, 2026 · Nov 28 – Dec 6, 2026 · Dec 31, 2026 – Jan 2, 2027 · Dec 3, 2026"""
-    a, b = min(dates), max(dates); m = lambda d: d.strftime("%b")
-    if a == b: return f"{m(a)} {a.day}, {a.year}"
-    if a.year != b.year: return f"{m(a)} {a.day}, {a.year} – {m(b)} {b.day}, {b.year}"
-    if a.month != b.month: return f"{m(a)} {a.day} – {m(b)} {b.day}, {b.year}"
-    return f"{m(a)} {a.day}–{b.day}, {a.year}"
 
 class Source:
     FIELDS = ("id", "org", "what", "cite", "opened")
@@ -46,6 +49,15 @@ class Source:
     def chip(self): return self.d.get("tag") or self.org
     @property
     def receipt(self): return self.d.get("line") or self.org
+    def expiry(self):
+        """None when expires says when the source is looked at again ({"on": "YYYY-MM-DD"} or {"never": "why"}), else what is wrong (fix 4)"""
+        e = self.expires; on, never = e.get("on"), e.get("never")
+        if not e: return 'no expires: {"on": "YYYY-MM-DD"} (the next look) or {"never": "why"}'
+        if on is not None and never is not None: return "both on and never"
+        if never is not None: return None if isinstance(never, str) and never.strip() else "never without why"
+        if on is None: return "no date: on is the date of the next look (YYYY-MM-DD), or never with why"
+        try: datetime.date.fromisoformat(on); return None
+        except (TypeError, ValueError): return f"on {on!r} is not a date (YYYY-MM-DD)"
 
 class Fig:
     def __init__(self, name, value, kind, fmt_, source=None, expr=None, why=""):
@@ -75,14 +87,14 @@ class Figures:
         """a plain number of the arithmetic (52 weeks)"""
         return self._add(Fig(name, float(value), "const", fmt, why=why))
     def calc(self, name, expr, fmt="$", nd=2, why=""):
-        """a figure computed from others, rounded to nd decimals (None: not rounded)"""
-        v = self.eval(expr); return self._add(Fig(name, round(v, nd) if nd is not None else v, "calc", fmt, expr=expr, why=why))
+        """a figure computed from others in decimal arithmetic, rounded half up to nd decimals (None: not rounded)"""
+        v = self._deval(expr); return self._add(Fig(name, rnd(v, nd) if nd is not None else float(v), "calc", fmt, expr=expr, why=why))
     def same(self, name, expr, tol=0.005):
         """assert another way of getting the same figure (a chip can show it)"""
         v = self.eval(expr); assert abs(v - self[name]) <= tol, f"{name} = {self[name]}, but {expr} = {v}"; return v
     def say(self, name, nd=0, value=None):
-        """the round figure the voice and the screen use: the rounding of the exact value (asserted when value is given)"""
-        v = round(self[name], nd); v = int(v) if nd <= 0 else v
+        """the round figure the voice and the screen use: the exact value rounded half up (asserted when value is given)"""
+        v = rnd(self[name], nd); v = int(v) if nd <= 0 else v
         if value is not None: assert abs(v - value) < 1e-9, f"{name}: {self[name]} rounds to {v} at {nd}, not {value}"
         self.fig[name].said.append((nd, v)); return v
     # ---------------------------------------------------------------- reading
@@ -94,15 +106,17 @@ class Figures:
         for m in _TOK.finditer(expr): yield m
         if sum(len(m.group(0)) for m in _TOK.finditer(expr)) != len(expr): raise ValueError(f"cannot read {expr!r}")
     def names(self, expr): return [m.group("name") for m in self._walk(expr) if m.group("name")]
-    def eval(self, expr):
+    def _deval(self, expr):
+        """the expression in decimal arithmetic: a figure as its shortest form, "5%" as (5 / 100), so "÷ 5%" divides by 0.05 (fix 2)"""
         py = []
         for m in self._walk(expr):
             if m.group("name"):
                 if m.group("name") not in self.fig: raise KeyError(f"{expr}: no figure {m.group('name')}")
-                py.append(repr(self[m.group("name")]))
-            elif m.group("num"): py.append(m.group("num") + ("/100" if m.group("pct") else ""))
+                py.append(f"D({repr(self[m.group('name')])!r})")
+            elif m.group("num"): n = f"D({m.group('num')!r})"; py.append(f"({n} / D(100))" if m.group("pct") else n)
             elif m.group("op"): py.append(_PY[m.group("op")])
-        return eval(" ".join(py), {"__builtins__": {}}, {})
+        return eval(" ".join(py), {"__builtins__": {}}, {"D": Decimal})
+    def eval(self, expr): return float(self._deval(expr))
     def show(self, expr):
         """the expression as on screen: every name replaced by its value in its format"""
         out = []
@@ -124,88 +138,14 @@ class Figures:
         s = src or self.fig[name].source; line = self.sources[s].receipt if s else ""
         if note: line = f"{line} · {note}" if line else note
         return (label, money(self[name], nd, sign) if self.fig[name].fmt == "$" else self.text(name, nd), line)
-    def depends(self, name):
-        """figures computed from this one, directly or not"""
-        out, todo = [], [name]
-        while todo:
-            n = todo.pop()
-            for k in self.order:
-                if self.fig[k].expr and n in self.names(self.fig[k].expr) and k not in out: out.append(k); todo.append(k)
-        return [k for k in self.order if k in out]
-    def from_source(self, sid): return [k for k in self.order if self.fig[k].source == sid]
-    # ---------------------------------------------------------------- outputs
-    def description(self, ids=None):
-        """the Sources block of the YouTube description; sources with the same "group" share one bullet"""
-        ss = [self.sources[i] for i in ids] if ids else [s for s in self.sources.values() if s.d.get("description", True)]
-        lines, groups = [], {}
-        for s in ss:
-            g = s.d.get("group")
-            if g and g in groups: lines[groups[g]] += " · " + s.text(); continue
-            if g: groups[g] = len(lines)
-            lines.append(s.text())
-        return f"Sources (each opened {span([s.opened_on for s in ss])})\n" + "\n".join("• " + l for l in lines)
-    def due(self, today=None, days=30):
-        """the list for the scheduled number check: every source with an expiry, its state on `today`, what it backs"""
-        today = _date(today) if isinstance(today, str) else (today or datetime.date.today()); rows = []
-        for s in self.sources.values():
-            if not s.expires: continue
-            on = _date(s.expires.get("on")); figs = self.from_source(s.id); dep = sorted({d for f in figs for d in self.depends(f)}, key=self.order.index)
-            state = "date unknown: check" if on is None else ("expired" if on <= today else ("due soon" if (on - today).days <= days else "ok"))
-            rows.append({"source": s.id, "state": state, "on": s.expires.get("on"), "when": s.expires.get("when", ""), "check": s.expires.get("check", ""),
-                         "url": s.d.get("url", ""), "opened": s.d["opened"], "figures": {f: self[f] for f in figs}, "changes": dep})
-        order = {"expired": 0, "due soon": 1, "date unknown: check": 2, "ok": 3}; return sorted(rows, key=lambda r: order[r["state"]])
-    def numbers(self, text):
-        """money and percentages in a text that no figure explains (exact value or a declared round figure); [] = all explained"""
-        cash = [x for f in self.fig.values() if f.fmt != "%" for x in [f.value] + [v for _, v in f.said]]
-        rate = [x for f in self.fig.values() if f.fmt == "%" for x in [f.value] + [v for _, v in f.said]]
-        out = []
-        for m in NUM.finditer(text):
-            if m.group(1):                                                     # $1,232 · $76.38 · $60K (a round figure must be declared with say)
-                v = float(m.group(1).replace(",", "")) * {"": 1, "k": 1e3, "m": 1e6}[m.group(2).lower()]; ok = any(abs(v - y) < 0.005 for y in cash)
-            else: v = float(m.group(3)) / 100; ok = any(abs(v - y) < 5e-7 for y in rate)
-            if not ok: out.append(m.group(0))
-        return out
     def done(self):
-        """the episode's checks, run when figures.py ends: every figure has a value, every source a figure or a description line"""
+        """the episode's checks, run when figures.py ends: every figure has a finite value; every source behind F.src, and every source that
+        has expires, says when it is looked at again (expires.on, a date, or expires.never, why: fix 4). Stops with every source that does not."""
         for k in self.order:
             assert math.isfinite(self[k]), k
-        return self
-    def table(self):
-        rows = []
+        need = {}
         for k in self.order:
-            f = self.fig[k]; how = {"source": f.source, "example": "example", "const": "", "calc": f.expr}[f.kind]
-            rows.append(f"  {k:<14} {self.text(k):>12}  {f.kind:<7} {how}" + (f"   say {', '.join(str(v) for _, v in f.said)}" if f.said else ""))
-        return "\n".join(rows)
-
-def load(where):
-    """an episode name (episodes/<ep>) or a folder with figures.py (and sources.json)"""
-    import importlib.util
-    from .. import paths
-    d = where if os.path.isdir(where) else os.path.join(paths.EPISODES, where)
-    p = os.path.join(d, "figures.py")
-    if not os.path.exists(p): raise SystemExit(f"no figures.py in {d}")
-    spec = importlib.util.spec_from_file_location("_figures", p); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    return m.F
-
-def main(a):
-    if not a: print(__doc__); return 0
-    F = load(a[0]); js = "--json" in a
-    if "--description" in a: print(F.description()); return 0
-    if "--due" in a:
-        day = a[a.index("--due") + 1]; days = int(a[a.index("--days") + 1]) if "--days" in a else 30; rows = F.due(day, days)
-        if js: print(json.dumps(rows, indent=1, ensure_ascii=False)); return 0
-        for r in rows:
-            print(f"[{r['state']}] {r['source']}: {r['when'] or r['on']}" + (f" (on {r['on']})" if r["on"] else ""))
-            print(f"    check: {r['check']}" + (f" · {r['url']}" if r["url"] else "") + f" · opened {r['opened']}")
-            print(f"    figures: {', '.join(f'{k} = {F.text(k)}' for k in r['figures']) or '-'}" + (f" · changes with them: {', '.join(r['changes'])}" if r["changes"] else ""))
-        return 1 if any(r["state"] in ("expired", "due soon") for r in rows) else 0
-    if "--show" in a:
-        from .. import paths; ep = a[0]; bad = 0
-        for part in a[a.index("--show") + 1:]:
-            for c in json.load(open(os.path.join(paths.EPISODES, ep, part, "script.json")))["cues"]:
-                miss = F.numbers(c.get("show", c["text"]))
-                if miss: bad += len(miss); print(f"  {part} {c['id']}: {', '.join(miss)} not a figure")
-        print("all numbers on screen are figures" if not bad else f"{bad} numbers on screen are not figures"); return 1 if bad else 0
-    print(F.table()); print(f"{len(F.order)} figures · {len(F.sources)} sources"); return 0
-
-if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
+            if self.fig[k].kind == "source": need.setdefault(self.fig[k].source, []).append(k)
+        bad = [f"{s.id}" + (f" ({', '.join(need[s.id])})" if s.id in need else "") + f": {w}" for s in self.sources.values() if (s.id in need or s.expires) and (w := s.expiry())]
+        if bad: raise ValueError("sources without the date of the next look: " + "; ".join(bad))
+        return self

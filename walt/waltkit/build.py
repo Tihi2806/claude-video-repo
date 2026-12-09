@@ -86,6 +86,11 @@ def kit_deps(files):
 ENV_OF = {"voice": ("name", "kokoro-onnx", "onnxruntime", "numpy", "praat-parselmouth", "soundfile"), "align": ("name", "ffmpeg", "pocketsphinx"),
           "events": ("name",), "sound": ("name", "ffmpeg", "numpy", "soundfile"), "render": ("name", "ffmpeg", "x264_threads", "skia-python", "numpy"),
           "concat": ("name", "ffmpeg"), "mux": ("name", "ffmpeg")}
+FACT_FILES = ("figures.py", "sources.json")                                          # Phase 3a fix 3: remembered by what they put on screen (Part.facts)
+def _facts_diff(a, b):
+    """names of the figures and sources whose screen record differs between two facts records"""
+    a, b = a or {}, b or {}
+    return [n for k in ("figures", "sources") for x, y in [(a.get(k, {}), b.get(k, {}))] for n in sorted(set(x) | set(y)) if x.get(n) != y.get(n)] or ["record"]
 
 class Part:
     def __init__(self, ref):
@@ -109,7 +114,8 @@ class Part:
         """what the picture and the events depend on: the part's code, the episode's shared code and episode.json, the kit, the fonts,
         the word times (+ chapter 1's code and word times, if imported)"""
         ep = os.path.join(paths.EPISODES, self.ep); fs = [os.path.join(self.src, f) for f in sorted(os.listdir(self.src)) if f.endswith((".py", ".json"))]
-        fs += [os.path.join(ep, f) for f in sorted(os.listdir(ep)) if f.endswith((".py", ".json"))] + kit_files(scene=True) + font_files() + [os.path.join(self.out, "cues.json")]
+        skip = FACT_FILES if self.facts() is not None else ()                         # Phase 3a fix 3: figures.py, sources.json -> input_record "facts"
+        fs += [os.path.join(ep, f) for f in sorted(os.listdir(ep)) if f.endswith((".py", ".json")) and f not in skip] + kit_files(scene=True) + font_files() + [os.path.join(self.out, "cues.json")]
         for dep in self.cfg.get("after", []):
             d = paths.source_dir(self.ep, dep)
             if os.path.isdir(d): fs += [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith((".py", ".json"))] + [os.path.join(paths.build_dir(self.ep, dep), "cues.json")]
@@ -119,6 +125,34 @@ class Part:
         ep = os.path.join(paths.EPISODES, self.ep); dirs = [self.src, ep] + [paths.source_dir(self.ep, d) for d in self.cfg.get("after", [])]
         fs = [os.path.join(d, f) for d in dirs if os.path.isdir(d) for f in sorted(os.listdir(d)) if f.endswith(".py")]
         return fs if own else fs + kit_deps(fs)
+    def facts(self):
+        """Phase 3a fix 3: for an episode with figures.py, what its figures and sources can put on screen (waltkit.facts.report.screen: values,
+        formats, expressions, round figures said, chip and receipt names) is an input of events and render in place of the MD5 of figures.py
+        and sources.json, so a new opened or expires date (the scheduled number check) asks for no render. None for an episode without
+        figures.py: paycheck's inputs and records stay as they were."""
+        if not hasattr(self, "_facts"):
+            self._facts = None; ep = os.path.join(paths.EPISODES, self.ep)
+            if os.path.isfile(os.path.join(ep, "figures.py")):
+                self.figures_reads()
+                from .facts.report import load, screen
+                try: self._facts = screen(load(ep))
+                except Exception as e: raise SystemExit(f"STOP: episodes/{self.ep}/figures.py: {type(e).__name__}: {e}. Nothing changed.")
+        return self._facts
+    def figures_reads(self):
+        """the build remembers F of figures.py, not the file (fix 3), so the part's code may take only F from it; anything else stops the build"""
+        ep = os.path.join(paths.EPISODES, self.ep); mod = f"episodes.{self.ep}.figures"; bad = []
+        for f in self.code_files(own=True):
+            if os.path.realpath(f) == os.path.realpath(os.path.join(ep, "figures.py")): continue
+            pkg = os.path.relpath(f, paths.ROOT)[:-3].split(os.sep)[:-1]
+            for n in ast.walk(ast.parse(open(f).read())):
+                if isinstance(n, ast.Import): took = [a.name for a in n.names if a.name == mod or a.name.startswith(mod + ".")]
+                elif isinstance(n, ast.ImportFrom):
+                    m = ".".join(x for x in (".".join(pkg[:len(pkg) - n.level + 1]) if n.level else "", n.module or "") if x)
+                    took = [a.name for a in n.names if a.name != "F"] if m == mod else (["figures"] if m == f"episodes.{self.ep}" and any(a.name == "figures" for a in n.names) else [])
+                else: continue
+                if took: bad.append(f"{os.path.relpath(f, paths.ROOT)}:{n.lineno} ({', '.join(took)})")
+        if bad: raise SystemExit(f"STOP: {'; '.join(bad)} takes more than F from episodes/{self.ep}/figures.py. The build remembers F (what its figures "
+                                 f"and sources can put on screen), not the file, so a part reads figures only through F. Nothing changed.")
     def part_env(self):
         """environment variables the part's code reads, besides ENV_VARS (Phase 3); stops on a read it cannot name, unless part.json "env" names them"""
         if getattr(self, "_penv", None) is None:
@@ -147,6 +181,7 @@ class Part:
     def input_record(self, ph):
         fp = self.fingerprint(); r = {os.path.relpath(f, paths.ROOT): md5(f) for f in self.inputs(ph)}
         if ph in ("events", "render"): r.update({f"env:{v}": os.environ.get(v, self.env.get(v)) for v in list(ENV_VARS) + self.part_env()})
+        if ph in ("events", "render") and self.facts() is not None: r["facts"] = self.facts()      # Phase 3a fix 3
         if ph == "render": r["pieces"] = self.pieces()
         r.update({f"env.{e}": fp.get(e) for e in ENV_OF[ph]}); return r
     def key(self, ph): return hashlib.md5(json.dumps(sorted(self.input_record(ph).items())).encode()).hexdigest()
@@ -155,6 +190,7 @@ class Part:
         d = self.done.get(ph)
         if not d or "inputs" not in d: return "no record"
         now = self.input_record(ph); ch = [k for k in sorted(set(now) | set(d["inputs"])) if now.get(k) != d["inputs"].get(k)]
+        ch = [k if k != "facts" else f"facts ({', '.join(_facts_diff(now.get(k), d['inputs'].get(k))[:6])})" for k in ch]
         if ch: return "inputs changed: " + ", ".join(ch[:6]) + (" ..." if len(ch) > 6 else "")
         bad = [f for f, h in d.get("outputs", {}).items() if md5(os.path.join(self.out, f)) != h]
         if bad: return "output missing or changed: " + ", ".join(bad)

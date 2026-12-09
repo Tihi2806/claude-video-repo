@@ -1,0 +1,29 @@
+chip: IRS Topic 751 · exact: 1.45% × $1,250 = $18.12
+== --dry, nothing changed
+[voice] unchanged
+[align] unchanged
+[events] unchanged
+[sound] unchanged
+[render] unchanged
+[concat] unchanged
+[mux] unchanged
+== --dry after: only 'opened' in sources.json changed
+[voice] unchanged
+[align] unchanged
+[events] would run: inputs changed: episodes/demo/sources.json
+[sound] unchanged
+[render] would run: inputs changed: episodes/demo/sources.json
+[concat] unchanged
+[mux] unchanged
+== --dry after: one comment line in waltkit/facts/__init__.py
+[voice] unchanged
+[align] unchanged
+[events] would run: inputs changed: waltkit/facts/__init__.py
+[sound] unchanged
+[render] would run: inputs changed: waltkit/facts/__init__.py
+[concat] unchanged
+[mux] unchanged
+== restored
+[render] unchanged
+[concat] unchanged
+[mux] unchanged

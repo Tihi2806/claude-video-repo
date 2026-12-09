@@ -7,18 +7,19 @@ import json, os, re, sys, time
 from .. import paths
 
 EPISODE = {"title": "TODO: The Anatomy of ...", "out": "walt-{ep}", "join": [], "about": "parts in join order: [[chapter title, part folder], ...]; \"pieces\" only to keep an approved reference"}
-FIGURES = '''"""{ep}: every number of the episode and where it comes from (waltkit.facts, Phase 3a). Parts read them: from episodes.{ep}.figures import F.
+FIGURES = '''"""{ep}: every number of the episode and where it comes from (waltkit.facts, Phase 3a). Parts read them: from episodes.{ep}.figures import F (only F).
 Each number is opened at its primary source (IRS, SSA, BLS, Fed) before the script; sources.json says where and when."""
 from waltkit.facts import Figures
 F = Figures(__file__)
 # F.src("gross", 1232, "bls-wkyeng")                  a number read at a source (an id in sources.json)
 # F.example("k401_rate", 0.05, "%", why="...")         an assumption of the example: the screen says it is an example
 # F.const("weeks", 52)                                 a plain number of the arithmetic
-# F.calc("ss", "ss_rate × gross")                      computed (rounded to cents); chips show the expression: F.exact("ss", src="ssa-cbb")
+# F.calc("ss", "ss_rate × gross")                      computed (rounded half up to cents); chips show the expression: F.exact("ss", src="ssa-cbb")
 # F.say("ss", 0, 76)                                   the round figure the voice and the screen use (asserted)
+# every source behind F.src: "expires": {{"on": "YYYY-MM-DD", ...}} (the next look) or {{"never": "why"}}; F.done() stops without it
 F.done()
 '''
-SOURCES = {"sources": [], "fields": "id, org, what, cite (as in the description), opened (YYYY-MM-DD); optional url, tag (chip), line (receipt), group (one description bullet), expires {on, when, check}"}
+SOURCES = {"sources": [], "fields": "id, org, what, cite (as in the description), opened (YYYY-MM-DD); optional url, tag (chip), line (receipt), group (one description bullet); expires (required for every source behind F.src): {on: YYYY-MM-DD (the date of the next look), when, check} or {never: why}"}
 SCRIPT = {"speed": 1.0, "gap": 0.5, "lead": 0.5, "tail": 2.4, "cues": [{"id": "c1", "text": "TODO: the first line Walt's narrator says.", "gap": 0.5},
                                                                      {"id": "c2", "text": "TODO: the second line.", "gap": 0.5}]}
 SCENES = '''"""{title}, {part}: {what}. 16:9, 60 fps, voice D @ 1.0, long-form tempo, Walt v1.5.

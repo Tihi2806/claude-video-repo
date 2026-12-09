@@ -101,11 +101,10 @@ def c_labels(m):
     return row("labels", "FAIL" if bad else "ok", det)
 def c_figures(P, m):
     if not os.path.exists(os.path.join(paths.EPISODES, P.ep, "figures.py")): return row("figures", "skipped", f"no episodes/{P.ep}/figures.py")
-    from ..facts import load
-    from ..facts import NUM
+    from ..facts.report import load, numbers, NUM
     F = load(P.ep); miss = []; texts = [(c["id"], c.get("show", c["text"])) for c in json.load(open(os.path.join(P.src, "script.json")))["cues"]]
     texts += [(f"chip at {a:.1f} s", txt) for a, b, txt, *s in m.film.CHIPS]; n = sum(len(NUM.findall(x)) for _, x in texts)
-    for w, x in texts: miss += [f"{w}: {y}" for y in F.numbers(x)]
+    for w, x in texts: miss += [f"{w}: {y}" for y in numbers(F, x)]
     if not n: return row("figures", "skipped", "no numbers on screen (script show, chips): nothing to check")
     return row("figures", "FAIL" if miss else "ok", f"{n} numbers on screen, all figures" if not miss else f"{len(miss)} of {n} not figures: " + ", ".join(miss[:4]))
 def c_frames(P, raw):

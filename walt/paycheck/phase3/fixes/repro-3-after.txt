@@ -1,0 +1,85 @@
+== new code, demo sources.json still without expires: --dry
+STOP: episodes/demo/figures.py: ValueError: sources without the date of the next look: irs-tc751 (med_rate): no expires: {"on": "YYYY-MM-DD"} (the next look) or {"never": "why"}. Nothing changed.
+[voice] unchanged
+[align] unchanged
+== with expires.on: --dry (the old record hashed the files)
+[voice] unchanged
+[align] unchanged
+[events] would run: inputs changed: episodes/demo/figures.py, episodes/demo/sources.json, facts (gross, med, med_rate, irs-tc751), waltkit/facts/__init__.py
+[sound] unchanged
+[render] would run: inputs changed: episodes/demo/figures.py, episodes/demo/sources.json, facts (gross, med, med_rate, irs-tc751), waltkit/facts/__init__.py
+[concat] unchanged
+[mux] unchanged
+chip: IRS Topic 751 · exact: 1.45% × $1,250 = $18.13
+build.json render facts: {"figures": {"med_rate": [0.0145, "%", "irs-tc751", null, []], "gross": [1250.0, "$", null, null, []], "med": [18.13, "$", null, "med_rate × gross", []]}, "sources": {"irs-tc751": ["IRS Topic 751", "IRS · Topic 751"]}}
+== --dry after the build
+7
+== sources.json: opened 2026-12-03 -> 2026-12-09
+[events] unchanged
+[render] unchanged
+== sources.json: expires.on 2027-10-15 -> 2028-01-15, when and check rewritten
+[events] unchanged
+[render] unchanged
+== figures.py: one comment line
+[events] unchanged
+[render] unchanged
+== waltkit/facts/report.py: one comment line
+[events] unchanged
+[render] unchanged
+== sources.json: tag (the chip) IRS Topic 751 -> IRS Topic 751 (2026)
+[events] would run: inputs changed: facts (irs-tc751)
+[render] would run: inputs changed: facts (irs-tc751)
+== sources.json: line (the receipt)
+[events] would run: inputs changed: facts (irs-tc751)
+[render] would run: inputs changed: facts (irs-tc751)
+== figures.py: gross 1250 -> 1260
+[events] would run: inputs changed: facts (gross, med)
+[render] would run: inputs changed: facts (gross, med)
+== figures.py: med_rate format % -> n
+[events] would run: inputs changed: facts (med_rate)
+[render] would run: inputs changed: facts (med_rate)
+== figures.py: a new F.say
+[events] would run: inputs changed: facts (med)
+[render] would run: inputs changed: facts (med)
+== waltkit/facts/__init__.py (the core): one comment line
+[events] would run: inputs changed: waltkit/facts/__init__.py
+[render] would run: inputs changed: waltkit/facts/__init__.py
+== scenes.py takes Figures from figures.py besides F
+STOP: episodes/demo/ch1/scenes.py:13 (Figures) takes more than F from episodes/demo/figures.py. The build remembers F (what its figures and sources can put on screen), not the file, so a part reads figures only through F. Nothing changed.
+== scenes.py: import episodes.demo.figures
+STOP: episodes/demo/ch1/scenes.py:14 (episodes.demo.figures) takes more than F from episodes/demo/figures.py. The build remembers F (what its figures and sources can put on screen), not the file, so a part reads figures only through F. Nothing changed.
+== all restored
+7
+== sources.json: what, cite, url rewritten (id untouched)
+[events] unchanged
+[render] unchanged
+== walt check demo/ch1
+walt check demo/ch1
+  build     ok       every phase up to date
+  verify    skipped  no reference for this environment (episodes/demo/reference/mac.json)
+  align     ok       11 words in 2 cues in order · align moved 9 words (largest 0.14 s)
+  loudness  FAIL     -13.9 LUFS, true peak -1.5 dBFS (want -15 +-0.5, at most -1.0)
+  motion    WARN     352 frames · still >= 1.0 s: 2 (0.00-3.00 s, 4.25-6.00 s)
+  cuts      ok       one scene: no cuts to check
+  labels    ok       1 chips, 3 subtitles · too wide: 0 · chips at the same time: 0
+  figures   ok       3 numbers on screen, all figures
+  frames    skipped  no rawhash.txt (walt check --raw draws it)
+FAIL: loudness
+exit 1
+== walt facts demo
+  med_rate              1.45%  source  irs-tc751
+  gross                $1,250  example example
+  med                  $18.13  calc    med_rate × gross
+3 figures · 1 sources
+== --due 2027-01-30
+[ok] irs-tc751: test (on 2027-10-15)
+    check: 1.45% · https://www.irs.gov/taxtopics/tc751 · opened 2026-12-03
+    figures: med_rate = 1.45% · changes with them: med
+exit 0
+== --due 2027-10-01 --json (exit)
+exit 1
+== --description
+Sources (each opened Dec 3, 2026)
+• Medicare 1.45%: IRS Topic 751 · https://www.irs.gov/taxtopics/tc751
+== --show ch1
+all numbers on screen are figures
