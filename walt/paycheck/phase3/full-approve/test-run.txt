@@ -1,0 +1,35 @@
+      walt approve: ch1, ch2 not in episodes/demo/reference/mac.json: every part of the film is approved first (walt approve demo/<part> "..."). Nothing approved.
+PASS  1 no reference: refused, nothing made
+      walt approve: ch2 not in episodes/demo/reference/mac.json: every part of the film is approved first (walt approve demo/<part> "..."). Nothing approved.
+PASS  2 ch2 built, not approved: refused (ch2 not in the reference)
+      walt approve: walt join demo would run: not joined (no build/demo/final/join.json). Join first (walt join demo). Nothing approved.
+PASS  3 both parts approved, not joined: refused (walt join would run: not joined)
+PASS  4 walt join: join.json keeps its inputs (pic and mix of both parts, code, env)
+      walt approve: walt join demo would run: join.json has no record of its inputs (joined before 9.12.2026). Join first (walt join demo). Nothing approved.
+PASS  5 join.json without inputs (an old join): refused
+      walt approve: walt join demo would run: inputs changed: ch2/out/mix.wav. Join first (walt join demo). Nothing approved.
+PASS  6 the sound of ch2 not what the film was joined from: refused
+      walt approve: walt join demo would run: output missing or changed: walt-demo.mp4. Join first (walt join demo). Nothing approved.
+PASS  7 one byte of the film changed: refused
+PASS  7b joined again: the same film bytes
+      walt approve: walt build --dry does not say "unchanged" for every phase:
+        demo/ch1 [voice] would run: inputs changed: episodes/demo/ch1/script.json
+        demo/ch1 [events] would run: inputs changed: episodes/demo/ch1/script.json
+        demo/ch1 [render] would run: inputs changed: episodes/demo/ch1/script.json
+      Build and approve those parts first. Nothing approved.
+PASS  8 ch1 script changed, not built (files still as approved): refused (--dry would run)
+PASS  8b script back: --dry 7/7 unchanged
+      walt verify demo ch1 ch2 finds 8 files not the same: approve the changed parts first. Nothing approved.
+PASS  9a ch2 changed and built, not approved again: refused (verify)
+      walt approve: walt join demo would run: inputs changed: ch2/out/mix.wav, ch2/out/pic.mp4. Join first (walt join demo). Nothing approved.
+PASS  9b ch2 approved again, film joined from the old ch2: refused (walt join would run)
+      join: into episodes/demo/reference/mac.json, 3 files (692 frames, 11.533 s)
+            final/walt-demo.mp4: 57d97993
+            final/pic_all.mp4: f89c23f1
+            final/mix_all.wav: 98c53b38
+      approved: demo 2026-12-09 19:35 UTC | Ceo film je ok
+PASS  10 joined again: the film goes into the reference (3 files = join.json, history null -> new, approval in the reference and both build.json)
+PASS  11 walt verify demo: all the same, the film 3/3
+PASS  12 again (the reference has the film now): approval only, with the film's MD5 (not empty)
+PASS  13 both parts: --dry 7/7 unchanged, walt check verify ok
+0 failed, 50 s

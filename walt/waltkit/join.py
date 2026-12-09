@@ -7,7 +7,9 @@ head frame decoding the same as its head file. (ffmpeg's concat puts the stream'
 the same parameter sets the stream already has; so those 8 packets are checked by their decoded frames, not by their bytes.)
 Sound: each part's out/mix.wav, cut to the exact length of its picture, 4 ms in and out, joined, encoded once (AAC 192k).
 The parts and the film's name come from episodes/<episode>/episode.json ("join": [[name, part], ...], "out").
-usage: python3 -m waltkit.join <episode>   -> build/<episode>/final/<out>.mp4, parts.json (start of every part), join.json (MD5 and checks)"""
+join.json also keeps "inputs" (input_record: the join list, every part's out/pic.mp4 and out/mix.wav, join.py, checks/frames.py, FPS, the
+encoder), so walt approve <episode> can tell that walt join would not run now (why) before a joined film goes into the reference (9.12.2026).
+usage: python3 -m waltkit.join <episode>   -> build/<episode>/final/<out>.mp4, parts.json (start of every part), join.json (MD5, checks, inputs)"""
 import hashlib, json, os, subprocess, sys, time
 import numpy as np, soundfile as sf
 from . import paths
@@ -27,9 +29,33 @@ def decode_order(f):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time,flags", "-of", "csv=p=0", f], capture_output=True, text=True, check=True).stdout
     return [(float(l.split(",")[0]), "K" in l.split(",")[1]) for l in r.split("\n") if l]
 
+JOIN_ENV = ("name", "ffmpeg", "x264_threads", "numpy", "soundfile")                     # what the re-encoded heads and the joined sound depend on
+def input_record(episode):
+    """everything walt join reads: the join list and the film's name, every part's out/pic.mp4 and out/mix.wav, the join code, FPS, the encoder"""
+    from .build import md5 as md5_or_none
+    from .env import fingerprint
+    E = json.load(open(os.path.join(paths.EPISODES, episode, "episode.json"))); fp = fingerprint()
+    r = {"join": E["join"], "out": E["out"], "env:FPS": os.environ.get("FPS", "60")}
+    for _, d in E["join"]:
+        for f in ("out/pic.mp4", "out/mix.wav"): r[f"{d}/{f}"] = md5_or_none(os.path.join(paths.build_dir(episode, d), f))
+    for f in ("join.py", "checks/frames.py"): r[f"waltkit/{f}"] = md5_or_none(os.path.join(paths.ROOT, "waltkit", f))
+    r.update({f"env.{e}": fp.get(e) for e in JOIN_ENV}); return r
+def outputs(J): return {J["film"]: J["md5"], "pic_all.mp4": J["pic_all"], "mix_all.wav": J["mix_all"]}
+def why(episode):
+    """None when walt join <episode> would not run (join.json's inputs are the same now and its three files are on disk with its MD5), else why"""
+    from .build import md5 as md5_or_none
+    F = os.path.join(paths.BUILD, episode, "final"); jp = os.path.join(F, "join.json")
+    if not os.path.exists(jp): return f"not joined (no {os.path.relpath(jp, paths.ROOT)})"
+    J = json.load(open(jp))
+    if "inputs" not in J: return "join.json has no record of its inputs (joined before 9.12.2026)"
+    now = input_record(episode); ch = [k for k in sorted(set(now) | set(J["inputs"])) if now.get(k) != J["inputs"].get(k)]
+    if ch: return "inputs changed: " + ", ".join(ch[:6]) + (" ..." if len(ch) > 6 else "")
+    bad = [f for f, h in outputs(J).items() if md5_or_none(os.path.join(F, f)) != h]
+    return "output missing or changed: " + ", ".join(bad) if bad else None
+
 def join(episode):
     E = json.load(open(os.path.join(paths.EPISODES, episode, "episode.json"))); FPS = int(os.environ.get("FPS", "60")); OUT = E["out"]
-    F = os.path.join(paths.BUILD, episode, "final"); os.makedirs(F, exist_ok=True); t_start = time.time()
+    F = os.path.join(paths.BUILD, episode, "final"); os.makedirs(F, exist_ok=True); t_start = time.time(); inputs = input_record(episode)
     lst, audio, info, expect, heads, t = [], [], [], [], [], 0.0
     for i, (name, d) in enumerate(E["join"]):
         pic = os.path.join(paths.build_dir(episode, d), "out", "pic.mp4"); rows = FR.packets(pic); n = len(rows); keys = [round(p * FPS) for p, k in rows if k]
@@ -65,7 +91,7 @@ def join(episode):
            "frames": tot, "seconds": round(tot / FPS, 3), "largest_step": round(mx, 4), "last_frame": round(end, 4),
            "copied_packets_same": f"{len(got) - nh}/{len(got) - nh}", "head_packets_same": f"{nh - len(heads)}/{nh} (+ {len(heads)} first packets with SPS+PPS in front)",
            "head_frames_decoded_same": f"{same}/{nh}", "parts": info,
-           "at": time.strftime("%Y-%m-%d %H:%M:%S"), "seconds_to_join": round(time.time() - t_start, 1)}
+           "at": time.strftime("%Y-%m-%d %H:%M:%S"), "seconds_to_join": round(time.time() - t_start, 1), "inputs": inputs}
     json.dump(info, open(os.path.join(F, "parts.json"), "w"), indent=1); json.dump(rep, open(os.path.join(F, "join.json"), "w"), indent=1)
     for p in info: print(f"{int(p['start'] // 60)}:{p['start'] % 60:05.2f}  {p['seconds']:7.2f} s  {p['part']}")
     print("frames", tot, "=", round(tot / FPS, 2), "s =", f"{int(tot / FPS // 60)}:{tot / FPS % 60:04.1f}", "| largest step", round(mx, 4), "| copied packets the same:", rep["copied_packets_same"], "| head frames decoded the same:", rep["head_frames_decoded_same"])

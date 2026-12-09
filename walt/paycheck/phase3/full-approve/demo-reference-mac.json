@@ -1,0 +1,284 @@
+{
+ "episode": "demo",
+ "env": {
+  "name": "mac",
+  "arch": "aarch64",
+  "cores": 4,
+  "os": "Ubuntu 22.04.5 LTS",
+  "ffmpeg": "4.4.2-0ubuntu0.22.04.1",
+  "x264_threads": "6",
+  "python": "3.13.18",
+  "skia-python": "144.1",
+  "numpy": "2.5.3",
+  "kokoro-onnx": "0.6.1",
+  "onnxruntime": "1.29.0",
+  "soundfile": "0.14.0",
+  "praat-parselmouth": "0.4.7",
+  "pocketsphinx": "5.1.1"
+ },
+ "made": "2026-12-09",
+ "what": "mac reference of demo: the MD5 of every layer of every approved part (walt approve). Valid only in this environment.",
+ "parts": {
+  "ch1": {
+   "voice.wav": "69810ba64c40f5564154fb4c51556c9f",
+   "cues.json": "205c5f115a9b7c8eb60cb6348d48c3d9",
+   "events.json": "a731f72dce54409424e68a6ccec3cbb0",
+   "out/mix.wav": "e5ca64f6653f00227ff396c501346540",
+   "out/c0.mp4": "281bc28e7dc68cd0326f5306d5d65d8a",
+   "out/c1.mp4": "8232c2bbb40899ec2954085781be5b05",
+   "out/pic.mp4": "dadc0a47c1adbeee415d010d18027ef5",
+   "out/walt-demo-ch1.mp4": "68a9c750ede91f1865b5e58d6154dce8"
+  },
+  "ch2": {
+   "voice.wav": "1f70e70ed6ef20f272dd793c0a6ce08f",
+   "cues.json": "5abc41882db454cba02b7a4d2cf8c4a7",
+   "events.json": "ee1252b8b5590cfa446dafa801c40fc0",
+   "out/mix.wav": "cd636126088d5dc287531b2f97115761",
+   "out/c0.mp4": "dbe598d646aafe73df925759dcaf4e18",
+   "out/c1.mp4": "8649c7c070d0b6b5e39ea279cfbf39f6",
+   "out/pic.mp4": "94d7d749502ebef8c46a231991c63ffa",
+   "out/walt-demo-ch2.mp4": "a3b6d31332ffea62c5c98ed4042fb53a"
+  }
+ },
+ "history": [
+  {
+   "date": "2026-12-09 19:34 UTC",
+   "what": "reference made by walt approve (the first approved part)",
+   "changed": {}
+  },
+  {
+   "date": "2026-12-09 19:34 UTC",
+   "what": "ch1 into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "Prvi deo je ok",
+   "changed": {
+    "ch1": {
+     "voice.wav": [
+      null,
+      "69810ba64c40f5564154fb4c51556c9f"
+     ],
+     "cues.json": [
+      null,
+      "205c5f115a9b7c8eb60cb6348d48c3d9"
+     ],
+     "events.json": [
+      null,
+      "a731f72dce54409424e68a6ccec3cbb0"
+     ],
+     "out/mix.wav": [
+      null,
+      "e5ca64f6653f00227ff396c501346540"
+     ],
+     "out/c0.mp4": [
+      null,
+      "281bc28e7dc68cd0326f5306d5d65d8a"
+     ],
+     "out/c1.mp4": [
+      null,
+      "8232c2bbb40899ec2954085781be5b05"
+     ],
+     "out/pic.mp4": [
+      null,
+      "dadc0a47c1adbeee415d010d18027ef5"
+     ],
+     "out/walt-demo-ch1.mp4": [
+      null,
+      "68a9c750ede91f1865b5e58d6154dce8"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-09 19:34 UTC",
+   "what": "ch2 into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "Drugi deo je ok",
+   "changed": {
+    "ch2": {
+     "voice.wav": [
+      null,
+      "69810ba64c40f5564154fb4c51556c9f"
+     ],
+     "cues.json": [
+      null,
+      "205c5f115a9b7c8eb60cb6348d48c3d9"
+     ],
+     "events.json": [
+      null,
+      "a731f72dce54409424e68a6ccec3cbb0"
+     ],
+     "out/mix.wav": [
+      null,
+      "e5ca64f6653f00227ff396c501346540"
+     ],
+     "out/c0.mp4": [
+      null,
+      "281bc28e7dc68cd0326f5306d5d65d8a"
+     ],
+     "out/c1.mp4": [
+      null,
+      "8232c2bbb40899ec2954085781be5b05"
+     ],
+     "out/pic.mp4": [
+      null,
+      "dadc0a47c1adbeee415d010d18027ef5"
+     ],
+     "out/walt-demo-ch2.mp4": [
+      null,
+      "68a9c750ede91f1865b5e58d6154dce8"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-09 19:35 UTC",
+   "what": "ch2: 8 of 8 files changed (walt approve)",
+   "by": "CEO",
+   "sentence": "Drugi deo izmenjen, ok",
+   "changed": {
+    "ch2": {
+     "voice.wav": [
+      "69810ba64c40f5564154fb4c51556c9f",
+      "1f70e70ed6ef20f272dd793c0a6ce08f"
+     ],
+     "cues.json": [
+      "205c5f115a9b7c8eb60cb6348d48c3d9",
+      "5abc41882db454cba02b7a4d2cf8c4a7"
+     ],
+     "events.json": [
+      "a731f72dce54409424e68a6ccec3cbb0",
+      "ee1252b8b5590cfa446dafa801c40fc0"
+     ],
+     "out/mix.wav": [
+      "e5ca64f6653f00227ff396c501346540",
+      "cd636126088d5dc287531b2f97115761"
+     ],
+     "out/c0.mp4": [
+      "281bc28e7dc68cd0326f5306d5d65d8a",
+      "dbe598d646aafe73df925759dcaf4e18"
+     ],
+     "out/c1.mp4": [
+      "8232c2bbb40899ec2954085781be5b05",
+      "8649c7c070d0b6b5e39ea279cfbf39f6"
+     ],
+     "out/pic.mp4": [
+      "dadc0a47c1adbeee415d010d18027ef5",
+      "94d7d749502ebef8c46a231991c63ffa"
+     ],
+     "out/walt-demo-ch2.mp4": [
+      "68a9c750ede91f1865b5e58d6154dce8",
+      "a3b6d31332ffea62c5c98ed4042fb53a"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-09 19:35 UTC",
+   "what": "the joined film into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "Ceo film je ok",
+   "changed": {
+    "join": {
+     "final/walt-demo.mp4": [
+      null,
+      "57d97993d63c6de39f6b4d5b5e0ede02"
+     ],
+     "final/pic_all.mp4": [
+      null,
+      "f89c23f13c8933006c7cd6347d6e42e8"
+     ],
+     "final/mix_all.wav": [
+      null,
+      "98c53b38248ed8b445c4411453a1b572"
+     ]
+    }
+   }
+  }
+ ],
+ "approved": [
+  {
+   "what": "demo/ch1",
+   "date": "2026-12-09 19:34 UTC",
+   "by": "CEO",
+   "sentence": "Prvi deo je ok",
+   "md5": {
+    "voice.wav": "69810ba64c40f5564154fb4c51556c9f",
+    "cues.json": "205c5f115a9b7c8eb60cb6348d48c3d9",
+    "events.json": "a731f72dce54409424e68a6ccec3cbb0",
+    "out/mix.wav": "e5ca64f6653f00227ff396c501346540",
+    "out/c0.mp4": "281bc28e7dc68cd0326f5306d5d65d8a",
+    "out/c1.mp4": "8232c2bbb40899ec2954085781be5b05",
+    "out/pic.mp4": "dadc0a47c1adbeee415d010d18027ef5",
+    "out/walt-demo-ch1.mp4": "68a9c750ede91f1865b5e58d6154dce8"
+   }
+  },
+  {
+   "what": "demo/ch2",
+   "date": "2026-12-09 19:34 UTC",
+   "by": "CEO",
+   "sentence": "Drugi deo je ok",
+   "md5": {
+    "voice.wav": "69810ba64c40f5564154fb4c51556c9f",
+    "cues.json": "205c5f115a9b7c8eb60cb6348d48c3d9",
+    "events.json": "a731f72dce54409424e68a6ccec3cbb0",
+    "out/mix.wav": "e5ca64f6653f00227ff396c501346540",
+    "out/c0.mp4": "281bc28e7dc68cd0326f5306d5d65d8a",
+    "out/c1.mp4": "8232c2bbb40899ec2954085781be5b05",
+    "out/pic.mp4": "dadc0a47c1adbeee415d010d18027ef5",
+    "out/walt-demo-ch2.mp4": "68a9c750ede91f1865b5e58d6154dce8"
+   }
+  },
+  {
+   "what": "demo/ch2",
+   "date": "2026-12-09 19:35 UTC",
+   "by": "CEO",
+   "sentence": "Drugi deo izmenjen, ok",
+   "md5": {
+    "voice.wav": "1f70e70ed6ef20f272dd793c0a6ce08f",
+    "cues.json": "5abc41882db454cba02b7a4d2cf8c4a7",
+    "events.json": "ee1252b8b5590cfa446dafa801c40fc0",
+    "out/mix.wav": "cd636126088d5dc287531b2f97115761",
+    "out/c0.mp4": "dbe598d646aafe73df925759dcaf4e18",
+    "out/c1.mp4": "8649c7c070d0b6b5e39ea279cfbf39f6",
+    "out/pic.mp4": "94d7d749502ebef8c46a231991c63ffa",
+    "out/walt-demo-ch2.mp4": "a3b6d31332ffea62c5c98ed4042fb53a"
+   }
+  },
+  {
+   "what": "demo",
+   "date": "2026-12-09 19:35 UTC",
+   "by": "CEO",
+   "sentence": "Ceo film je ok",
+   "md5": {
+    "final/walt-demo.mp4": "57d97993d63c6de39f6b4d5b5e0ede02",
+    "final/pic_all.mp4": "f89c23f13c8933006c7cd6347d6e42e8",
+    "final/mix_all.wav": "98c53b38248ed8b445c4411453a1b572"
+   }
+  },
+  {
+   "what": "demo",
+   "date": "2026-12-09 21:00",
+   "by": "CEO",
+   "sentence": "Još jednom isto",
+   "md5": {
+    "final/walt-demo.mp4": "57d97993d63c6de39f6b4d5b5e0ede02",
+    "final/pic_all.mp4": "f89c23f13c8933006c7cd6347d6e42e8",
+    "final/mix_all.wav": "98c53b38248ed8b445c4411453a1b572"
+   }
+  }
+ ],
+ "join": {
+  "final/walt-demo.mp4": "57d97993d63c6de39f6b4d5b5e0ede02",
+  "final/pic_all.mp4": "f89c23f13c8933006c7cd6347d6e42e8",
+  "final/mix_all.wav": "98c53b38248ed8b445c4411453a1b572",
+  "frames": 692,
+  "seconds": 11.533,
+  "largest_step": 1.0,
+  "copied_packets_same": "522/522",
+  "head_frames_decoded_same": "170/170",
+  "starts": {
+   "ch1": 0.0,
+   "ch2": 5.867
+  }
+ }
+}

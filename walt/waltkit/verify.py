@@ -12,7 +12,12 @@ change (what, why, old and new MD5) and the approvals.
                                             history entry (what, old and new MD5 per file, the sentence). Then the approval, in the reference
                                             and in the part's build.json
   walt approve <episode> "<the CEO's sentence>" [--date ...]
-                                            the joined film and every part: only if verify says "same" for all of it"""
+                                            the joined film. A reference without one (a new episode; approve-new-episode, 9.12.2026): every
+                                            part of episode.json "join" is in the reference and the same on disk, walt build <episode>/<part>
+                                            --dry says "unchanged" for each, and walt join would not run (waltkit.join.why: join.json's inputs
+                                            the same now, its files on disk with its MD5). Then the film goes in from build/<episode>/final/
+                                            join.json with a history entry, and the approval into the reference and the joined parts' build.json.
+                                            A reference with a film (paycheck): only if verify says "same" for all of it"""
 import json, os, sys, time
 from . import paths
 from .build import md5
@@ -106,10 +111,38 @@ def approve_part(ep, part, sentence, date=None):
     else: print(f"{part}: {len(now)}/{len(now)} files as in {rp}")
     print("approved:", target, date, "|", sentence)
 
+def approve_film(ep, sentence, date=None):
+    """the joined film of an episode whose reference has none yet (a new episode)"""
+    from .join import why as join_why, outputs as join_outputs
+    date = date or time.strftime("%Y-%m-%d %H:%M %Z"); p = ref_path(ep); rp = os.path.relpath(p, paths.ROOT)
+    E = json.load(open(os.path.join(paths.EPISODES, ep, "episode.json"))); parts = [d for _, d in E.get("join", [])]
+    if not parts: raise SystemExit(f"walt approve: episodes/{ep}/episode.json has no \"join\". Nothing approved.")
+    out = [d for d in parts if d not in (json.load(open(p))["parts"] if os.path.exists(p) else {})]
+    if out: raise SystemExit(f"walt approve: {', '.join(out)} not in {rp}: every part of the film is approved first (walt approve {ep}/<part> \"...\"). Nothing approved.")
+    bad, R = verify(ep, parts, quiet=True)
+    if bad: raise SystemExit(f"walt verify {ep} {' '.join(parts)} finds {bad} files not the same: approve the changed parts first. Nothing approved.")
+    runs = [(d, ph, w) for d in parts for ph, w in dry(ep, d)[1]]
+    if runs: raise SystemExit("walt approve: walt build --dry does not say \"unchanged\" for every phase:\n" + "".join(f"  {ep}/{d} [{ph}] would run: {w}\n" for d, ph, w in runs)
+                              + "Build and approve those parts first. Nothing approved.")
+    w = join_why(ep)
+    if w: raise SystemExit(f"walt approve: walt join {ep} would run: {w}. Join first (walt join {ep}). Nothing approved.")
+    J = json.load(open(os.path.join(paths.BUILD, ep, "final", "join.json"))); files = {f"final/{f}": h for f, h in join_outputs(J).items()}
+    R["join"] = {**files, **{k: J[k] for k in ("frames", "seconds", "largest_step", "copied_packets_same", "head_frames_decoded_same")},
+                 "starts": {q["folder"]: q["start"] for q in J["parts"]}}
+    R.setdefault("history", []).append({"date": date, "what": "the joined film into the reference (walt approve)", "by": "CEO", "sentence": sentence,
+                                        "changed": {"join": {f: [None, m] for f, m in files.items()}}})
+    a = {"what": ep, "date": date, "by": "CEO", "sentence": sentence, "md5": files}
+    R.setdefault("approved", []).append(a); _write(p, R)
+    for d in parts:
+        bj = os.path.join(paths.build_dir(ep, d), "build.json"); B = json.load(open(bj)); B.setdefault("approved", []).append(a); _write(bj, B)
+    print(f"join: into {rp}, {len(files)} files ({J['frames']} frames, {J['seconds']} s)" + "".join(f"\n      {f}: {m[:8]}" for f, m in files.items()))
+    print("approved:", ep, date, "|", sentence)
+
 def approve(target, sentence, date=None):
     ep, part = (target.split("/") + [None])[:2]
     if part == "join": raise SystemExit(f"the joined film is approved as walt approve {ep} \"...\"")
     if part: return approve_part(ep, part, sentence, date)
+    if not os.path.exists(ref_path(ep)) or "join" not in load(ep): return approve_film(ep, sentence, date)       # a new episode's first film
     bad, R = verify(ep, quiet=True)
     if bad: raise SystemExit(f"walt verify {ep} finds {bad} files not the same: approve only what matches its reference")
     spec, base = R.get("join", {}), os.path.join(paths.BUILD, ep)

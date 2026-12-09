@@ -1,0 +1,24 @@
+  isto      ch1 pencil position: 2321/2321 frames
+  isto      ch3 pencil position: 3362/3362 frames
+  isto      ch4 pencil position: 2997/2997 frames
+  isto      ch5 pencil position: 1493/1493 frames
+  isto      ch6 pencil position: 934/934 frames
+  isto      ch7 pencil position: 2813/2813 frames
+  isto      ch8 pencil2 pencil position: 4569/4569 frames
+  isto      ch8 pencil5 pencil position: 1000/1000 frames
+  isto      ch8 note drawn (Note.draw vs note_draw): 5/5 fractions, pixels
+  isto      ch8 note tip: 5/5
+  isto      ch1 pencil stroke (stroke vs pencil_part): 4/4 fractions, pixels
+  isto      ch8 pencilled ring (loop vs loop_pts): 5/5 seeds, points
+  isto      ch1 PLATE I (plate_sheet, 6 lines fewer): 11/11 times, pixels
+  isto      ch8 PLATE I, Fig. 3 (sheet8, 6 lines fewer): 8/8 times, pixels
+  isto      ch8 receipt lines (builder + facts vs RL): 27/27 lines
+  isto      ch8 receipt drawn: 13/13 times, pixels
+  isto      ch8 receipt paper: 860/860 frames
+  isto      ch8 counting numbers (count vs cnt): 12/12 uses × 7027 frames
+  isto      ch8 ≈ $947: value and scale: 7027/7027 frames
+  isto      ch8 ≈ $285: value and scale: 7027/7027 frames
+  isto      ch8 ≈ $3,400: value (hundreds): 7027/7027 frames
+  isto      ch8 ≈ $947 drawn: 7/7 times, pixels
+  isto      ch7 week 1 -> 52 (steps vs week_of): 4547/4547 frames
+23/23 isto

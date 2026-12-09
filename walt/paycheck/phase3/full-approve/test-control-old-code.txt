@@ -1,0 +1,17 @@
+FAIL  1 no reference: refused, nothing made
+FAIL  2 ch2 built, not approved: refused (ch2 not in the reference)
+FAIL  3 both parts approved, not joined: refused (walt join would run: not joined)
+FAIL  4 walt join: join.json keeps its inputs (pic and mix of both parts, code, env)
+FAIL  5 join.json without inputs (an old join): refused
+FAIL  6 the sound of ch2 not what the film was joined from: refused
+FAIL  7 one byte of the film changed: refused
+PASS  7b joined again: the same film bytes
+FAIL  8 ch1 script changed, not built (files still as approved): refused (--dry would run)
+PASS  8b script back: --dry 7/7 unchanged
+FAIL  9a ch2 changed and built, not approved again: refused (verify)
+FAIL  9b ch2 approved again, film joined from the old ch2: refused (walt join would run)
+FAIL  10 joined again: the film goes into the reference (3 files = join.json, history null -> new, approval in the reference and both build.json)
+FAIL  11 walt verify demo: all the same, the film 3/3
+FAIL  12 again (the reference has the film now): approval only, with the film's MD5 (not empty)
+PASS  13 both parts: --dry 7/7 unchanged, walt check verify ok
+13 failed, 46 s

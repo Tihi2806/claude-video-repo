@@ -1,0 +1,6 @@
+[
+ {
+  "old_string": "    - Put every owner decision into `claude/growth-plan-decisions.md`, once per block of work, not after every message.\n\n## Lessons from Short #1\n",
+  "new_string": "    - Put every owner decision into `claude/growth-plan-decisions.md`, once per block of work, not after every message.\n11. **Approve (when the owner approves the Short).** `./walt approve <episode>/<name> \"<the owner's sentence>\" --date \"YYYY-MM-DD HH:MM\"`, with his sentence and his time (CET; without `--date` the date is the VM's UTC).\n    - It works only when `./walt build <episode>/<name> --dry` says \"unchanged\" for every phase, so what goes in is what the code and inputs make now. If it refuses, it names the phase that would run: build, show the owner, approve again.\n    - It makes `episodes/<episode>/reference/<env>.json` when there is none, adds the Short or gives a changed Short its new MD5 with a history entry, and writes the approval into the reference and the Short's `build.json`.\n    - Then `./walt verify <episode> <name>` says \"8/8 same\"; put the MD5 of the film into the notes. A later change is an edit of the Short's own files, a build and a new approval.\n\n## Lessons from Short #1\n"
+ }
+]

@@ -9,7 +9,9 @@
 #   walt verify <episode> [part ...]    files on disk against episodes/<episode>/reference/<env>.json, without building
 #   walt approve <episode>[/<part>] "<CEO's sentence>" [--date ...]   the approval, with the MD5 on disk, into the reference and build.json;
 #                                       a part only when walt build <episode>/<part> --dry says "unchanged" for every phase: a new part (or a
-#                                       new reference/<env>.json) goes in, a changed part gets the new MD5 and a history entry
+#                                       new reference/<env>.json) goes in, a changed part gets the new MD5 and a history entry;
+#                                       the film (<episode>): a reference without one takes it from build/<episode>/final/join.json, only when
+#                                       every part of the join is approved, the same on disk and unchanged (--dry), and walt join would not run
 #   walt rawhash <episode>/<part> [out.txt] [procs]   every 10th raw frame (proof ladder, rung 3)
 #   walt new <episode> <part> ["what happens"]          the skeleton of a long-form part (+ the episode's episode.json, figures.py, sources.json)
 #   walt check <episode>/<part> [--raw]                 every check of a built part in one report (build, verify, align, loudness, motion, cuts, labels, figures, frames)
