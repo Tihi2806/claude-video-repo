@@ -1,0 +1,27 @@
+[voice] unchanged, skipped
+[align] unchanged, skipped
+[events] (inputs changed: waltkit/__init__.py, waltkit/draw.py, waltkit/rig2.py)
+$ /sessions/rcw-016uu96ou1c38vdvynszu38d/waltenv/bin/python3 -m episodes.paycheck.ch7.scenes events
+146 events 1.93 per s
+[events] 0.1 s
+[sound] unchanged, skipped
+[render] (inputs changed: waltkit/__init__.py, waltkit/draw.py, waltkit/rig2.py)
+done out/c0.mp4 2273
+done out/c1.mp4 2273
+render seconds 63.6
+[render] 63.7 s
+[concat] unchanged, skipped
+[mux] unchanged, skipped
+[sound] (forced)
+$ /sessions/rcw-016uu96ou1c38vdvynszu38d/waltenv/bin/python3 -m waltkit.sound
+['I:         -15.2 LUFS', 'Peak:       -1.5 dBFS'] duration 76.97
+[sound] 2.7 s
+[concat] (forced)
+$ ffmpeg -v error -y -f concat -safe 0 -i out/list.txt -c copy out/pic.mp4
+pic.mp4: 4546 frames, largest step 1.0000 frame
+[concat] 0.4 s
+[mux] (forced)
+$ ffmpeg -v error -y -i out/pic.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/walt-paycheck-ch7.mp4
+75.767000
+37b06f65b44afeaa7a4cc7fa9def2d11 out/walt-paycheck-ch7.mp4
+[mux] 1.0 s

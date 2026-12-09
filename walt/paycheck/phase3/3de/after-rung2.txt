@@ -1,0 +1,11 @@
+  co      voice.wav isto · cues.json isto · events.json isto · out/mix.wav isto
+  ch1     voice.wav isto · cues.json isto · events.json isto · out/mix.wav isto
+  ch2     voice.wav isto · cues.json isto · events.json isto · out/mix.wav isto
+  ch3     voice.wav isto · cues.json isto · events.json isto · out/mix.wav isto
+  ch4     voice.wav isto · cues.json isto · events.json isto · out/mix.wav isto
+  ch5     voice.wav isto · cues.json isto · events.json isto · out/mix.wav isto
+  ch6     voice.wav isto · cues.json isto · events.json isto · out/mix.wav isto
+  ch7     voice.wav isto · cues.json isto · events.json isto · out/mix.wav isto
+  ch8     voice.wav isto · cues.json isto · events.json isto · out/mix.wav isto
+  short1  voice.wav isto · cues.json isto · events.json isto · out/mix.wav isto
+rung 2: 40/40 isto (voice.wav and cues.json are the built ones, copied: inputs of events and sound)

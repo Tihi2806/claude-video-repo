@@ -1,0 +1,6 @@
+34 checks the same
+numbers on screen (show text) that the test figures do not explain: {"co": [], "ch1": []}
+
+real	0m0.114s
+user	0m0.072s
+sys	0m0.013s

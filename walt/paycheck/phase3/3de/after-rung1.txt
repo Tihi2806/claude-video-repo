@@ -1,0 +1,11 @@
+  co isto (98 values)
+  ch1 isto (132 values)
+  ch2 isto (129 values)
+  ch3 isto (178 values)
+  ch4 isto (204 values)
+  ch5 isto (206 values)
+  ch6 isto (196 values)
+  ch7 isto (230 values)
+  ch8 isto (364 values)
+  short1 isto (103 values)
+rung 1: 10/10 isto

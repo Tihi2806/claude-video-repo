@@ -1,0 +1,8 @@
+waltkit/draw.py: 36 statements, 35 isto ... out: walt
+  listed  <doc> -> <doc>: the docstring says the pilot's walt() is out
+waltkit/rig2.py: 20 statements, 18 isto ... out: TAN_L,TAN,BAND,BACK,INSIDE,TAB,STI, SHOE_HI, _rr, _pol, _finger, HANDS, _finger_path, hand, hose_c, shoe, brow, mouth, bill2, DEFAULT, BW,BH,LEG,ARM_L,LEG_L, walt2
+  listed  <doc> -> <doc>: the docstring describes what is left (eyes and faces) and where the rest is
+  listed  GLOVE,GLOVE_SH,MOUTH,TONGUE,EYEW -> EYEW: only EYEW is read by what is left (eye()); the four glove and mouth colours were read by hand() and mouth()
+waltkit/__init__.py: 1 statements, 0 isto ... out: -
+  listed  <doc> -> <doc>: the docstring: rig2 and compat/ as they now are
+rung 0: isto (all other statements have the same AST)

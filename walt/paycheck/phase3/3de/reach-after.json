@@ -1,0 +1,92 @@
+[
+{
+"file": "waltkit/marks.py",
+"name": "INK",
+"kind": "assign-in-tuple",
+"lines": [
+15,
+15
+],
+"bytes": 49
+},
+{
+"file": "waltkit/checks/ladder.py",
+"name": "_Self.visit_Attribute",
+"kind": "method",
+"lines": [
+16,
+19
+],
+"bytes": 230
+},
+{
+"file": "waltkit/checks/ladder.py",
+"name": "events_block",
+"kind": "def",
+"lines": [
+95,
+104
+],
+"bytes": 493
+},
+{
+"file": "waltkit/checks/ladder.py",
+"name": "rung0_events",
+"kind": "def",
+"lines": [
+106,
+112
+],
+"bytes": 759
+},
+{
+"file": "waltkit/checks/ladder.py",
+"name": "rung1",
+"kind": "def",
+"lines": [
+147,
+167
+],
+"bytes": 1656
+},
+{
+"file": "waltkit/checks/ladder.py",
+"name": "rung2",
+"kind": "def",
+"lines": [
+171,
+176
+],
+"bytes": 366
+},
+{
+"file": "waltkit/checks/ladder.py",
+"name": "rung3",
+"kind": "def",
+"lines": [
+177,
+180
+],
+"bytes": 362
+},
+{
+"file": "waltkit/props/plate.py",
+"name": "Plate.to_screen",
+"kind": "method",
+"lines": [
+35,
+36
+],
+"bytes": 209
+},
+{
+"file": "waltkit/props/plate.py",
+"name": "Plate.begin",
+"kind": "method",
+"lines": [
+37,
+44
+],
+"bytes": 958
+}
+]

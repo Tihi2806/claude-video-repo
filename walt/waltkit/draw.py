@@ -1,4 +1,5 @@
-"""[waltkit.draw = waltlib.py, moved as it is (Phase 1); only the Montserrat path changed: the package carries the font.]
+"""[waltkit.draw = waltlib.py, moved as it is (Phase 1); only the Montserrat path changed: the package carries the font. Phase 3e: the pilot's
+walt() is out; no film reached it (rig.walt15 draws Walt).]
 Walt look B drawing kit (from the pilot, claude/walt-cartoon/pilot/walt_pilot.py) + new: arm() for the taker hands and the owner's hand."""
 import skia, numpy as np, math
 from PIL import Image, ImageDraw, ImageFont
@@ -88,53 +89,6 @@ def arm(c, base, tip, col, bend=0.0, w=46, grip=0.0, held=0, point=False, glove=
     c.drawLine(-2, -24, 12, -48, S(glove, 16, a))
     c.restore()
 
-def walt(c, x, y, s=1.0, t=0.0, fat=1.0, sq=1.0, lean=0.0, face="happy", look=(0, 0), armL=None, armR=None, walk=None, bills=2, blink=None, facing=1, brow=0.0, held=None, legs=True, dangle=0.0):
-    """x = centre on the ground line y. Arms: hand targets in body coordinates (origin = bottom centre of the body, y up negative). dangle 0..1 = legs hanging (lifted)."""
-    if blink is None: blink = (t * 0.31 + 0.13) % 1 < 0.035
-    c.save(); c.translate(x, y); c.scale(s, s); bw, bh, leg = 300 * fat / math.sqrt(sq), 380 * sq, 118
-    ph = walk; bob = abs(math.sin(ph)) * 14 if ph is not None else 3 * math.sin(t * 4)
-    if legs:
-        if dangle <= 0: c.drawOval(R(-bw * 0.52, -14, bw * 0.52, 14), F(NAVY, 40))
-        for i, sx in enumerate((-1, 1)):
-            hip = (sx * bw * 0.2, -leg - bob + 6)
-            if ph is not None: fx = sx * 30 + 58 * math.cos(ph + i * math.pi) * facing; fy = -max(0.0, math.sin(ph + i * math.pi)) * 42
-            else: fx, fy = sx * (62 - 30 * dangle) + dangle * 14 * math.sin(t * 9 + i * 2), dangle * 20
-            hose(c, hip, (fx, fy - 20), 16 * sx)
-            c.save(); c.translate(fx + 16 * facing, fy - 14); c.rotate(dangle * sx * 18); box(c, RR(-44, -20, 44, 20, 20), STYLE["shoe"] or TEAL, 7); c.restore()
-    c.save(); c.translate(0, -leg - bob); c.rotate(lean)
-    for i in range(bills):
-        ang = -16 + i * (32 / max(1, bills - 1)) if bills > 1 else 0
-        bill(c, (i - (bills - 1) / 2) * 44, -bh - 22 + 3 * math.sin(t * 5 + i), ang + 2 * math.sin(t * 3 + i * 2), 1.15)
-    body = RR(-bw / 2, -bh, bw / 2, 0, 46)
-    c.drawRRect(body, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(points=[(0, -bh), (0, 0)], colors=[C(LEATH_L), C(LEATH)])))
-    c.save(); c.clipRRect(body, True); c.drawRect(R(-bw, -bh * 0.3, bw, 10), F(LEATH_D)); c.restore()
-    c.drawRRect(body, S(NAVY, 10)); c.drawLine(-bw / 2, -bh * 0.3, bw / 2, -bh * 0.3, S(NAVY, 7))
-    c.drawRRect(RR(-bw / 2 + 20, -bh + 20, bw / 2 - 20, -20, 30), S(STITCH, 5, dash=(14, 12)))
-    box(c, RR(bw / 2 - 74, -bh * 0.3 - 24, bw / 2 + 8, -bh * 0.3 + 24, 14), LEATH, 7); c.drawCircle(bw / 2 - 34, -bh * 0.3, 13, F(GOLD)); c.drawCircle(bw / 2 - 34, -bh * 0.3, 13, S(NAVY, 5))
-    e = STYLE["eye"]; fy, ex = -bh * 0.66, min(66, bw * 0.24); ew, eh = 27 * e, 34 * e
-    if face == "surprised": ew, eh = 31 * e, 40 * e
-    for sx in (-1, 1):
-        if blink: c.drawArc(R(sx * ex - ew, fy - 14, sx * ex + ew, fy + 14), 20, 140, False, S(NAVY, 8))
-        else:
-            c.drawOval(R(sx * ex - ew, fy - eh, sx * ex + ew, fy + eh), F(WHITE)); c.drawOval(R(sx * ex - ew, fy - eh, sx * ex + ew, fy + eh), S(NAVY, 7))
-            px, py = sx * ex + look[0] * 10 * e, fy + 4 + look[1] * 10 * e; pr = (13 if face == "surprised" else 16) * e
-            c.drawCircle(px, py, pr, F(NAVY)); c.drawCircle(px - 5 * e, py - 6 * e, 5 * e, F(WHITE))
-        by = fy - eh - 16 - brow * 12 - (10 if face == "surprised" else 0)
-        inner, outer = {"happy": (-3, 1), "neutral": (0, 0), "worried": (-12, 6), "surprised": (-3, -5)}[face]
-        c.drawLine(sx * (ex - 24), by + inner, sx * (ex + 24), by + outer, S(NAVY, 9))
-    my = fy + 62; m = skia.Path()
-    if face == "happy": m.moveTo(-40, my - 4); m.quadTo(0, my + 44, 40, my - 4); m.quadTo(0, my + 10, -40, my - 4); c.drawPath(m, F("#7A2E2A")); c.drawPath(m, S(NAVY, 7))
-    elif face == "surprised": c.drawOval(R(-16, my - 6, 16, my + 30), F("#7A2E2A")); c.drawOval(R(-16, my - 6, 16, my + 30), S(NAVY, 7))
-    elif face == "worried": m.moveTo(-34, my + 22); m.quadTo(-12, my - 6, 8, my + 12); m.quadTo(22, my + 22, 36, my + 8); c.drawPath(m, S(NAVY, 8))
-    else: m.moveTo(-30, my + 8); m.quadTo(0, my + 20, 30, my + 8); c.drawPath(m, S(NAVY, 8))
-    aL = armL or (-bw / 2 - 46, -bh * 0.2 + 4 * math.sin(t * 4)); aR = armR or (bw / 2 + 46, -bh * 0.2 - 4 * math.sin(t * 4))
-    for sx, hand in ((-1, aL), (1, aR)):
-        hose(c, (sx * (bw / 2 - 8), -bh * 0.5), hand, -26 * sx, 18)
-        if held and sx == held[0]: held[1](c, hand)
-        c.drawCircle(hand[0], hand[1], 30, F(STYLE["glove"])); c.drawCircle(hand[0], hand[1], 30, S(NAVY, 7))
-        c.drawCircle(hand[0] - sx * 20, hand[1] - 18, 12, F(STYLE["glove"])); c.drawCircle(hand[0] - sx * 20, hand[1] - 18, 12, S(NAVY, 6))
-    c.restore(); c.restore()
-    return (x, y - s * (leg + bob + bh))
 
 def glass(c, hand):
     c.drawLine(hand[0], hand[1], hand[0] + 50, hand[1] - 70, S(NAVY, 22)); c.drawLine(hand[0], hand[1], hand[0] + 50, hand[1] - 70, S(LIMB, 12))

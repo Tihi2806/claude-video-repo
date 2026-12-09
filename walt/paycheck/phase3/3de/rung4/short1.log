@@ -1,0 +1,27 @@
+[voice] unchanged, skipped
+[align] unchanged, skipped
+[events] (inputs changed: waltkit/__init__.py, waltkit/draw.py, waltkit/rig2.py)
+$ /sessions/rcw-016uu96ou1c38vdvynszu38d/waltenv/bin/python3 -m episodes.paycheck.short1.scenes events
+87 events 2.59 per s
+[events] 0.1 s
+[sound] unchanged, skipped
+[render] (inputs changed: waltkit/__init__.py, waltkit/draw.py, waltkit/rig2.py)
+done out/c1.mp4 1008
+done out/c0.mp4 1008
+render seconds 27.3
+[render] 27.4 s
+[concat] unchanged, skipped
+[mux] unchanged, skipped
+[sound] (forced)
+$ /sessions/rcw-016uu96ou1c38vdvynszu38d/waltenv/bin/python3 -m waltkit.sound
+['I:         -15.0 LUFS', 'Peak:       -1.5 dBFS'] duration 33.59
+[sound] 1.3 s
+[concat] (forced)
+$ ffmpeg -v error -y -f concat -safe 0 -i out/list.txt -c copy out/pic.mp4
+pic.mp4: 2016 frames, largest step 1.0000 frame
+[concat] 0.4 s
+[mux] (forced)
+$ ffmpeg -v error -y -i out/pic.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/walt-short-01-payday-weigh-in-v5.mp4
+33.600000
+f15b467ddfcebb2a50a3028d5be9eca3 out/walt-short-01-payday-weigh-in-v5.mp4
+[mux] 0.5 s

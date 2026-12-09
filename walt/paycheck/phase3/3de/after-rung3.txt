@@ -1,0 +1,11 @@
+  co isto (100 of 100 frames)
+  ch1 isto (325 of 325 frames)
+  ch2 isto (357 of 357 frames)
+  ch3 isto (405 of 405 frames)
+  ch4 isto (470 of 470 frames)
+  ch5 isto (494 of 494 frames)
+  ch6 isto (379 of 379 frames)
+  ch7 isto (455 of 455 frames)
+  ch8 isto (703 of 703 frames)
+  short1 isto (202 of 202 frames)
+rung 3: 10/10 isto, 3890 frames
