@@ -1,0 +1,22 @@
+### 7 approve ch1 again, nothing changed
+history 4 approved 3
+ch1: 8/8 files as in episodes/demo/reference/mac.json
+approved: demo/ch1 2026-12-09 20:21 | Još jednom isto
+rc=0
+history 4 approved 4
+### 8 an output changed on disk (mix.wav, one byte): approve must refuse
+walt approve: walt build demo/ch1 --dry does not say "unchanged" for every phase:
+  [sound] would run: output missing or changed: out/mix.wav
+  [mux] would run: inputs changed: build/demo/ch1/out/mix.wav
+Build it first (walt build demo/ch1). Nothing approved.
+rc=1
+reference and build.json: not touched
+[voice] unchanged, skipped
+[align] unchanged, skipped
+[events] unchanged, skipped
+[sound] (output missing or changed: out/mix.wav)
+[render] unchanged, skipped
+[concat] unchanged, skipped
+[mux] unchanged, skipped
+mix.wav rebuilt: same bytes as before
+all the same

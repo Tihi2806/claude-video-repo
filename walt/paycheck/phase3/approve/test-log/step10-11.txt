@@ -1,0 +1,8 @@
+### 10 walt check sees the part in the reference
+  build     ok       every phase up to date
+  verify    ok       8/8 layers as mac.json
+### 11 (finding, not changed) walt approve <episode> for an episode whose reference has no joined film
+approved: demo 2026-12-09 20:23 | Cela epizoda
+rc=0
+last approval: {'what': 'demo', 'date': '2026-12-09 20:23', 'by': 'CEO', 'sentence': 'Cela epizoda', 'md5': {}}
+test reference put back

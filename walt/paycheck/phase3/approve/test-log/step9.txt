@@ -1,0 +1,28 @@
+### 9 reference with a joined film (test only: put in by hand), ch2 changed
+[voice] 1.2 s
+[align] 0.3 s
+[events] 0.1 s
+[sound] 0.3 s
+[render] 4.0 s
+[concat] 0.1 s
+[mux] 0.1 s
+ch2: 8 files changed in episodes/demo/reference/mac.json
+      voice.wav: 69810ba6 -> 1f70e70e
+      cues.json: 205c5f11 -> 5abc4188
+      events.json: a731f72d -> ee1252b8
+      out/mix.wav: e5ca64f6 -> cd636126
+      out/c0.mp4: 281bc28e -> dbe598d6
+      out/c1.mp4: 8232c2bb -> 8649c7c0
+      out/pic.mp4: dadc0a47 -> 94d7d749
+      out/walt-demo-ch2.mp4: 68a9c750 -> a3b6d313
+approved: demo/ch2 2026-12-09 20:22 | Drugi deo izmenjen
+rc=0
+{'date': '2026-12-09 20:22', 'what': 'ch2: 8 of 8 files changed (walt approve)', 'by': 'CEO', 'sentence': 'Drugi deo izmenjen', 'note': 'the joined film in this reference was made with the old files of this part'} | changed: ['voice.wav', 'cues.json', 'events.json', 'out/mix.wav', 'out/c0.mp4', 'out/c1.mp4', 'out/pic.mp4', 'out/walt-demo-ch2.mp4']
+test only: the hand-made join taken out again
+demo against episodes/demo/reference/mac.json (mac)
+  ch1     8/8 same
+  ch2     8/8 same
+all the same
+verify rc=0
+7
+7

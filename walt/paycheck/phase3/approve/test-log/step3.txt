@@ -1,0 +1,23 @@
+### 3 approve ch1, no reference file yet
+4cd5d29dfea15b73c1d92b2d7e48a5fa  build/demo/ch1/build.json
+new reference: episodes/demo/reference/mac.json (mac)
+ch1: into episodes/demo/reference/mac.json, 8 files
+approved: demo/ch1 2026-12-09 19:15 UTC | Prvi deo test epizode je ok
+rc=0
+demo against episodes/demo/reference/mac.json (mac)
+  ch1     8/8 same
+all the same
+verify rc=0
+['episode', 'env', 'made', 'what', 'parts', 'history', 'approved']
+env mac 4.4.2-0ubuntu0.22.04.1 6
+parts {'ch1': 8}
+[{"date": "2026-12-09 19:15 UTC", "what": "reference made by walt approve (the first approved part)", "changed": {}}, {"date": "2026-12-09 19:15 UTC", "what": "ch1 into the reference (walt approve)", "by": "CEO", "sentence": "Prvi deo test epizode je ok", "changed": {"ch1": {"voice.wav": [null, "69810ba64c40f5564154fb4c51556c9f"], "cues.json": [null, "205c5f115a9b7c8eb60cb6348d48c3d9"], "events.json": [null, "a731f72dce54409424e68a6ccec3cbb0"], "out/mix.wav": [null, "e5ca64f6653f00227ff396c501346540"], "out/c0.mp4": [null, "281bc28e7dc68cd0326f5306d5d65d8a"], "out/c1.mp4": [null, "8232c2bbb40899ec2954085781be5b05"], "out/pic.mp4": [null, "dadc0a47c1adbeee415d010d18027ef5"], "out/walt-demo-ch1.mp4": [null, "68a9c750ede91f1865b5e58d6154dce8"]}}}]
+[{"what": "demo/ch1", "date": "2026-12-09 19:15 UTC", "by": "CEO", "sentence": "Prvi deo test epizode je ok", "md5": {"voice.wav": "69810ba64c40f5564154fb4c51556c9f", "cues.json": "205c5f115a9b7c8eb60cb6348d48c3d9", "events.json": "a731f72dce54409424e68a6ccec3cbb0", "out/mix.wav": "e5ca64f6653f00227ff396c501346540", "out/c0.mp4": "281bc28e7dc68cd0326f5306d5d65d8a", "out/c1.mp4": "8232c2bbb40899ec2954085781be5b05", "out/pic.mp4": "dadc0a47c1adbeee415d010d18027ef5", "out/walt-demo-ch1.mp4": "68a9c
+build.json approved: 1 Prvi deo test epizode je ok True
+      1 [align] unchanged
+      1 [concat] unchanged
+      1 [events] unchanged
+      1 [mux] unchanged
+      1 [render] unchanged
+      1 [sound] unchanged
+      1 [voice] unchanged

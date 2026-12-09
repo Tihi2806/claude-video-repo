@@ -4,9 +4,15 @@ The reference is episodes/<episode>/reference/<env>.json (env = waltkit.env.name
 change (what, why, old and new MD5) and the approvals.
   walt verify <episode> [part ...]          same / NOT the same / missing, per layer; exit 1 if anything is not the same. A part the reference
                                             does not know, or nothing checked, is an error (Phase 3); "join" is the joined film
-  walt approve <episode>[/<part>] "<the CEO's sentence>" [--date "YYYY-MM-DD HH:MM"]
-                                            records the approval with the MD5 now on disk (only if verify says "same" for what is approved)
-                                            in the reference and in the part's build.json"""
+  walt approve <episode>/<part> "<the CEO's sentence>" [--date "YYYY-MM-DD HH:MM"]
+                                            a part (nalaz 1 of 3d/3e: also a part of a new episode): only when walt build <episode>/<part> --dry
+                                            says "unchanged" for every phase, so the files on disk are the outputs of the code and inputs as
+                                            they are now. Makes reference/<env>.json when there is none; a part the reference does not know
+                                            goes in with the MD5 on disk; a part whose files differ from the reference gets the new MD5 and a
+                                            history entry (what, old and new MD5 per file, the sentence). Then the approval, in the reference
+                                            and in the part's build.json
+  walt approve <episode> "<the CEO's sentence>" [--date ...]
+                                            the joined film and every part: only if verify says "same" for all of it"""
 import json, os, sys, time
 from . import paths
 from .build import md5
@@ -45,15 +51,71 @@ def verify(ep, only=None, quiet=False):
         print("all the same" if not bad else f"{bad} NOT the same")
     return bad, R
 
+def _write(p, data):
+    s = json.dumps(data, indent=1, ensure_ascii=False); open(p, "w").write(s)          # the whole text first: a failed dump leaves the file as it was
+
+def dry(ep, part):
+    """walt build <ep>/<part> --dry, every phase: (Part, [(phase, why it would run)]); an empty list = "unchanged" for all phases"""
+    from .build import Part, PHASES
+    P = Part(f"{ep}/{part}"); return P, [(ph, w) for ph in PHASES for w in [P.why(ph)] if w]
+def part_layers(P):
+    """the layers of a built part, in phase order: every output of every phase but the voice's word-time estimates (as paycheck's reference)"""
+    from .build import PHASES
+    return [f for ph in PHASES for f in P.outputs(ph) if f != "cues.est.json"]
+def new_reference(ep, date):
+    from .env import fingerprint
+    e = fingerprint(); h = {"date": date, "what": "reference made by walt approve (the first approved part)", "changed": {}}
+    return {"episode": ep, "env": e, "made": date[:10],
+            "what": f"{e['name']} reference of {ep}: the MD5 of every layer of every approved part (walt approve). Valid only in this environment.",
+            "parts": {}, "history": [h], "approved": []}
+
+def approve_part(ep, part, sentence, date=None):
+    target = f"{ep}/{part}"; date = date or time.strftime("%Y-%m-%d %H:%M %Z")
+    if not os.path.isfile(os.path.join(paths.source_dir(ep, part), "part.json")):
+        raise SystemExit(f"walt approve: {ep} has no part {part} (no episodes/{ep}/{part}/part.json). Nothing approved.")
+    bj = os.path.join(paths.build_dir(ep, part), "build.json")
+    if not os.path.exists(bj): raise SystemExit(f"walt approve: {target} is not built (no {os.path.relpath(bj, paths.ROOT)}). Nothing approved.")
+    P, runs = dry(ep, part)
+    if runs: raise SystemExit(f"walt approve: walt build {target} --dry does not say \"unchanged\" for every phase:\n"
+                              + "".join(f"  [{ph}] would run: {w}\n" for ph, w in runs) + f"Build it first (walt build {target}). Nothing approved.")
+    now = {f: md5(os.path.join(P.out, f)) for f in part_layers(P)}
+    missing = [f for f, h in now.items() if h is None]
+    if missing: raise SystemExit(f"walt approve: {target}: {', '.join(missing)} missing. Nothing approved.")
+    p = ref_path(ep); made = not os.path.exists(p); R = new_reference(ep, date) if made else json.load(open(p))
+    old = R["parts"].get(part); h = None
+    if old is None:
+        R["parts"][part] = dict(now)
+        h = {"date": date, "what": f"{part} into the reference (walt approve)", "by": "CEO", "sentence": sentence, "changed": {part: {f: [None, m] for f, m in now.items()}}}
+    else:
+        diff = {f: [old.get(f), now.get(f)] for f in list(dict.fromkeys(layers(old) + list(now))) if old.get(f) != now.get(f)}
+        if diff:
+            measured = {k: v for k, v in old.items() if k not in layers(old)}             # frames, raw_every_10th ...: measured on the old files
+            R["parts"][part] = dict(now)
+            h = {"date": date, "what": f"{part}: {len(diff)} of {len(now)} files changed (walt approve)", "by": "CEO", "sentence": sentence, "changed": {part: diff}}
+            if measured: h["dropped"] = {"why": "measured on the old files", part: measured}
+            if "join" in R: h["note"] = "the joined film in this reference was made with the old files of this part"
+    if h: R.setdefault("history", []).append(h)
+    a = {"what": target, "date": date, "by": "CEO", "sentence": sentence, "md5": now}
+    R.setdefault("approved", []).append(a)
+    os.makedirs(os.path.dirname(p), exist_ok=True); _write(p, R)
+    B = json.load(open(bj)); B.setdefault("approved", []).append(a); _write(bj, B)
+    rp = os.path.relpath(p, paths.ROOT)
+    if made: print(f"new reference: {rp} ({R['env']['name']})")
+    if old is None: print(f"{part}: into {rp}, {len(now)} files")
+    elif h: print(f"{part}: {len(h['changed'][part])} files changed in {rp}" + "".join(f"\n      {f}: {(o or '-')[:8]} -> {(n or '-')[:8]}" for f, (o, n) in h["changed"][part].items()))
+    else: print(f"{part}: {len(now)}/{len(now)} files as in {rp}")
+    print("approved:", target, date, "|", sentence)
+
 def approve(target, sentence, date=None):
     ep, part = (target.split("/") + [None])[:2]
     if part == "join": raise SystemExit(f"the joined film is approved as walt approve {ep} \"...\"")
-    bad, R = verify(ep, [part] if part else None, quiet=True)
+    if part: return approve_part(ep, part, sentence, date)
+    bad, R = verify(ep, quiet=True)
     if bad: raise SystemExit(f"walt verify {ep} finds {bad} files not the same: approve only what matches its reference")
-    spec = R["parts"][part] if part else R.get("join", {}); base = paths.build_dir(ep, part) if part else os.path.join(paths.BUILD, ep)
+    spec, base = R.get("join", {}), os.path.join(paths.BUILD, ep)
     a = {"what": target, "date": date or time.strftime("%Y-%m-%d %H:%M %Z"), "by": "CEO", "sentence": sentence, "md5": {f: md5(os.path.join(base, f)) for f in layers(spec)}}
     R.setdefault("approved", []).append(a); json.dump(R, open(ref_path(ep), "w"), indent=1, ensure_ascii=False)
-    for p in ([part] if part else list(R["parts"])):
+    for p in list(R["parts"]):
         bj = os.path.join(paths.build_dir(ep, p), "build.json")
         if os.path.exists(bj): B = json.load(open(bj)); B.setdefault("approved", []).append(a); json.dump(B, open(bj, "w"), indent=1, ensure_ascii=False)
     print("approved:", target, a["date"], "|", sentence)

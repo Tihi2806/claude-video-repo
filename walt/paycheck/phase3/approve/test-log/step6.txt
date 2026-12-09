@@ -1,0 +1,84 @@
+### 6 ch1 rebuilt with the new script, approve: changed part
+test only: frames, raw_every_10th put into ch1's spec
+[voice] 1.3 s
+[align] 0.3 s
+[events] 0.1 s
+[sound] 0.3 s
+[render] 4.9 s
+[concat] 0.2 s
+[mux] 0.1 s
+demo against episodes/demo/reference/mac.json (mac)
+  ch1     1/8 same
+      voice.wav: NOT the same (1827d752, reference 69810ba6)
+      cues.json: NOT the same (afad8b37, reference 205c5f11)
+      out/mix.wav: NOT the same (e9918fd2, reference e5ca64f6)
+      out/c0.mp4: NOT the same (892347cf, reference 281bc28e)
+      out/c1.mp4: NOT the same (d54d56d2, reference 8232c2bb)
+      out/pic.mp4: NOT the same (19c956d8, reference dadc0a47)
+      out/walt-demo-ch1.mp4: NOT the same (ab484583, reference 68a9c750)
+  ch2     8/8 same
+7 NOT the same
+verify before approve rc=1
+ch1: 7 files changed in episodes/demo/reference/mac.json
+      voice.wav: 69810ba6 -> 1827d752
+      cues.json: 205c5f11 -> afad8b37
+      out/mix.wav: e5ca64f6 -> e9918fd2
+      out/c0.mp4: 281bc28e -> 892347cf
+      out/c1.mp4: 8232c2bb -> d54d56d2
+      out/pic.mp4: dadc0a47 -> 19c956d8
+      out/walt-demo-ch1.mp4: 68a9c750 -> ab484583
+approved: demo/ch1 2026-12-09 20:20 | Izmenjen drugi red, ok je
+rc=0
+demo against episodes/demo/reference/mac.json (mac)
+  ch1     8/8 same
+  ch2     8/8 same
+all the same
+verify rc=0
+{
+ "date": "2026-12-09 20:20",
+ "what": "ch1: 7 of 8 files changed (walt approve)",
+ "by": "CEO",
+ "sentence": "Izmenjen drugi red, ok je",
+ "changed": {
+  "ch1": {
+   "voice.wav": [
+    "69810ba64c40f5564154fb4c51556c9f",
+    "1827d752a370fdbd5e649b96929f56cc"
+   ],
+   "cues.json": [
+    "205c5f115a9b7c8eb60cb6348d48c3d9",
+    "afad8b37eb029170347e7a837d89025d"
+   ],
+   "out/mix.wav": [
+    "e5ca64f6653f00227ff396c501346540",
+    "e9918fd2a32952fee84df8153dc1f598"
+   ],
+   "out/c0.mp4": [
+    "281bc28e7dc68cd0326f5306d5d65d8a",
+    "892347cfee88ea9b263a81552e0a2bda"
+   ],
+   "out/c1.mp4": [
+    "8232c2bbb40899ec2954085781be5b05",
+    "d54d56d2c18b8c4ab676a176f116cfc7"
+   ],
+   "out/pic.mp4": [
+    "dadc0a47c1adbeee415d010d18027ef5",
+    "19c956d8b0af4747dae2dbf80a506481"
+   ],
+   "out/walt-demo-ch1.mp4": [
+    "68a9c750ede91f1865b5e58d6154dce8",
+    "ab4845832414df55d070a689e313c4f5"
+   ]
+  }
+ },
+ "dropped": {
+  "why": "measured on the old files",
+  "ch1": {
+   "frames": 424,
+   "raw_every_10th": "test-only (paycheck shape)"
+  }
+ }
+}
+ch1 spec keys: ['voice.wav', 'cues.json', 'events.json', 'out/mix.wav', 'out/c0.mp4', 'out/c1.mp4', 'out/pic.mp4', 'out/walt-demo-ch1.mp4']
+approved: [('demo/ch1', '2026-12-09 19:15 UTC', 'Prvi deo test epizode je ok'), ('demo/ch2', '2026-12-09 19:15 UTC', 'Drugi deo test epizode, odobren'), ('demo/ch1', '2026-12-09 20:20', 'Izmenjen drugi red, ok je')]
+ch1 build.json approved: [('2026-12-09 19:15 UTC', 'Prvi deo test epizode je ok'), ('2026-12-09 20:20', 'Izmenjen drugi red, ok je')] True

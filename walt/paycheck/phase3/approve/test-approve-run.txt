@@ -1,0 +1,37 @@
+PASS  1a no such part: refused
+PASS  1b not built: refused, nothing made
+PASS  2 ch1 built, --dry 7/7 unchanged
+      new reference: episodes/demo/reference/mac.json (mac)
+      ch1: into episodes/demo/reference/mac.json, 8 files
+      approved: demo/ch1 2026-12-09 19:18 UTC | Prvi deo test epizode je ok
+PASS  3 no reference file: made, ch1 in it, approval in reference and build.json
+PASS  4a ch2 not built (reference exists): refused
+PASS  4b ch2 not in the reference: added
+      walt approve: walt build demo/ch1 --dry does not say "unchanged" for every phase:
+        [voice] would run: inputs changed: episodes/demo/ch1/script.json
+        [events] would run: inputs changed: episodes/demo/ch1/script.json
+        [render] would run: inputs changed: episodes/demo/ch1/script.json
+      Build it first (walt build demo/ch1). Nothing approved.
+PASS  5 ch1 script changed, not built: refused, reference and build.json not touched
+PASS  6a ch1 rebuilt: verify says NOT the same
+      ch1: 7 files changed in episodes/demo/reference/mac.json
+            voice.wav: 69810ba6 -> 1827d752
+            cues.json: 205c5f11 -> afad8b37
+            out/mix.wav: e5ca64f6 -> e9918fd2
+            out/c0.mp4: 281bc28e -> 892347cf
+            out/c1.mp4: 8232c2bb -> d54d56d2
+            out/pic.mp4: dadc0a47 -> 19c956d8
+            out/walt-demo-ch1.mp4: 68a9c750 -> ab484583
+      approved: demo/ch1 2026-12-09 20:20 | Izmenjen drugi red, ok je
+PASS  6b changed part: new MD5, history (what, old, new, sentence), measured keys dropped
+PASS  7 same part again: approval only, no history entry
+      walt approve: walt build demo/ch1 --dry does not say "unchanged" for every phase:
+        [sound] would run: output missing or changed: out/mix.wav
+        [mux] would run: inputs changed: build/demo/ch1/out/mix.wav
+      Build it first (walt build demo/ch1). Nothing approved.
+PASS  8 an output changed on disk: refused, nothing touched
+PASS  8b rebuilt: mix.wav the same bytes, verify same
+PASS  9 reference with a joined film: the history entry says the join was made with the old files
+PASS  10 walt check: verify row ok for an approved part
+PASS  11 every part of the test episode: --dry 7/7 unchanged, verify same
+0 failed

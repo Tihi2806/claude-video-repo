@@ -1,0 +1,38 @@
+### 4a approve ch2: reference exists, ch2 not built
+walt approve: demo/ch2 is not built (no build/demo/ch2/build.json). Nothing approved.
+rc=1
+### 4b build ch2, approve: part the reference does not know
+[voice] 1.2 s
+[align] 0.3 s
+[events] 0.1 s
+[sound] 0.3 s
+[render] 4.2 s
+[concat] 0.1 s
+[mux] 0.1 s
+ch2: into episodes/demo/reference/mac.json, 8 files
+approved: demo/ch2 2026-12-09 19:15 UTC | Drugi deo test epizode, odobren
+rc=0
+demo against episodes/demo/reference/mac.json (mac)
+  ch1     8/8 same
+  ch2     8/8 same
+all the same
+verify rc=0
+demo against episodes/demo/reference/mac.json (mac)
+  ch2     8/8 same
+all the same
+verify ch2 rc=0
+### 5 ch1 script changed, not rebuilt: approve must refuse
+[voice] would run: inputs changed: episodes/demo/ch1/script.json
+[align] unchanged
+[events] would run: inputs changed: episodes/demo/ch1/script.json
+[sound] unchanged
+[render] would run: inputs changed: episodes/demo/ch1/script.json
+[concat] unchanged
+[mux] unchanged
+walt approve: walt build demo/ch1 --dry does not say "unchanged" for every phase:
+  [voice] would run: inputs changed: episodes/demo/ch1/script.json
+  [events] would run: inputs changed: episodes/demo/ch1/script.json
+  [render] would run: inputs changed: episodes/demo/ch1/script.json
+Build it first (walt build demo/ch1). Nothing approved.
+rc=1
+reference and build.json: not touched
