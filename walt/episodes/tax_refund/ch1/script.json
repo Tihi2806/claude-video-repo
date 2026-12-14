@@ -1,0 +1,100 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 2.4,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "To find out, Walt puts it back where it came from.",
+   "gap": 0.9,
+   "show": "To find out, | Walt puts it back where it came from."
+  },
+  {
+   "id": "c2",
+   "text": "A tax return takes two measurements.",
+   "gap": 0.8
+  },
+  {
+   "id": "c3",
+   "text": "One: all the income tax paid in during the year.",
+   "gap": 0.7
+  },
+  {
+   "id": "c4",
+   "text": "For Walt's owner, that's what payroll withheld, paycheck by paycheck.",
+   "gap": 0.9
+  },
+  {
+   "id": "c5",
+   "text": "Two: what the tax for that year actually came to.",
+   "gap": 0.9,
+   "show": "Two: what the tax for that year | actually came to."
+  },
+  {
+   "id": "c6",
+   "text": "Whatever sits above the line comes back.",
+   "gap": 0.8,
+   "show": "Whatever sits above the line | comes back."
+  },
+  {
+   "id": "c7",
+   "text": "This time: about thirty-eight hundred and fifty dollars.",
+   "show": "This time: about $3,850.",
+   "gap": 1.0
+  },
+  {
+   "id": "c8",
+   "text": "The form has a word for it: overpaid.",
+   "gap": 2.6
+  },
+  {
+   "id": "c9",
+   "text": "If payroll had taken exactly the right amount, the level would stop right on the line.",
+   "gap": 0.6,
+   "show": "If payroll had taken | exactly the right amount, | the level would stop right on the line."
+  },
+  {
+   "id": "c10",
+   "text": "Nothing would come back.",
+   "gap": 1.0
+  },
+  {
+   "id": "c11",
+   "text": "That isn't what happened here.",
+   "gap": 1.0
+  },
+  {
+   "id": "c12",
+   "text": "On the plate, it looks like this.",
+   "gap": 0.7
+  },
+  {
+   "id": "c13",
+   "text": "Paid in, on one side. The tax, on the other.",
+   "gap": 0.7
+  },
+  {
+   "id": "c14",
+   "text": "The piece that sticks out is the refund.",
+   "gap": 0.9,
+   "show": "The piece that sticks out | is the refund."
+  },
+  {
+   "id": "c15",
+   "text": "Every part has its own line on the form.",
+   "gap": 1.0,
+   "show": "Every part has | its own line on the form."
+  },
+  {
+   "id": "c16",
+   "text": "So a refund isn't a thing. It's a difference.",
+   "gap": 0.9
+  },
+  {
+   "id": "c17",
+   "text": "To see what's inside, look at what pushed the level up.",
+   "gap": 0.0
+  }
+ ]
+}

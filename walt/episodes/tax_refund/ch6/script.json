@@ -1,0 +1,29 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 2.6,
+ "cues": [
+  {"id": "c1", "text": "That one went to a shelf.", "gap": 1.0},
+  {"id": "c2", "text": "The return behind it claims one of these credits:", "gap": 0.5},
+  {"id": "c3", "text": "the earned income credit, or the refundable part of the child tax credit.", "show": "the earned income credit, | or the refundable part of the child tax credit.", "gap": 0.9},
+  {"id": "c4", "text": "By law, those refunds can't go out before mid-February.", "show": "By law, those refunds | can't go out before mid-February.", "gap": 1.0},
+  {"id": "c5", "text": "Walt tries to help.", "gap": 3.0},
+  {"id": "c6", "text": "The hold isn't on the credit. It's on the whole reefund.", "show": "The hold isn't on the credit. | It's on the whole refund.", "gap": 1.0},
+  {"id": "c7", "text": "So the shelf fills up.", "gap": 2.2},
+  {"id": "c8", "text": "Last season, the I R S's own weekly numbers show it.", "show": "Last season, the IRS's own | weekly numbers show it.", "gap": 0.6},
+  {"id": "c9", "text": "In early February, the average reefund so far: this tall.", "show": "In early February, | the average refund so far: this tall.", "gap": 0.9},
+  {"id": "c10", "text": "Then the shelf opens.", "gap": 2.2},
+  {"id": "c11", "text": "Later in February, with the shelf open: this tall.", "show": "Later in February, | with the shelf open: this tall.", "gap": 1.2},
+  {"id": "c12", "text": "Then there's the desk.", "gap": 0.8},
+  {"id": "c13", "text": "Before a refund is paid, the Treasury checks it against a list of overdue debts.", "show": "Before a refund is paid, the Treasury | checks it against a list of overdue debts.", "gap": 0.8},
+  {"id": "c14", "text": "Overdue child support. A debt to a federal agency. State income tax. Some state unemployment debts.", "show": "Overdue child support. | A debt to a federal agency. | State income tax. | Some state unemployment debts.", "gap": 0.9},
+  {"id": "c15", "text": "A match, and the debt is paid out of the refund.", "show": "A match, and the debt | is paid out of the refund.", "gap": 2.8},
+  {"id": "c16", "text": "The rest moves on. A letter follows: how much was taken, and where it went.", "show": "The rest moves on. | A letter follows: how much was taken, | and where it went.", "gap": 1.0},
+  {"id": "c17", "text": "Then Walt's comes through.", "gap": 2.8},
+  {"id": "c18", "text": "No match.", "gap": 0.9},
+  {"id": "c18b", "text": "Walt breathes again.", "gap": 1.2},
+  {"id": "c19", "text": "It moves on, whole.", "gap": 1.2},
+  {"id": "c20", "text": "It's on its way. It's just been gone a long time.", "gap": 0.0}
+ ]
+}

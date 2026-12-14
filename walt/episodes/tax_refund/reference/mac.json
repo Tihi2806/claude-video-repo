@@ -1,0 +1,789 @@
+{
+ "episode": "tax_refund",
+ "env": {
+  "name": "mac",
+  "arch": "aarch64",
+  "cores": 4,
+  "os": "Ubuntu 22.04.5 LTS",
+  "ffmpeg": "4.4.2-0ubuntu0.22.04.1",
+  "x264_threads": "6",
+  "python": "3.13.18",
+  "skia-python": "144.1",
+  "numpy": "2.5.3",
+  "kokoro-onnx": "0.6.1",
+  "onnxruntime": "1.29.0",
+  "soundfile": "0.14.0",
+  "praat-parselmouth": "0.4.7",
+  "pocketsphinx": "5.1.1"
+ },
+ "made": "2026-12-10",
+ "what": "mac reference of tax_refund: the MD5 of every layer of every approved part (walt approve). Valid only in this environment.",
+ "parts": {
+  "co": {
+   "voice.wav": "57f4f612c5bfa0f1be8d6a1c56d6de41",
+   "cues.json": "bb99efcfd30afb11abff87b971447575",
+   "events.json": "7bdae1513ffda401d4c8b359169ae3f6",
+   "out/mix.wav": "52f8d8de353fa6565c6afd7e05249d56",
+   "out/c0.mp4": "5576180f548a0b80a8f75f7c4c0f0920",
+   "out/c1.mp4": "d35e6c1a5d20ee7bfef42f5d7d93b951",
+   "out/pic.mp4": "e00342b2d902b5845b64d3b2dedaa51e",
+   "out/walt-tax-refund-co.mp4": "eb64690d342bcbbc6e4291dbc6cfcc05"
+  },
+  "ch1": {
+   "voice.wav": "ee174a04a810d8665c2eee524423f4a0",
+   "cues.json": "8874a1901fb618189727747c2ba9486d",
+   "events.json": "a5db9174bd2d6c5115f3da743923eeaf",
+   "out/mix.wav": "77f6b351f0e407d3d5f9c4d8c133f347",
+   "out/c0.mp4": "51f5daf8e05f01feb117639ec30618b0",
+   "out/c1.mp4": "c9a13feded1ca31604b7d81972d798e1",
+   "out/pic.mp4": "c6ab209b9229c54da57178cda2714dac",
+   "out/walt-tax-refund-ch1.mp4": "89ac4f14fa49aa3786d7539c62bd1e47"
+  },
+  "ch2": {
+   "voice.wav": "3f36f8b70d561282f65a0e0dc1bc5aec",
+   "cues.json": "ba514800892811e7734a6f6056add4b3",
+   "events.json": "55826e35830dcabeb090dab48de789ec",
+   "out/mix.wav": "f7eb1a76dbce22ed586264aeaae3a176",
+   "out/c0.mp4": "8a259cf3b1013a83bacded8e9954b177",
+   "out/c1.mp4": "cf7805b1b2bf20639bd5c7e8a12ac608",
+   "out/pic.mp4": "0a3aadd3274b0ee6481e4ac65edd7c9d",
+   "out/walt-tax-refund-ch2.mp4": "5783a980007bde1f26266b70eac4ceca"
+  },
+  "ch3": {
+   "voice.wav": "c0274d568ee7a47aa68b2f20d859872b",
+   "cues.json": "1e628b6d6c78730c103ad521f420c876",
+   "events.json": "94db0dabea27c728dc23484c6fc5e606",
+   "out/mix.wav": "9b275344191299187edf771a3fbf0d5c",
+   "out/c0.mp4": "a78ef332f6c46e843771ad5141db98a9",
+   "out/c1.mp4": "e478f49a3427609dc21298d0472b17a9",
+   "out/pic.mp4": "22f6966124d0cf1a4d6a062d03b9d4d0",
+   "out/walt-tax-refund-ch3.mp4": "540bdeefbdf659afb7e27f5ee2c6d82d"
+  },
+  "ch4": {
+   "voice.wav": "b49eacb35535d22c1c41e5206e954713",
+   "cues.json": "fab757c7e11531d98a325bc4c1b0335f",
+   "events.json": "7ca029331424c2aa47d14cd23a7700f5",
+   "out/mix.wav": "8e68c6ff3705909a00d3d1d29bc382b8",
+   "out/c0.mp4": "ce674f0433e604f371278883aee6475b",
+   "out/c1.mp4": "4c20cf672e068e26a152f565c8e21bb6",
+   "out/pic.mp4": "9b5cfdca07f27dcaa7872d327adada8b",
+   "out/walt-tax-refund-ch4.mp4": "0729d7894f4c7e099c8710980969570b"
+  },
+  "ch5": {
+   "voice.wav": "08d31f195072e5adf264562d51da8b69",
+   "cues.json": "a0fe058a13c23d7e7afa360d348f63b4",
+   "events.json": "99f1b1281abebd0f6fde4ae4d340ec31",
+   "out/mix.wav": "25cf115f0b2ee94f33b60d43f80f2186",
+   "out/c0.mp4": "2ed95e0a024cfcdc70f445869e3a8d12",
+   "out/c1.mp4": "45dd1de65d49d5420dbbad5e0107583f",
+   "out/pic.mp4": "21a8408680fae40ccf963ce44a2ae562",
+   "out/walt-tax-refund-ch5.mp4": "9ca9f2fdd9d9f3dcacd1f7bb6dbe23ec"
+  },
+  "ch6": {
+   "voice.wav": "680d6fba692dd5e782bcc968db6055b6",
+   "cues.json": "bbe70ba5028723bc62375dba0f1856fc",
+   "events.json": "342b0c7b37e495a35055a9700271bfbf",
+   "out/mix.wav": "33a1b5e63d196f0a8213c62106267d35",
+   "out/c0.mp4": "7c3bafbb82bd3ec3c40f2e91a5ab7a3b",
+   "out/c1.mp4": "8458d6d8aee768280934d4a51b10f1d7",
+   "out/pic.mp4": "184c23dd9af27cc67f62d4b72b57545a",
+   "out/walt-tax-refund-ch6.mp4": "adf3fc4c27226562eef82367d98ad7cc"
+  },
+  "ch7": {
+   "voice.wav": "86c00795a731a0c1d489d3f84ac5708e",
+   "cues.json": "e15881d5bb8fc1732f69866475c00f07",
+   "events.json": "7a5aba5981d657e6182a06e4ee385534",
+   "out/mix.wav": "da3377bd3a060ed78ff7aa8765c8e28d",
+   "out/c0.mp4": "12904892e7bcc1664962064b76d169bd",
+   "out/c1.mp4": "a7adb71b771e9911bd2a6115d24ade1e",
+   "out/pic.mp4": "9d5f4b7b18b2032504ce927fbd161a33",
+   "out/walt-tax-refund-ch7.mp4": "19b19bc4357940fb2372fb1aeecd92ea"
+  },
+  "ch8": {
+   "voice.wav": "d52a8b4304e79630c9e789ec43804a0a",
+   "cues.json": "d37ca46d52faa84e2e3bf9143933e704",
+   "events.json": "c80df783410a24a192e1408a786f19e8",
+   "out/mix.wav": "8991769fb22195f01fb482eee71680bf",
+   "out/c0.mp4": "54b957a2120f108cd451907653277546",
+   "out/c1.mp4": "e3e1ef883e29d23491d3e0437759cad3",
+   "out/c2.mp4": "addf41d129756c1a3b501bca66ceceec",
+   "out/pic.mp4": "397d72c53ed5055eed6dbfcf84c5af3a",
+   "out/walt-tax-refund-ch8.mp4": "f752eb01d1ddba07d20153193ae92e02"
+  }
+ },
+ "history": [
+  {
+   "date": "2026-12-10 00:18",
+   "what": "reference made by walt approve (the first approved part)",
+   "changed": {}
+  },
+  {
+   "date": "2026-12-10 00:18",
+   "what": "co into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "svidja mi se, sta je sledece",
+   "changed": {
+    "co": {
+     "voice.wav": [
+      null,
+      "57f4f612c5bfa0f1be8d6a1c56d6de41"
+     ],
+     "cues.json": [
+      null,
+      "bb99efcfd30afb11abff87b971447575"
+     ],
+     "events.json": [
+      null,
+      "7bdae1513ffda401d4c8b359169ae3f6"
+     ],
+     "out/mix.wav": [
+      null,
+      "52f8d8de353fa6565c6afd7e05249d56"
+     ],
+     "out/c0.mp4": [
+      null,
+      "5576180f548a0b80a8f75f7c4c0f0920"
+     ],
+     "out/c1.mp4": [
+      null,
+      "d35e6c1a5d20ee7bfef42f5d7d93b951"
+     ],
+     "out/pic.mp4": [
+      null,
+      "e00342b2d902b5845b64d3b2dedaa51e"
+     ],
+     "out/walt-tax-refund-co.mp4": [
+      null,
+      "eb64690d342bcbbc6e4291dbc6cfcc05"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-10 00:18",
+   "what": "ch1 into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "svidja mi se, sta je sledece",
+   "changed": {
+    "ch1": {
+     "voice.wav": [
+      null,
+      "ee174a04a810d8665c2eee524423f4a0"
+     ],
+     "cues.json": [
+      null,
+      "8874a1901fb618189727747c2ba9486d"
+     ],
+     "events.json": [
+      null,
+      "a5db9174bd2d6c5115f3da743923eeaf"
+     ],
+     "out/mix.wav": [
+      null,
+      "77f6b351f0e407d3d5f9c4d8c133f347"
+     ],
+     "out/c0.mp4": [
+      null,
+      "c2e84ead93f25e7775543ba5212a0614"
+     ],
+     "out/c1.mp4": [
+      null,
+      "a73f57b48ca24fad9257a6ad5538e6d0"
+     ],
+     "out/pic.mp4": [
+      null,
+      "4f92868965605c18a84f7ad6825abae4"
+     ],
+     "out/walt-tax-refund-ch1.mp4": [
+      null,
+      "b32864a8ec6ce317a96f9cc6f2cda251"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-10 10:31",
+   "what": "ch2 into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "Super je, ajmo dalje",
+   "changed": {
+    "ch2": {
+     "voice.wav": [
+      null,
+      "2a496cbe756492ce77efd2c560eb1f71"
+     ],
+     "cues.json": [
+      null,
+      "419710f2cc0f3e963d9630f9753f3a83"
+     ],
+     "events.json": [
+      null,
+      "c9b0a95d0d3d29248fb3c0e7f88181b4"
+     ],
+     "out/mix.wav": [
+      null,
+      "f326d2a9d5bd2e2f9bcd8779140fa706"
+     ],
+     "out/c0.mp4": [
+      null,
+      "f74ece12d0b30bcb6f03b3485cd76734"
+     ],
+     "out/c1.mp4": [
+      null,
+      "f7fe668ebe49315c20ac1856e2c53ce2"
+     ],
+     "out/pic.mp4": [
+      null,
+      "d8b2db561220c725e06a3de0fd86e855"
+     ],
+     "out/walt-tax-refund-ch2.mp4": [
+      null,
+      "32d7eaf69b0405369f176f33226d45ca"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-10 16:32",
+   "what": "ch3 into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "meni deluje super",
+   "changed": {
+    "ch3": {
+     "voice.wav": [
+      null,
+      "c0274d568ee7a47aa68b2f20d859872b"
+     ],
+     "cues.json": [
+      null,
+      "1e628b6d6c78730c103ad521f420c876"
+     ],
+     "events.json": [
+      null,
+      "94db0dabea27c728dc23484c6fc5e606"
+     ],
+     "out/mix.wav": [
+      null,
+      "9b275344191299187edf771a3fbf0d5c"
+     ],
+     "out/c0.mp4": [
+      null,
+      "a78ef332f6c46e843771ad5141db98a9"
+     ],
+     "out/c1.mp4": [
+      null,
+      "e478f49a3427609dc21298d0472b17a9"
+     ],
+     "out/pic.mp4": [
+      null,
+      "22f6966124d0cf1a4d6a062d03b9d4d0"
+     ],
+     "out/walt-tax-refund-ch3.mp4": [
+      null,
+      "540bdeefbdf659afb7e27f5ee2c6d82d"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-11 12:12",
+   "what": "ch1: 4 of 8 files changed (walt approve)",
+   "by": "CEO",
+   "sentence": "Sva tri dela su ok, odobri ih.",
+   "changed": {
+    "ch1": {
+     "out/c0.mp4": [
+      "c2e84ead93f25e7775543ba5212a0614",
+      "51f5daf8e05f01feb117639ec30618b0"
+     ],
+     "out/c1.mp4": [
+      "a73f57b48ca24fad9257a6ad5538e6d0",
+      "c9a13feded1ca31604b7d81972d798e1"
+     ],
+     "out/pic.mp4": [
+      "4f92868965605c18a84f7ad6825abae4",
+      "c6ab209b9229c54da57178cda2714dac"
+     ],
+     "out/walt-tax-refund-ch1.mp4": [
+      "b32864a8ec6ce317a96f9cc6f2cda251",
+      "89ac4f14fa49aa3786d7539c62bd1e47"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-11 12:12",
+   "what": "ch2: 8 of 8 files changed (walt approve)",
+   "by": "CEO",
+   "sentence": "Sva tri dela su ok, odobri ih.",
+   "changed": {
+    "ch2": {
+     "voice.wav": [
+      "2a496cbe756492ce77efd2c560eb1f71",
+      "3f36f8b70d561282f65a0e0dc1bc5aec"
+     ],
+     "cues.json": [
+      "419710f2cc0f3e963d9630f9753f3a83",
+      "ba514800892811e7734a6f6056add4b3"
+     ],
+     "events.json": [
+      "c9b0a95d0d3d29248fb3c0e7f88181b4",
+      "55826e35830dcabeb090dab48de789ec"
+     ],
+     "out/mix.wav": [
+      "f326d2a9d5bd2e2f9bcd8779140fa706",
+      "f7eb1a76dbce22ed586264aeaae3a176"
+     ],
+     "out/c0.mp4": [
+      "f74ece12d0b30bcb6f03b3485cd76734",
+      "8a259cf3b1013a83bacded8e9954b177"
+     ],
+     "out/c1.mp4": [
+      "f7fe668ebe49315c20ac1856e2c53ce2",
+      "cf7805b1b2bf20639bd5c7e8a12ac608"
+     ],
+     "out/pic.mp4": [
+      "d8b2db561220c725e06a3de0fd86e855",
+      "0a3aadd3274b0ee6481e4ac65edd7c9d"
+     ],
+     "out/walt-tax-refund-ch2.mp4": [
+      "32d7eaf69b0405369f176f33226d45ca",
+      "5783a980007bde1f26266b70eac4ceca"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-11 12:12",
+   "what": "ch4 into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "Sva tri dela su ok, odobri ih.",
+   "changed": {
+    "ch4": {
+     "voice.wav": [
+      null,
+      "b49eacb35535d22c1c41e5206e954713"
+     ],
+     "cues.json": [
+      null,
+      "fab757c7e11531d98a325bc4c1b0335f"
+     ],
+     "events.json": [
+      null,
+      "7ca029331424c2aa47d14cd23a7700f5"
+     ],
+     "out/mix.wav": [
+      null,
+      "8e68c6ff3705909a00d3d1d29bc382b8"
+     ],
+     "out/c0.mp4": [
+      null,
+      "ce674f0433e604f371278883aee6475b"
+     ],
+     "out/c1.mp4": [
+      null,
+      "4c20cf672e068e26a152f565c8e21bb6"
+     ],
+     "out/pic.mp4": [
+      null,
+      "9b5cfdca07f27dcaa7872d327adada8b"
+     ],
+     "out/walt-tax-refund-ch4.mp4": [
+      null,
+      "0729d7894f4c7e099c8710980969570b"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-11 12:47",
+   "what": "ch5 into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "da",
+   "changed": {
+    "ch5": {
+     "voice.wav": [
+      null,
+      "08d31f195072e5adf264562d51da8b69"
+     ],
+     "cues.json": [
+      null,
+      "a0fe058a13c23d7e7afa360d348f63b4"
+     ],
+     "events.json": [
+      null,
+      "99f1b1281abebd0f6fde4ae4d340ec31"
+     ],
+     "out/mix.wav": [
+      null,
+      "25cf115f0b2ee94f33b60d43f80f2186"
+     ],
+     "out/c0.mp4": [
+      null,
+      "2ed95e0a024cfcdc70f445869e3a8d12"
+     ],
+     "out/c1.mp4": [
+      null,
+      "45dd1de65d49d5420dbbad5e0107583f"
+     ],
+     "out/pic.mp4": [
+      null,
+      "21a8408680fae40ccf963ce44a2ae562"
+     ],
+     "out/walt-tax-refund-ch5.mp4": [
+      null,
+      "9ca9f2fdd9d9f3dcacd1f7bb6dbe23ec"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-13 12:43",
+   "what": "ch6 into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "da",
+   "changed": {
+    "ch6": {
+     "voice.wav": [
+      null,
+      "680d6fba692dd5e782bcc968db6055b6"
+     ],
+     "cues.json": [
+      null,
+      "bbe70ba5028723bc62375dba0f1856fc"
+     ],
+     "events.json": [
+      null,
+      "342b0c7b37e495a35055a9700271bfbf"
+     ],
+     "out/mix.wav": [
+      null,
+      "33a1b5e63d196f0a8213c62106267d35"
+     ],
+     "out/c0.mp4": [
+      null,
+      "7c3bafbb82bd3ec3c40f2e91a5ab7a3b"
+     ],
+     "out/c1.mp4": [
+      null,
+      "8458d6d8aee768280934d4a51b10f1d7"
+     ],
+     "out/pic.mp4": [
+      null,
+      "184c23dd9af27cc67f62d4b72b57545a"
+     ],
+     "out/walt-tax-refund-ch6.mp4": [
+      null,
+      "adf3fc4c27226562eef82367d98ad7cc"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-13 12:49",
+   "what": "ch7 into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "nek za sve bude odgovor da, ne zelim da pregledam svaki minut, zelim da sto pre zavrsavamo videe i da odjednom pogledam ceo video, pa onda presuda, vise je time efficient",
+   "changed": {
+    "ch7": {
+     "voice.wav": [
+      null,
+      "86c00795a731a0c1d489d3f84ac5708e"
+     ],
+     "cues.json": [
+      null,
+      "e15881d5bb8fc1732f69866475c00f07"
+     ],
+     "events.json": [
+      null,
+      "7a5aba5981d657e6182a06e4ee385534"
+     ],
+     "out/mix.wav": [
+      null,
+      "da3377bd3a060ed78ff7aa8765c8e28d"
+     ],
+     "out/c0.mp4": [
+      null,
+      "12904892e7bcc1664962064b76d169bd"
+     ],
+     "out/c1.mp4": [
+      null,
+      "a7adb71b771e9911bd2a6115d24ade1e"
+     ],
+     "out/pic.mp4": [
+      null,
+      "9d5f4b7b18b2032504ce927fbd161a33"
+     ],
+     "out/walt-tax-refund-ch7.mp4": [
+      null,
+      "19b19bc4357940fb2372fb1aeecd92ea"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-13 12:49",
+   "what": "ch8 into the reference (walt approve)",
+   "by": "CEO",
+   "sentence": "nek za sve bude odgovor da, ne zelim da pregledam svaki minut, zelim da sto pre zavrsavamo videe i da odjednom pogledam ceo video, pa onda presuda, vise je time efficient",
+   "changed": {
+    "ch8": {
+     "voice.wav": [
+      null,
+      "d52a8b4304e79630c9e789ec43804a0a"
+     ],
+     "cues.json": [
+      null,
+      "d37ca46d52faa84e2e3bf9143933e704"
+     ],
+     "events.json": [
+      null,
+      "c80df783410a24a192e1408a786f19e8"
+     ],
+     "out/mix.wav": [
+      null,
+      "8991769fb22195f01fb482eee71680bf"
+     ],
+     "out/c0.mp4": [
+      null,
+      "54b957a2120f108cd451907653277546"
+     ],
+     "out/c1.mp4": [
+      null,
+      "e3e1ef883e29d23491d3e0437759cad3"
+     ],
+     "out/c2.mp4": [
+      null,
+      "3b2217984e592954973a361e2cae06c7"
+     ],
+     "out/pic.mp4": [
+      null,
+      "0a7e2530dd6ca27a1e3f9550531c7ecf"
+     ],
+     "out/walt-tax-refund-ch8.mp4": [
+      null,
+      "900f0ebc20fed251fd11f10b09b3bcb6"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-13 12:49",
+   "what": "ch8: 3 of 9 files changed (walt approve)",
+   "by": "CEO",
+   "sentence": "nek za sve bude odgovor da, ne zelim da pregledam svaki minut, zelim da sto pre zavrsavamo videe i da odjednom pogledam ceo video, pa onda presuda, vise je time efficient",
+   "changed": {
+    "ch8": {
+     "out/c2.mp4": [
+      "3b2217984e592954973a361e2cae06c7",
+      "addf41d129756c1a3b501bca66ceceec"
+     ],
+     "out/pic.mp4": [
+      "0a7e2530dd6ca27a1e3f9550531c7ecf",
+      "397d72c53ed5055eed6dbfcf84c5af3a"
+     ],
+     "out/walt-tax-refund-ch8.mp4": [
+      "900f0ebc20fed251fd11f10b09b3bcb6",
+      "f752eb01d1ddba07d20153193ae92e02"
+     ]
+    }
+   }
+  }
+ ],
+ "approved": [
+  {
+   "what": "tax_refund/co",
+   "date": "2026-12-10 00:18",
+   "by": "CEO",
+   "sentence": "svidja mi se, sta je sledece",
+   "md5": {
+    "voice.wav": "57f4f612c5bfa0f1be8d6a1c56d6de41",
+    "cues.json": "bb99efcfd30afb11abff87b971447575",
+    "events.json": "7bdae1513ffda401d4c8b359169ae3f6",
+    "out/mix.wav": "52f8d8de353fa6565c6afd7e05249d56",
+    "out/c0.mp4": "5576180f548a0b80a8f75f7c4c0f0920",
+    "out/c1.mp4": "d35e6c1a5d20ee7bfef42f5d7d93b951",
+    "out/pic.mp4": "e00342b2d902b5845b64d3b2dedaa51e",
+    "out/walt-tax-refund-co.mp4": "eb64690d342bcbbc6e4291dbc6cfcc05"
+   }
+  },
+  {
+   "what": "tax_refund/ch1",
+   "date": "2026-12-10 00:18",
+   "by": "CEO",
+   "sentence": "svidja mi se, sta je sledece",
+   "md5": {
+    "voice.wav": "ee174a04a810d8665c2eee524423f4a0",
+    "cues.json": "8874a1901fb618189727747c2ba9486d",
+    "events.json": "a5db9174bd2d6c5115f3da743923eeaf",
+    "out/mix.wav": "77f6b351f0e407d3d5f9c4d8c133f347",
+    "out/c0.mp4": "c2e84ead93f25e7775543ba5212a0614",
+    "out/c1.mp4": "a73f57b48ca24fad9257a6ad5538e6d0",
+    "out/pic.mp4": "4f92868965605c18a84f7ad6825abae4",
+    "out/walt-tax-refund-ch1.mp4": "b32864a8ec6ce317a96f9cc6f2cda251"
+   }
+  },
+  {
+   "what": "tax_refund/ch2",
+   "date": "2026-12-10 10:31",
+   "by": "CEO",
+   "sentence": "Super je, ajmo dalje",
+   "md5": {
+    "voice.wav": "2a496cbe756492ce77efd2c560eb1f71",
+    "cues.json": "419710f2cc0f3e963d9630f9753f3a83",
+    "events.json": "c9b0a95d0d3d29248fb3c0e7f88181b4",
+    "out/mix.wav": "f326d2a9d5bd2e2f9bcd8779140fa706",
+    "out/c0.mp4": "f74ece12d0b30bcb6f03b3485cd76734",
+    "out/c1.mp4": "f7fe668ebe49315c20ac1856e2c53ce2",
+    "out/pic.mp4": "d8b2db561220c725e06a3de0fd86e855",
+    "out/walt-tax-refund-ch2.mp4": "32d7eaf69b0405369f176f33226d45ca"
+   }
+  },
+  {
+   "what": "tax_refund/ch3",
+   "date": "2026-12-10 16:32",
+   "by": "CEO",
+   "sentence": "meni deluje super",
+   "md5": {
+    "voice.wav": "c0274d568ee7a47aa68b2f20d859872b",
+    "cues.json": "1e628b6d6c78730c103ad521f420c876",
+    "events.json": "94db0dabea27c728dc23484c6fc5e606",
+    "out/mix.wav": "9b275344191299187edf771a3fbf0d5c",
+    "out/c0.mp4": "a78ef332f6c46e843771ad5141db98a9",
+    "out/c1.mp4": "e478f49a3427609dc21298d0472b17a9",
+    "out/pic.mp4": "22f6966124d0cf1a4d6a062d03b9d4d0",
+    "out/walt-tax-refund-ch3.mp4": "540bdeefbdf659afb7e27f5ee2c6d82d"
+   }
+  },
+  {
+   "what": "tax_refund/ch1",
+   "date": "2026-12-11 12:12",
+   "by": "CEO",
+   "sentence": "Sva tri dela su ok, odobri ih.",
+   "md5": {
+    "voice.wav": "ee174a04a810d8665c2eee524423f4a0",
+    "cues.json": "8874a1901fb618189727747c2ba9486d",
+    "events.json": "a5db9174bd2d6c5115f3da743923eeaf",
+    "out/mix.wav": "77f6b351f0e407d3d5f9c4d8c133f347",
+    "out/c0.mp4": "51f5daf8e05f01feb117639ec30618b0",
+    "out/c1.mp4": "c9a13feded1ca31604b7d81972d798e1",
+    "out/pic.mp4": "c6ab209b9229c54da57178cda2714dac",
+    "out/walt-tax-refund-ch1.mp4": "89ac4f14fa49aa3786d7539c62bd1e47"
+   }
+  },
+  {
+   "what": "tax_refund/ch2",
+   "date": "2026-12-11 12:12",
+   "by": "CEO",
+   "sentence": "Sva tri dela su ok, odobri ih.",
+   "md5": {
+    "voice.wav": "3f36f8b70d561282f65a0e0dc1bc5aec",
+    "cues.json": "ba514800892811e7734a6f6056add4b3",
+    "events.json": "55826e35830dcabeb090dab48de789ec",
+    "out/mix.wav": "f7eb1a76dbce22ed586264aeaae3a176",
+    "out/c0.mp4": "8a259cf3b1013a83bacded8e9954b177",
+    "out/c1.mp4": "cf7805b1b2bf20639bd5c7e8a12ac608",
+    "out/pic.mp4": "0a3aadd3274b0ee6481e4ac65edd7c9d",
+    "out/walt-tax-refund-ch2.mp4": "5783a980007bde1f26266b70eac4ceca"
+   }
+  },
+  {
+   "what": "tax_refund/ch4",
+   "date": "2026-12-11 12:12",
+   "by": "CEO",
+   "sentence": "Sva tri dela su ok, odobri ih.",
+   "md5": {
+    "voice.wav": "b49eacb35535d22c1c41e5206e954713",
+    "cues.json": "fab757c7e11531d98a325bc4c1b0335f",
+    "events.json": "7ca029331424c2aa47d14cd23a7700f5",
+    "out/mix.wav": "8e68c6ff3705909a00d3d1d29bc382b8",
+    "out/c0.mp4": "ce674f0433e604f371278883aee6475b",
+    "out/c1.mp4": "4c20cf672e068e26a152f565c8e21bb6",
+    "out/pic.mp4": "9b5cfdca07f27dcaa7872d327adada8b",
+    "out/walt-tax-refund-ch4.mp4": "0729d7894f4c7e099c8710980969570b"
+   }
+  },
+  {
+   "what": "tax_refund/ch5",
+   "date": "2026-12-11 12:47",
+   "by": "CEO",
+   "sentence": "da",
+   "md5": {
+    "voice.wav": "08d31f195072e5adf264562d51da8b69",
+    "cues.json": "a0fe058a13c23d7e7afa360d348f63b4",
+    "events.json": "99f1b1281abebd0f6fde4ae4d340ec31",
+    "out/mix.wav": "25cf115f0b2ee94f33b60d43f80f2186",
+    "out/c0.mp4": "2ed95e0a024cfcdc70f445869e3a8d12",
+    "out/c1.mp4": "45dd1de65d49d5420dbbad5e0107583f",
+    "out/pic.mp4": "21a8408680fae40ccf963ce44a2ae562",
+    "out/walt-tax-refund-ch5.mp4": "9ca9f2fdd9d9f3dcacd1f7bb6dbe23ec"
+   }
+  },
+  {
+   "what": "tax_refund/ch6",
+   "date": "2026-12-13 12:43",
+   "by": "CEO",
+   "sentence": "da",
+   "md5": {
+    "voice.wav": "680d6fba692dd5e782bcc968db6055b6",
+    "cues.json": "bbe70ba5028723bc62375dba0f1856fc",
+    "events.json": "342b0c7b37e495a35055a9700271bfbf",
+    "out/mix.wav": "33a1b5e63d196f0a8213c62106267d35",
+    "out/c0.mp4": "7c3bafbb82bd3ec3c40f2e91a5ab7a3b",
+    "out/c1.mp4": "8458d6d8aee768280934d4a51b10f1d7",
+    "out/pic.mp4": "184c23dd9af27cc67f62d4b72b57545a",
+    "out/walt-tax-refund-ch6.mp4": "adf3fc4c27226562eef82367d98ad7cc"
+   }
+  },
+  {
+   "what": "tax_refund/ch7",
+   "date": "2026-12-13 12:49",
+   "by": "CEO",
+   "sentence": "nek za sve bude odgovor da, ne zelim da pregledam svaki minut, zelim da sto pre zavrsavamo videe i da odjednom pogledam ceo video, pa onda presuda, vise je time efficient",
+   "md5": {
+    "voice.wav": "86c00795a731a0c1d489d3f84ac5708e",
+    "cues.json": "e15881d5bb8fc1732f69866475c00f07",
+    "events.json": "7a5aba5981d657e6182a06e4ee385534",
+    "out/mix.wav": "da3377bd3a060ed78ff7aa8765c8e28d",
+    "out/c0.mp4": "12904892e7bcc1664962064b76d169bd",
+    "out/c1.mp4": "a7adb71b771e9911bd2a6115d24ade1e",
+    "out/pic.mp4": "9d5f4b7b18b2032504ce927fbd161a33",
+    "out/walt-tax-refund-ch7.mp4": "19b19bc4357940fb2372fb1aeecd92ea"
+   }
+  },
+  {
+   "what": "tax_refund/ch8",
+   "date": "2026-12-13 12:49",
+   "by": "CEO",
+   "sentence": "nek za sve bude odgovor da, ne zelim da pregledam svaki minut, zelim da sto pre zavrsavamo videe i da odjednom pogledam ceo video, pa onda presuda, vise je time efficient",
+   "md5": {
+    "voice.wav": "d52a8b4304e79630c9e789ec43804a0a",
+    "cues.json": "d37ca46d52faa84e2e3bf9143933e704",
+    "events.json": "c80df783410a24a192e1408a786f19e8",
+    "out/mix.wav": "8991769fb22195f01fb482eee71680bf",
+    "out/c0.mp4": "54b957a2120f108cd451907653277546",
+    "out/c1.mp4": "e3e1ef883e29d23491d3e0437759cad3",
+    "out/c2.mp4": "3b2217984e592954973a361e2cae06c7",
+    "out/pic.mp4": "0a7e2530dd6ca27a1e3f9550531c7ecf",
+    "out/walt-tax-refund-ch8.mp4": "900f0ebc20fed251fd11f10b09b3bcb6"
+   }
+  },
+  {
+   "what": "tax_refund/ch8",
+   "date": "2026-12-13 12:49",
+   "by": "CEO",
+   "sentence": "nek za sve bude odgovor da, ne zelim da pregledam svaki minut, zelim da sto pre zavrsavamo videe i da odjednom pogledam ceo video, pa onda presuda, vise je time efficient",
+   "md5": {
+    "voice.wav": "d52a8b4304e79630c9e789ec43804a0a",
+    "cues.json": "d37ca46d52faa84e2e3bf9143933e704",
+    "events.json": "c80df783410a24a192e1408a786f19e8",
+    "out/mix.wav": "8991769fb22195f01fb482eee71680bf",
+    "out/c0.mp4": "54b957a2120f108cd451907653277546",
+    "out/c1.mp4": "e3e1ef883e29d23491d3e0437759cad3",
+    "out/c2.mp4": "addf41d129756c1a3b501bca66ceceec",
+    "out/pic.mp4": "397d72c53ed5055eed6dbfcf84c5af3a",
+    "out/walt-tax-refund-ch8.mp4": "f752eb01d1ddba07d20153193ae92e02"
+   }
+  }
+ ]
+}

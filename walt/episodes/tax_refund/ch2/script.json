@@ -1,0 +1,113 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 2.4,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "Payroll never sees the tax return.",
+   "gap": 0.6
+  },
+  {
+   "id": "c2",
+   "text": "It sees one form: the W four.",
+   "show": "It sees one form: the W-4.",
+   "gap": 0.7
+  },
+  {
+   "id": "c3",
+   "text": "On this one, a box is checked: two jobs.",
+   "gap": 0.9
+  },
+  {
+   "id": "c4",
+   "text": "Back then, there were two.",
+   "gap": 0.7
+  },
+  {
+   "id": "c5",
+   "text": "The second job ended. The box stayed.",
+   "gap": 2.6
+  },
+  {
+   "id": "c6",
+   "text": "A W four stays in force until a new one replaces it.",
+   "show": "A W-4 stays in force | until a new one replaces it.",
+   "gap": 0.9
+  },
+  {
+   "id": "c7",
+   "text": "To figure the tax, payroll lays the pay against a ruler.",
+   "show": "To figure the tax, | payroll lays the pay against a ruler.",
+   "gap": 0.7
+  },
+  {
+   "id": "c8",
+   "text": "First comes a tax-free part. Then the steps, each one taxed more than the last.",
+   "show": "First comes a tax-free part. | Then the steps, each one taxed more than the last.",
+   "gap": 0.8
+  },
+  {
+   "id": "c9",
+   "text": "With the box empty, this pay stops on a low step.",
+   "show": "With the box empty, | this pay stops on a low step.",
+   "gap": 0.9
+  },
+  {
+   "id": "c10",
+   "text": "A checked box cuts the ruler in half.",
+   "gap": 0.7
+  },
+  {
+   "id": "c11",
+   "text": "Half the tax-free part. Half of every step.",
+   "gap": 0.9
+  },
+  {
+   "id": "c12",
+   "text": "Now the top of the pay lands on a higher step.",
+   "show": "Now the top of the pay | lands on a higher step.",
+   "gap": 0.7
+  },
+  {
+   "id": "c13",
+   "text": "A step the real year never reaches.",
+   "gap": 1.0
+  },
+  {
+   "id": "c14",
+   "text": "So every Friday, payroll takes about seventy dollars more than the tax needs.",
+   "show": "So every Friday, payroll takes about $70 | more than the tax needs.",
+   "gap": 1.0
+  },
+  {
+   "id": "c15",
+   "text": "Most of it covers the tax on these paychecks.",
+   "show": "Most of it covers the tax | on these paychecks.",
+   "gap": 0.6
+  },
+  {
+   "id": "c16",
+   "text": "The extra seventy goes above the line.",
+   "show": "The extra $70 goes above the line.",
+   "gap": 0.5
+  },
+  {
+   "id": "c17",
+   "text": "Fifty-two Fridays.",
+   "show": "52 Fridays.",
+   "gap": 2.4
+  },
+  {
+   "id": "c18",
+   "text": "That's most of the refund.",
+   "gap": 0.8
+  },
+  {
+   "id": "c19",
+   "text": "The rest came in one day, in December.",
+   "gap": 0.0
+  }
+ ]
+}

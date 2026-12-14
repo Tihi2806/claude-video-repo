@@ -1,0 +1,20 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 2.4,
+ "cues": [
+  {"id": "c1", "text": "Here's another return. Not Walt's.", "gap": 0.7},
+  {"id": "c2", "text": "Less was paid in. And its tax line starts out low.", "gap": 0.8},
+  {"id": "c3", "text": "Then come the credits. Each one pulls the line down.", "gap": 0.7},
+  {"id": "c4", "text": "Most of them stop at zero.", "gap": 0.9},
+  {"id": "c5", "text": "They can cancel the tax. They can't go past it.", "gap": 0.8},
+  {"id": "c6", "text": "A few keep going. They're called refundable.", "gap": 0.8},
+  {"id": "c7", "text": "Below zero, there's no tax left to cancel, so the rest is paid out.", "show": "Below zero, there's no tax left to cancel, | so the rest is paid out.", "gap": 0.9},
+  {"id": "c8", "text": "One of them, the earned income credit, can reach about eight thousand dollars.", "show": "One of them, the earned income credit, | can reach about $8,000.", "gap": 1.0},
+  {"id": "c9", "text": "So this reefund is bigger than everything payroll ever took.", "show": "So this refund is bigger | than everything payroll ever took.", "gap": 2.6},
+  {"id": "c10", "text": "Walt checks his own jar. No credits in there.", "gap": 0.8},
+  {"id": "c11", "text": "His refund is the other kind: his owner's own money, coming back.", "show": "His refund is the other kind: | his owner's own money, coming back.", "gap": 0.9},
+  {"id": "c12", "text": "Either kind has to make the same trip home.", "gap": 0.0}
+ ]
+}

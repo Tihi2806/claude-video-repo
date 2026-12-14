@@ -1,0 +1,383 @@
+{
+ "about": "The Anatomy of a Tax Refund (Walt #2). Every source was opened on the day in `opened`; the fetch tool returned its stored copy of the page (retrieved 8-9 Dec 2026). The example is tax year 2026 (the return filed in the 2027 season), so the 2026 forms, tables and amounts are the ones that count. Chapter 8 (14 Dec 2026): every source behind a figure of the receipt or of the chapter was opened again that day, and its `opened` is that day; Pub. 15-T (2027) and IR-2026-133 are new (the first Fridays of 2027).",
+ "sources": [
+  {
+   "id": "irs-season",
+   "org": "IRS",
+   "what": "Refunds issued and the average refund, 2026 filing season (cumulative to Oct. 16, 2026)",
+   "cite": "IRS, Filing season statistics for week ending Oct. 16, 2026 (page reviewed Nov. 18, 2026)",
+   "url": "https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-oct-16-2026",
+   "tag": "IRS filing season statistics, Oct 16, 2026",
+   "line": "IRS · filing season statistics · Oct 16, 2026",
+   "opened": "2026-12-14",
+   "expires": {
+    "on": "2027-02-12",
+    "when": "the first weekly statistics of the 2027 filing season",
+    "check": "is there a later cumulative figure for the 2026 season; on the release date, does \"last year\" still mean the 2026 season"
+   }
+  },
+  {
+   "id": "irs-f1040-2026",
+   "org": "IRS",
+   "what": "The lines of the return: 24c (tax), 25a (withheld, Forms W-2), 33 (total payments), 34 (the amount you overpaid), 35a (refunded), 36 (applied to next year's estimated tax)",
+   "cite": "IRS, Form 1040 (2026), created 11/17/26, Cat. No. 11320B",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1040.pdf",
+   "tag": "IRS Form 1040 (2026)",
+   "line": "IRS · Form 1040 (2026)",
+   "opened": "2026-12-14",
+   "expires": {
+    "on": "2027-01-20",
+    "when": "before the 2027 filing season opens",
+    "check": "is the posted Form 1040 (2026) still the 11/17/26 revision; lines 24c, 25a, 33, 34, 35a, 36"
+   }
+  },
+  {
+   "id": "irs-fw2-2026",
+   "org": "IRS",
+   "what": "Form W-2: box 1 (wages), box 2 (federal income tax withheld)",
+   "cite": "IRS, Form W-2 (2026)",
+   "url": "https://www.irs.gov/pub/irs-pdf/fw2.pdf",
+   "tag": "IRS Form W-2 (2026)",
+   "line": "IRS · Form W-2 (2026)",
+   "opened": "2026-12-09",
+   "expires": {
+    "never": "the 2026 form is final and the episode is about tax year 2026"
+   }
+  },
+  {
+   "id": "irs-p15t-2026",
+   "org": "IRS",
+   "what": "How payroll figures federal income tax withholding in 2026: Worksheet 1A and the annual percentage method tables (standard, and Form W-4 Step 2 checkbox)",
+   "cite": "IRS Pub. 15-T (2026)",
+   "url": "https://www.irs.gov/pub/irs-prior/p15t--2026.pdf",
+   "tag": "IRS Pub. 15-T (2026)",
+   "line": "IRS · Pub. 15-T (2026)",
+   "opened": "2026-12-14",
+   "expires": {
+    "never": "a prior-year publication: the 2026 tables are final"
+   }
+  },
+  {
+   "id": "irs-fw4",
+   "org": "IRS",
+   "what": "Form W-4, Step 2(c): \"If there are only two jobs total, you may check this box. Do the same on Form W-4 for the other job.\" The same text on the 2024 and the 2026 form",
+   "cite": "IRS, Form W-4 (2026), created 12/8/25, Cat. No. 10220Q; Form W-4 (2024)",
+   "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+   "tag": "IRS Form W-4, Step 2(c)",
+   "line": "IRS · Form W-4 (2024, 2026), Step 2(c)",
+   "opened": "2026-12-14",
+   "expires": {
+    "never": "final forms; the episode is about tax year 2026"
+   }
+  },
+  {
+   "id": "irs-w4-faq",
+   "org": "IRS",
+   "what": "The Step 2(c) box: \"The standard deduction and tax brackets will be cut in half for each job to calculate withholding\"; with one job it \"will increase your withholding\"",
+   "cite": "IRS, FAQs on the 2020 Form W-4 (page reviewed Sept. 14, 2026)",
+   "url": "https://www.irs.gov/newsroom/faqs-on-the-2020-form-w-4",
+   "tag": "IRS FAQs on Form W-4",
+   "line": "IRS · FAQs on Form W-4",
+   "opened": "2026-12-14",
+   "expires": {
+    "on": "2027-06-30",
+    "when": "a review of the page",
+    "check": "does the FAQ still say the standard deduction and brackets are cut in half"
+   }
+  },
+  {
+   "id": "irs-p15-2026",
+   "org": "IRS",
+   "what": "Withholding on supplemental wages (a bonus): 22% (section 7); a Form W-4 for 2025 or earlier stays in effect for 2026 unless the employee gives a 2026 Form W-4 (section 9)",
+   "cite": "IRS Pub. 15 (2026)",
+   "url": "https://www.irs.gov/pub/irs-prior/p15--2026.pdf",
+   "tag": "IRS Pub. 15 (2026)",
+   "line": "IRS · Pub. 15 (2026)",
+   "opened": "2026-12-14",
+   "expires": {
+    "never": "a prior-year publication: the 2026 rate is final"
+   }
+  },
+  {
+   "id": "irs-ir-2025-103",
+   "org": "IRS",
+   "what": "Tax year 2026: standard deduction and tax brackets",
+   "cite": "IRS, IR-2025-103 (Oct. 9, 2025); Rev. Proc. 2025-32",
+   "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+   "tag": "IRS IR-2025-103",
+   "line": "IRS · IR-2025-103 · tax year 2026",
+   "opened": "2026-12-14",
+   "expires": {
+    "never": "the tax year 2026 amounts are final"
+   }
+  },
+  {
+   "id": "irs-refundable",
+   "org": "IRS",
+   "what": "Tax credits are subtracted from the tax due; most can reduce the tax only until it reaches $0; a refundable credit goes beyond that and is paid as a refund even when no tax is owed",
+   "cite": "IRS, Refundable tax credits (page reviewed Nov. 25, 2026)",
+   "url": "https://www.irs.gov/credits-deductions/individuals/refundable-tax-credits",
+   "tag": "IRS, Refundable tax credits",
+   "line": "IRS · Refundable tax credits",
+   "opened": "2026-12-11",
+   "expires": {
+    "on": "2027-01-20",
+    "when": "before the 2027 filing season opens",
+    "check": "does the page still say most credits stop at $0 and refundable credits pay the rest as a refund"
+   }
+  },
+  {
+   "id": "irs-eitc",
+   "org": "IRS",
+   "what": "Earned income tax credit, tax year 2026: maximum credit $8,231 with three or more qualifying children ($664, $4,427, $7,316 with none, one, two)",
+   "cite": "IRS, Earned income and Earned Income Tax Credit (EITC) tables (page reviewed Dec. 11, 2026); IR-2025-103",
+   "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables",
+   "tag": "IRS EITC tables, tax year 2026",
+   "line": "IRS · EITC tables · tax year 2026",
+   "opened": "2026-12-14",
+   "expires": {
+    "never": "the tax year 2026 amounts are final"
+   }
+  },
+  {
+   "id": "irs-wmr",
+   "org": "IRS",
+   "what": "Where's My Refund?: the status appears around 24 hours after a current-year return is e-filed; information is updated once a day, overnight; three statuses (Return Received, Refund Approved with the date the refund is due out, Refund Sent; a deposit may take 5 days to show in the bank account)",
+   "cite": "IRS, Where's My Refund? (irs.gov/wheres-my-refund) and About Where's My Refund?",
+   "url": "https://www.irs.gov/wheres-my-refund",
+   "tag": "IRS, Where's My Refund?",
+   "line": "IRS · Where's My Refund?",
+   "opened": "2026-12-11",
+   "expires": {
+    "on": "2027-01-20",
+    "when": "before the 2027 filing season opens",
+    "check": "does the page still say 24 hours after e-filing, updated once a day overnight, and the same three statuses"
+   }
+  },
+  {
+   "id": "irs-ir-2025-94",
+   "org": "IRS",
+   "what": "Paper tax refund checks for individual taxpayers are phased out beginning Sept. 30, 2025 (Executive Order 14247, to the extent permitted by law); electronic refunds are issued in less than 21 days when the return is e-filed, direct deposit is chosen and there are no issues with the return",
+   "cite": "IRS, IR-2025-94 (Sept. 23, 2025); IRS, Modernizing payments to and from America's bank account (irs.gov/ModernPayments)",
+   "url": "https://www.irs.gov/newsroom/irs-to-phase-out-paper-tax-refund-checks-starting-with-individual-taxpayers",
+   "tag": "IRS IR-2025-94",
+   "line": "IRS · IR-2025-94 · refunds by direct deposit",
+   "opened": "2026-12-14",
+   "expires": {
+    "on": "2027-01-20",
+    "when": "before the 2027 filing season opens",
+    "check": "the release is marked historical: is there newer IRS guidance on paper refund checks and on the 21 days for the 2027 season"
+   }
+  },
+  {
+   "id": "irs-ir-2026-43",
+   "org": "IRS",
+   "what": "2026 filing season through March 20: over 80 percent of refunds issued in less than 21 days; over 98 percent of refunds issued electronically via direct deposit (of 57 million); a paper check is still issued in some cases (no bank information after a CP53E notice, or a direct deposit exception)",
+   "cite": "IRS, IR-2026-43 (April 2, 2026)",
+   "url": "https://www.irs.gov/newsroom/tax-filing-season-progressing-smoothly-with-timely-refund-processing-and-a-high-use-of-electronic-filing",
+   "tag": "IRS IR-2026-43",
+   "line": "IRS · IR-2026-43 · 2026 filing season",
+   "opened": "2026-12-11",
+   "expires": {
+    "on": "2027-02-12",
+    "when": "the first statistics of the 2027 filing season",
+    "check": "is the share of refunds by direct deposit still nearly all; on the release date, is the 2026 season still the latest full one"
+   }
+  },
+  {
+   "id": "bls-wkyeng",
+   "org": "BLS",
+   "what": "Median weekly earnings, full-time, Q3 2026",
+   "cite": "BLS, Usual Weekly Earnings (USDL-26-1604, Oct. 21, 2026)",
+   "url": "https://www.bls.gov/news.release/archives/wkyeng_10212026.htm",
+   "tag": "BLS USDL-26-1604",
+   "line": "BLS · USDL-26-1604 · median, full-time, Q3 2026",
+   "opened": "2026-12-14",
+   "expires": {
+    "on": "2027-01-20",
+    "when": "the Q4 2026 release of Usual Weekly Earnings",
+    "check": "the episode keeps $1,232 (the same pay as episode 1): does the screen name Q3 2026 wherever the figure is shown"
+   }
+  },
+  {
+   "id": "bls-premiums",
+   "org": "BLS",
+   "what": "Employee share of the health premium, single coverage, March 2026",
+   "cite": "BLS, Medical care premiums in the United States (Sept. 25, 2026)",
+   "url": "https://www.bls.gov/ebs/factsheets/medical-care-premiums-in-the-united-states.htm",
+   "tag": "BLS, Mar 2026",
+   "line": "BLS · medical care premiums, March 2026",
+   "opened": "2026-12-14",
+   "expires": {
+    "on": "2027-09-20",
+    "when": "the March 2027 estimates",
+    "check": "the episode keeps the March 2026 figure, as episode 1 does"
+   }
+  },
+  {
+   "id": "irs-path",
+   "org": "IRS",
+   "what": "A return that claims the EITC or the ACTC: the IRS cannot issue the refund before mid-February; this applies to the entire refund, even the portion not associated with these credits",
+   "cite": "IRS, When to expect your refund if you claimed the Earned Income Tax Credit or Additional Child Tax Credit (page reviewed Dec. 7, 2026)",
+   "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/when-to-expect-your-refund-if-you-claimed-the-earned-income-tax-credit-or-additional-child-tax-credit",
+   "tag": "IRS, refunds with the EITC or ACTC",
+   "line": "IRS · refunds that claim the EITC or ACTC",
+   "opened": "2026-12-11",
+   "expires": {
+    "on": "2027-01-20",
+    "when": "before the 2027 filing season opens",
+    "check": "does the page still say not before mid-February and the entire refund; has a date for the 2027 season been added"
+   }
+  },
+  {
+   "id": "irs-stats-0206",
+   "org": "IRS",
+   "what": "2026 filing season, cumulative to Feb. 6, 2026: average refund $2,290; refunds held under the PATH Act are not included (millions of EITC and ACTC refunds); the numbers through Feb. 20 were expected to be higher",
+   "cite": "IRS, Filing season statistics for week ending Feb. 6, 2026 (page reviewed Feb. 19, 2026)",
+   "url": "https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-feb-6-2026",
+   "tag": "IRS filing season statistics, Feb 6, 2026",
+   "line": "IRS · filing season statistics · Feb 6, 2026",
+   "opened": "2026-12-11",
+   "expires": {
+    "on": "2027-02-12",
+    "when": "the first weekly statistics of the 2027 filing season",
+    "check": "the video says last season: still the 2026 season on the release date; optional: the 2027 early-February figure"
+   }
+  },
+  {
+   "id": "irs-stats-0220",
+   "org": "IRS",
+   "what": "2026 filing season, cumulative to Feb. 20, 2026: average refund $3,804",
+   "cite": "IRS, Filing season statistics for week ending Feb. 20, 2026 (page reviewed Feb. 27, 2026)",
+   "url": "https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-feb-20-2026",
+   "tag": "IRS filing season statistics, Feb 20, 2026",
+   "line": "IRS · filing season statistics · Feb 20, 2026",
+   "opened": "2026-12-11",
+   "expires": {
+    "on": "2027-03-05",
+    "when": "the 2027 statistics through Feb. 20 or so",
+    "check": "the video says last season: still the 2026 season on the release date"
+   }
+  },
+  {
+   "id": "irs-tc203",
+   "org": "IRS",
+   "what": "Refund offsets: the Bureau of the Fiscal Service (Treasury) can reduce a refund to pay past-due child support, federal agency non-tax debts, state income tax obligations or certain state unemployment compensation debt; a notice shows the original refund, the offset amount and the agency receiving the payment",
+   "cite": "IRS, Topic no. 203, Reduced refund (page reviewed June 1, 2026)",
+   "url": "https://www.irs.gov/taxtopics/tc203",
+   "tag": "IRS Topic 203",
+   "line": "IRS · Topic 203 · reduced refund",
+   "opened": "2026-12-11",
+   "expires": {
+    "on": "2027-06-01",
+    "when": "a review of the page",
+    "check": "the same four kinds of debt; the notice still shows the original refund, the offset and the agency"
+   }
+  },
+  {
+   "id": "bfs-top",
+   "org": "U.S. Treasury, Bureau of the Fiscal Service",
+   "what": "The Treasury Offset Program matches people who owe delinquent debts with money that federal agencies are paying, and withholds (offsets) money to pay the debt, to the extent allowed by law",
+   "cite": "Bureau of the Fiscal Service, Treasury Offset Program (page updated Feb. 25, 2026)",
+   "url": "https://fiscal.treasury.gov/top/how-top-works.html",
+   "tag": "Fiscal Service, Treasury Offset Program",
+   "line": "U.S. Treasury · Fiscal Service · Treasury Offset Program",
+   "opened": "2026-12-11",
+   "expires": {
+    "on": "2027-06-30",
+    "when": "a review of the page",
+    "check": "TOP still matches payments with delinquent debts before they are paid"
+   }
+  },
+  {
+   "id": "irs-interest",
+   "org": "IRS",
+   "what": "Interest on an overpayment runs from the later of the return due date, the date a late return is received, the date it is processable, or the payment date; the IRS has administrative time (typically 45 days) to issue a refund without paying interest on it",
+   "cite": "IRS, Interest (irs.gov/payments/interest), section When does the IRS pay interest? (page reviewed Apr. 26, 2026)",
+   "url": "https://www.irs.gov/payments/interest",
+   "tag": "IRS, Interest on refunds",
+   "line": "IRS · interest on refunds",
+   "opened": "2026-12-14",
+   "expires": {
+    "on": "2027-04-26",
+    "when": "a review of the page",
+    "check": "does the page still say the IRS has typically 45 days to issue a refund without paying interest"
+   }
+  },
+  {
+   "id": "usc-6611",
+   "org": "U.S. Code",
+   "what": "26 U.S.C. 6611(e)(1): if an overpayment is refunded within 45 days after the last day prescribed for filing the return (without extensions), or, for a late return, within 45 days after it is filed, no interest is allowed on it; 6611(a): otherwise interest at the overpayment rate of section 6621",
+   "cite": "26 U.S.C. § 6611(a), (e)(1) (govinfo.gov; the fetch tool returned its stored copy, retrieved Oct. 27, 2026)",
+   "url": "https://www.govinfo.gov/link/uscode/26/6611",
+   "tag": "26 U.S.C. § 6611(e)",
+   "line": "26 U.S.C. § 6611(e) · interest on refunds",
+   "opened": "2026-12-13",
+   "expires": {
+    "on": "2027-06-30",
+    "when": "a check for amendments",
+    "check": "is 6611(e)(1) unchanged (45 days after the due date, or after a late return is filed)"
+   }
+  },
+  {
+   "id": "irs-claim",
+   "org": "IRS",
+   "what": "A credit or refund is claimed by filing; the latest date is generally the later of 3 years from filing the return or 2 years from paying the tax; a return filed before its due date counts as filed on the due date; withholding counts as paid on the return due date",
+   "cite": "IRS, Time you can claim a credit or refund (page reviewed June 27, 2026)",
+   "url": "https://www.irs.gov/filing/time-you-can-claim-a-credit-or-refund",
+   "tag": "IRS, Time you can claim a refund",
+   "line": "IRS · time you can claim a credit or refund",
+   "opened": "2026-12-14",
+   "expires": {
+    "on": "2027-06-27",
+    "when": "a review of the page",
+    "check": "still 3 years from filing or 2 years from payment, whichever is later"
+   }
+  },
+  {
+   "id": "irs-ir-2026-37",
+   "org": "IRS",
+   "what": "Tax year 2022: over 1.3 million people with unclaimed refunds (about $1.2 billion, median $686) faced an April 15, 2026 deadline; taxpayers usually have three years to file and claim a refund; after that the money becomes the property of the U.S. Treasury",
+   "cite": "IRS, IR-2026-37 (March 20, 2026; the fetch tool returned its stored copy, retrieved Dec. 12, 2026)",
+   "url": "https://www.irs.gov/newsroom/time-is-running-out-to-claim-1-point-2-billion-in-refunds-for-tax-year-2022-taxpayers-face-april-15-deadline",
+   "tag": "IRS IR-2026-37",
+   "line": "IRS · IR-2026-37 · unclaimed refunds",
+   "opened": "2026-12-13",
+   "expires": {
+    "on": "2027-03-31",
+    "when": "the IRS release on unclaimed refunds for tax year 2023 (deadline April 15, 2027)",
+    "check": "the chip names tax year 2022 and its April 15, 2026 deadline: still true, but a newer release may be the better example"
+   }
+  },
+  {
+   "id": "irs-p15t-2027",
+   "org": "IRS",
+   "what": "How payroll figures federal income tax withholding in 2027: Worksheet 1A (line 1g: $8,600 with the Step 2 box not checked, 0 with it checked) and the annual percentage method tables (standard, and Form W-4 Step 2 checkbox)",
+   "cite": "IRS Pub. 15-T (2027), cover date Dec. 2, 2026",
+   "url": "https://www.irs.gov/pub/irs-prior/p15t--2027.pdf",
+   "tag": "IRS Pub. 15-T (2027)",
+   "line": "IRS · Pub. 15-T (2027)",
+   "opened": "2026-12-14",
+   "expires": {
+    "on": "2027-01-20",
+    "when": "before the video is published",
+    "check": "is the posted Pub. 15-T (2027) still the Dec. 2, 2026 edition: line 1g and the annual tables for a single filer, standard and Step 2 checkbox"
+   }
+  },
+  {
+   "id": "irs-ir-2026-133",
+   "org": "IRS",
+   "what": "Tax year 2027: standard deduction and tax brackets (single: $16,600; 10% up to $12,800; 12% up to $52,025)",
+   "cite": "IRS, IR-2026-133 (Nov. 5, 2026); Rev. Proc. 2026-35",
+   "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+   "tag": "IRS IR-2026-133",
+   "line": "IRS · IR-2026-133 · tax year 2027",
+   "opened": "2026-12-14",
+   "expires": {
+    "on": "2027-06-30",
+    "when": "a check for changes in the law during 2027",
+    "check": "tax year 2027, single: standard deduction $16,600, 10% up to $12,800, 12% up to $52,025"
+   }
+  }
+ ]
+}

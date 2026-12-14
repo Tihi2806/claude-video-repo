@@ -1,0 +1,30 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 2.6,
+ "cues": [
+  {"id": "c1", "text": "Back to the first Friday of January.", "gap": 1.2},
+  {"id": "c2", "text": "That's when the first piece of this reefund left Walt.", "show": "That's when the first piece | of this refund left Walt.", "gap": 1.4},
+  {"id": "c3", "text": "Then the next Friday. And the next.", "gap": 0.6},
+  {"id": "c4", "text": "All year.", "gap": 3.8},
+  {"id": "c4b", "text": "In December, the bonus adds one more.", "gap": 1.0},
+  {"id": "c5", "text": "Then the return goes in.", "gap": 0.8},
+  {"id": "c6", "text": "And Walt goes to meet it.", "gap": 2.0},
+  {"id": "c7", "text": "By then it has been gone almost fourteen months.", "show": "By then it has been gone | almost 14 months.", "gap": 0.9},
+  {"id": "c7b", "text": "Walt looks back at all of it.", "gap": 1.8},
+  {"id": "c8", "text": "It comes back the same size.", "gap": 1.0},
+  {"id": "c9", "text": "Walt waits for it to grow.", "gap": 2.6},
+  {"id": "c10", "text": "No interest for the time away.", "gap": 2.8},
+  {"id": "c11", "text": "The I R S pays interest only if it runs late, well past the deadline.", "show": "The IRS pays interest only if it runs late, | well past the deadline.", "gap": 2.6},
+  {"id": "c12", "text": "Walt's came with time to spare.", "gap": 1.2},
+  {"id": "c13", "text": "And the clock runs the other way too.", "gap": 1.6},
+  {"id": "c14", "text": "A refund isn't sent on its own. It has to be asked for, with a return.", "show": "A refund isn't sent on its own. | It has to be asked for, with a return.", "gap": 1.6},
+  {"id": "c14b", "text": "Without one, it just sits.", "gap": 1.0},
+  {"id": "c15", "text": "Nobody asked for these.", "gap": 0.6},
+  {"id": "c16", "text": "Walt blows the dust off one.", "gap": 2.8},
+  {"id": "c17", "text": "After three years, they become the Treasury's.", "show": "After 3 years, | they become the Treasury's.", "gap": 1.4},
+  {"id": "c17b", "text": "Walt backs away.", "gap": 1.2},
+  {"id": "c18", "text": "Walt's was asked for. So it came home.", "gap": 0.0}
+ ]
+}

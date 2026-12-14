@@ -1,0 +1,27 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 2.6,
+ "cues": [
+  {"id": "c1", "text": "Rewind to the end of January.", "gap": 1.4},
+  {"id": "c2", "text": "Before a refund, there's a return. The owner files it online, and it's gone in a second.", "show": "Before a refund, there's a return. | The owner files it online, | and it's gone in a second.", "gap": 1.0},
+  {"id": "c3", "text": "What comes back first isn't money. It's a tag.", "gap": 0.9},
+  {"id": "c4", "text": "Three rings, for three stamps.", "gap": 2.0},
+  {"id": "c5", "text": "Then, nothing.", "gap": 3.0},
+  {"id": "c6", "text": "A day later, the first stamp lands: return received.", "show": "A day later, the first stamp lands: | return received.", "gap": 0.9},
+  {"id": "c7", "text": "From here on, the tag changes once a day, overnight.", "show": "From here on, the tag changes | once a day, overnight.", "gap": 0.7},
+  {"id": "c8", "text": "Checking more often changes nothing.", "gap": 0.6},
+  {"id": "c9", "text": "Walt checks anyway.", "gap": 2.0},
+  {"id": "c10", "text": "And again.", "gap": 3.4},
+  {"id": "c10b", "text": "He tries not looking.", "gap": 2.0},
+  {"id": "c11", "text": "He even sleeps under it.", "gap": 2.8},
+  {"id": "c12", "text": "Then, one morning: reefund approved. Now the tag shows a date.", "show": "Then, one morning: refund approved. | Now the tag shows a date.", "gap": 1.5},
+  {"id": "c13", "text": "And the third stamp: reefund sent.", "show": "And the third stamp: refund sent.", "gap": 0.7},
+  {"id": "c14", "text": "Walt is not calm about this.", "gap": 1.8},
+  {"id": "c15", "text": "For most reefunds, all three land in less than twenty-one days.", "show": "For most refunds, all three land | in less than 21 days.", "gap": 1.5},
+  {"id": "c16", "text": "It rarely travels as paper anymore. Nearly every refund goes straight into a bank account.", "show": "It rarely travels as paper anymore. | Nearly every refund goes | straight into a bank account.", "gap": 1.0},
+  {"id": "c17", "text": "Most arrive just like that.", "gap": 0.9},
+  {"id": "c18", "text": "Not all of them.", "gap": 0.0}
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 2.4,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "In December, one more payment lands: a bonus.",
+   "gap": 0.8
+  },
+  {
+   "id": "c2",
+   "text": "For extra pay like this, payroll is allowed to use one flat rate.",
+   "show": "For extra pay like this, | payroll is allowed to use one flat rate.",
+   "gap": 0.6
+  },
+  {
+   "id": "c3",
+   "text": "Twenty-two percent, whatever the rest of the year looks like.",
+   "show": "22%, | whatever the rest of the year looks like.",
+   "gap": 0.8
+  },
+  {
+   "id": "c4",
+   "text": "That piece is gone before the bonus reaches Walt.",
+   "show": "That piece is gone | before the bonus reaches Walt.",
+   "gap": 2.6
+  },
+  {
+   "id": "c5",
+   "text": "On the return, a bonus is just more pay.",
+   "gap": 0.7
+  },
+  {
+   "id": "c6",
+   "text": "It joins the rest of the year, in the step the year is in: twelve percent.",
+   "show": "It joins the rest of the year, | in the step the year is in: 12%.",
+   "gap": 0.9
+  },
+  {
+   "id": "c7",
+   "text": "Twenty-two percent taken. Twelve percent owed.",
+   "show": "22% taken. | 12% owed.",
+   "gap": 1.2
+  },
+  {
+   "id": "c8",
+   "text": "The difference goes above the line, right into the slice the Fridays left empty.",
+   "show": "The difference goes above the line, | right into the slice the Fridays left empty.",
+   "gap": 1.0
+  },
+  {
+   "id": "c9",
+   "text": "Now the outline is full. That's the whole reefund.",
+   "show": "Now the outline is full. | That's the whole refund.",
+   "gap": 1.0
+  },
+  {
+   "id": "c10",
+   "text": "On the plate, both pieces came in through the same line: what payroll withheld.",
+   "show": "On the plate, both pieces came in | through the same line: what payroll withheld.",
+   "gap": 0.7
+  },
+  {
+   "id": "c11",
+   "text": "The owner's own money, coming back.",
+   "gap": 0.8
+  },
+  {
+   "id": "c12",
+   "text": "Not every refund is made of that.",
+   "gap": 0.0
+  }
+ ]
+}

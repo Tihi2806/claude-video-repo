@@ -1,0 +1,43 @@
+{
+ "title": "The Anatomy of a Tax Refund",
+ "out": "walt-tax-refund",
+ "join": [
+  [
+   "Cold open",
+   "co"
+  ],
+  [
+   "1 Overpaid",
+   "ch1"
+  ],
+  [
+   "2 One checkbox",
+   "ch2"
+  ],
+  [
+   "3 The flat stamp",
+   "ch3"
+  ],
+  [
+   "4 Money that was never withheld",
+   "ch4"
+  ],
+  [
+   "5 Three stamps",
+   "ch5"
+  ],
+  [
+   "6 The shelf and the desk",
+   "ch6"
+  ],
+  [
+   "7 The clock",
+   "ch7"
+  ],
+  [
+   "8 Friday",
+   "ch8"
+  ]
+ ],
+ "about": "parts in join order: [[chapter title, part folder], ...]; \"pieces\" only to keep an approved reference"
+}

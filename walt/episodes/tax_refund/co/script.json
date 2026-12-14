@@ -1,0 +1,40 @@
+{
+ "speed": 1.0,
+ "gap": 0.5,
+ "lead": 0.5,
+ "tail": 3.2,
+ "cues": [
+  {
+   "id": "c1",
+   "text": "Once a year, the tax system pays Walt.",
+   "gap": 0.6
+  },
+  {
+   "id": "c2",
+   "text": "Last year, it happened more than a hundred and ten million times.",
+   "show": "Last year, it happened | more than 110 million times.",
+   "gap": 0.5
+  },
+  {
+   "id": "c3",
+   "text": "The average reefund: about thirty-four hundred dollars.",
+   "show": "The average refund: about $3,400.",
+   "gap": 0.9
+  },
+  {
+   "id": "c4",
+   "text": "It isn't a bonus.",
+   "gap": 0.4
+  },
+  {
+   "id": "c5",
+   "text": "It isn't a gift.",
+   "gap": 0.8
+  },
+  {
+   "id": "c6",
+   "text": "So what's in it?",
+   "gap": 0.0
+  }
+ ]
+}
