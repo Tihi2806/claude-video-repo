@@ -94,10 +94,16 @@ A.arms(TH_ - 0.15, (-230, -420), (230, -420), 0.25, "back"); A.kick("sq", TH_ - 
 # story: payday
 A.cut(TITLE_OUT + 0.15, "joy", (0.05, -0.4), 0.0, 0.0); A.kick("sq", TITLE_OUT + 0.15, 1.4).kick("lift", TITLE_OUT + 0.15, -9)
 A.arms(T_FRI + 0.05, (-210, -300), (210, -300), 0.3, "back"); A.arms(T_PAY + 0.3, (-196, -76), (196, -76), 0.3)
+for i, tk in enumerate((T_FRI + 0.5, T_FRI + 0.95, T_FRI + 1.4, T_PAY + 0.55)):                                      # payday hops
+    A.kick("sq", tk, 1.3).kick("lift", tk, -10).kick("sway", tk, 5 * (-1) ** i).kick("tab", tk, 5)
+A.arms(T_FRI + 0.7, (-235, -330), (180, -260), 0.2, "io"); A.arms(T_FRI + 1.15, (-180, -260), (235, -330), 0.2, "io")
 A.face(T_PAY - 0.05, "happy", 0.25); A.gesture(T_PAY, "thumbR"); A.gesture(T_HOOK - 0.2, "thumbR", 0.0, 0.15)
 A.look.to(T_HOOK, (0.0, -1.0), 0.12, "out"); A.face(T_HOOK + 0.05, "surprised", 0.12)
 A.kick("sq", T_GRAB, 1.5).kick("lift", T_GRAB, -10).kick("tab", T_GRAB, 6); A.face(T_GRAB + 0.2, "worried", 0.25)
-A.arms(T_UP, (-230, -450), (230, -450), 0.22, "out"); A.arms(T_UP + 0.45, (-196, -76), (196, -76), 0.3)             # reaches after it, too late
+A.arms(T_UP, (-230, -450), (230, -450), 0.22, "out"); A.arms(T_UP + 0.45, (-196, -76), (196, -76), 0.3)
+for i, tk in enumerate((T_UP + 0.7, T_UP + 1.1, T_UP + 1.5, T_UP + 1.9)):                                                 # hops for it, too short
+    A.kick("sq", tk, 1.1).kick("lift", tk, -9).kick("sway", tk, 4 * (-1) ** i); A.look.to(tk, (0.15 * (-1) ** i, -1.0), 0.1, "out")
+A.arms(T_UP + 0.75, (-215, -400), (215, -400), 0.18, "out"); A.arms(T_UP + 1.05, (-196, -90), (196, -90), 0.2); A.arms(T_UP + 1.45, (-215, -400), (215, -400), 0.18, "out"); A.arms(T_UP + 1.8, (-196, -76), (196, -76), 0.25)             # reaches after it, too late
 A.look.to(T_GO + 0.05, (-0.95, -0.85), 0.12, "out"); A.turn.to(T_GO + 0.1, -0.45, 0.3)
 A.arms(T_GO + 0.3, R=(-60, -280), dur=0.3, lead="R"); A.arms(T_GONE, R=(196, -76), dur=0.3, lead="R")                 # a small wave after it
 for i, e in enumerate(EV):                                                          # every Friday: a flinch, the eyes follow it left
@@ -118,6 +124,14 @@ A.face(T_NOTHING, "neutral", 0.2, br=0.6); A.look.to(T_NOTHING + 0.05, (0.0, 0.0
 A.arms(T_NOTHING + 0.1, L=(-196, -76), dur=0.3, lead="L")
 # the blind: he reads it (close); then early: smug, tucks the bill back in
 A.cut(CUT[1], "think", (0.3, -1.0), 0.2, 0.0, armR=(200, -110))
+for i in range(6):                                                                   # he reads the blind: Jan .. the 45 days .. interest
+    A.look.to(CUT[1] + 0.3 + 0.75 * i, (-0.5 + 0.3 * i, -1.0), 0.15, "out"); A.kick("sway", CUT[1] + 0.3 + 0.75 * i, 3 * (-1) ** i)
+A.face(T_45 + 0.1, "surprised", 0.15); A.kick("sq", T_45 + 0.1, -1.0).kick("lift", T_45 + 0.1, 7); A.face(T_45 + 0.6, "think", 0.25)
+A.arms(CUT[1] + 0.35, L=(-230, -300), dur=0.25, ez="back", lead="L"); A.gesture(CUT[1] + 0.45, "pointL"); A.pdirL.to(CUT[1] + 0.4, 120.0, 0.2)
+for i, tk in enumerate((CUT[1] + 0.9, CUT[1] + 1.5, CUT[1] + 2.1, CUT[1] + 2.7)):                                    # his finger walks the months
+    A.arms(tk, L=(-230 + 90 * i, -330 - 25 * (i % 2)), dur=0.22, ez="io", lead="L"); A.kick("lift", tk, -5)
+A.face(WT("c10", "late") - 0.1, "worried", 0.2); A.tremble.to(WT("c10", "late"), 0.3, 0.2); A.tremble.to(T_45, 0.0, 0.2)
+A.arms(T_45 + 0.7, L=(-196, -76), dur=0.3, lead="L"); A.gesture(T_45 + 0.6, "pointL", 0.0, 0.2)
 A.cut(CUT[2], "aha", (0.6, -0.9), 0.3, 0.0, armR=(200, -110)); A.face(T_EARLY + 0.1, "smug", 0.25)
 A.arms(T_TUCK, R=(40, -470), dur=0.3, ez="io", lead="R"); A.arms(T_TUCK + 0.4, R=(196, -76), dur=0.3, lead="R")
 A.kick("sq", T_TUCK + 0.35, 1.2).kick("lift", T_TUCK + 0.35, -8); A.face(T_EXACT, "joy", 0.25); A.look.to(T_EXACT, (0.0, -0.2), 0.15, "out"); A.turn.to(T_EXACT, 0.0, 0.3)
@@ -269,15 +283,18 @@ def blind(c, t, k):
     if ki > 0:
         c.drawRect(R(xi, ly - 56, xi + (BL[1] - 40 - xi) * ki, ly), F(CORAL, 200)); c.drawRect(R(xi, ly - 56, xi + (BL[1] - 40 - xi) * ki, ly), S(NAVY, 4))
         label(c, "INTEREST", xi + (BL[1] - 40 - xi) / 2, ly - 28, 20, CREAM, 900, a=ki)
+        for j in range(4):                                                         # coins drop into the interest zone, on a loop
+            f = ((t - T_45 - 0.7) * 1.6 + j / 4) % 1; cxj = xi + 20 + j * (BL[1] - 80 - xi) / 3; cyj = ly - 150 + 90 * E("in", f)
+            c.drawCircle(cxj, cyj, 11 * ki, F(GOLD, 255 * (1 - f) * ki)); c.drawCircle(cxj, cyj, 11 * ki, S(NAVY, 3, 255 * (1 - f) * ki))
     c.drawLine(BL[0] + 40, ly, BL[1] - 40, ly, S(NAVY, 6))
     for m in range(7):
         d = D(2027, 1 + m, 1) if m < 6 else DAY1; x = dx(d); c.drawLine(x, ly - 12, x, ly + 12, S(NAVY, 5))
         if m < 6: label(c, MONTHS[m], (x + dx(D(2027, 2 + m, 1) if m < 5 else DAY1)) / 2, ly + 30, 22, NAVY, 800)
-    c.drawLine(xd, ly - 96, xd, ly + 14, S(CORAL, 6)); plate(c, "DEADLINE APR 15", xd, ly - 112, 20, CORAL, CREAM, 1.0, 0, pad=12)
+    c.drawLine(xd, ly - 96, xd, ly + 14, S(CORAL, 6)); plate(c, "DEADLINE APR 15", xd, ly - 112, 20, CORAL, CREAM, 1.0 + 0.12 * E("out", 1 - lin(t, WT("c10", "late"), WT("c10", "late") + 0.4)) * (t >= WT("c10", "late")), 3 * math.sin(t * 4), pad=12)
     kw = E("back", lin(t, CUT[1] + 0.25, CUT[1] + 0.55))                              # Walt's refund: a pin with his bill on it
     if kw > 0:
         c.drawLine(xw, ly - 70 * kw, xw, ly, S(TEAL, 6)); c.drawCircle(xw, ly, 12, F(TEAL)); c.drawCircle(xw, ly, 12, S(NAVY, 4))
-        bill(c, xw, ly - 70 * kw - 26, -6, 0.6 * kw); plate(c, "WALT'S · FEB 19", xw - 30, ly - 140, 20, TEAL, CREAM, kw, -2, pad=12)
+        bill(c, xw, ly - 70 * kw - 26 + 5 * math.sin(t * 5), -6 + 4 * math.sin(t * 3.3), 0.6 * kw); plate(c, "WALT'S · FEB 19", xw - 30, ly - 140, 20, TEAL, CREAM, kw, -2, pad=12)
     if t >= T_EARLY:
         plate(c, "EARLY", xw + 20, ly - 96, 30, TEAL, CREAM, stamp(t, T_EARLY, 0.2), -10)
     c.restore()
