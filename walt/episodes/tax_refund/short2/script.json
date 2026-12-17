@@ -1,0 +1,53 @@
+{
+ "speed": 0.95,
+ "gap": 0.25,
+ "lead": 0.3,
+ "tail": 1.7,
+ "cues": [
+  {
+   "id": "c0",
+   "text": "Twenty-two percent of your bonus can vanish on payday. Only twelve percent was ever owed.",
+   "show": "22% of your bonus can vanish on payday. Only 12% was ever owed.",
+   "gap": 0.45
+  },
+  {
+   "id": "c1",
+   "text": "December. Walt's bonus comes in whole."
+  },
+  {
+   "id": "c2",
+   "text": "Before he can touch it, payroll cuts a slice."
+  },
+  {
+   "id": "c3",
+   "text": "Twenty-two percent, one flat rate for bonus pay.",
+   "show": "22%, one flat rate for bonus pay."
+  },
+  {
+   "id": "c4",
+   "text": "The slice goes off to the IRS."
+  },
+  {
+   "id": "c5",
+   "text": "At tax time, the return sees the bonus as plain pay."
+  },
+  {
+   "id": "c6",
+   "text": "And Walt's pay sits in the twelve percent step.",
+   "show": "And Walt's pay sits in the 12% step."
+  },
+  {
+   "id": "c7",
+   "text": "So the IRS keeps a thinner slice."
+  },
+  {
+   "id": "c8",
+   "text": "The difference comes back in the refund: two hundred dollars.",
+   "show": "The difference comes back in the refund: $200."
+  },
+  {
+   "id": "c9",
+   "text": "Nothing vanished. Part of it just came home late."
+  }
+ ]
+}
