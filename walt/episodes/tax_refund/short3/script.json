@@ -1,0 +1,23 @@
+{
+ "speed": 0.95,
+ "gap": 0.25,
+ "lead": 0.3,
+ "tail": 1.7,
+ "cues": [
+  {"id": "c0", "text": "Part of your tax reefund left your wallet almost fourteen months before it came home.", "show": "Part of your tax refund left your wallet almost 14 months before it came home.", "gap": 0.45},
+  {"id": "c1", "text": "The first Friday of January. Payday."},
+  {"id": "c2", "text": "Payroll holds back about seventy dollars more than Walt's tax needs.", "show": "Payroll holds back about $70 more than Walt's tax needs."},
+  {"id": "c3", "text": "It goes on the rail."},
+  {"id": "c4", "text": "Every Friday, another one follows it."},
+  {"id": "c5", "text": "Next winter, Walt files his return."},
+  {"id": "c5b", "text": "That's his claim ticket."},
+  {"id": "c6", "text": "The rail brings the first one back."},
+  {"id": "c7", "text": "Same bill. Same size."},
+  {"id": "c8", "text": "Walt shakes it for interest."},
+  {"id": "c9", "text": "Nothing."},
+  {"id": "c10", "text": "The I R S adds interest only if it runs late:", "show": "The IRS adds interest only if it runs late:"},
+  {"id": "c10b", "text": "more than forty-five days past the deadline.", "show": "more than 45 days past the deadline."},
+  {"id": "c11", "text": "Walt's came early."},
+  {"id": "c12", "text": "So it came back exactly as it left."}
+ ]
+}
