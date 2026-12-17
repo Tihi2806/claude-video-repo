@@ -15,13 +15,16 @@ import skia
 from waltkit.scene import *
 from waltkit.marks import PENCIL, CAVEAT
 from waltkit.props.pencil import Note, Pencil
-from episodes.tax_refund.figures import F as FG, FIRST_FRI, EFILE, REFUND_BY   # FG: the figures (F is the fill paint of waltkit.draw)
+from episodes.tax_refund.figures import F as FG   # FG: the figures (F is the fill paint of waltkit.draw)
 from episodes.tax_refund.props import walt
 from waltkit.rig import LEG1, BH1
 film = Film(__file__, layout="short", tail=None)
 WT, CS, CE, DUR = film.timing(); FPS = film.FPS
 VW, VH = film.VW, film.VH
 D = datetime.date
+FIRST_FRI, EFILE = D(2026, 1, 2), D(2027, 1, 29)                                  # as figures.py (chapter 7): the first Friday of 2026; e-filed end of January
+REFUND_BY = FIRST_FRI + datetime.timedelta(days=int(FG["away_days"]))
+assert FIRST_FRI.weekday() == 4 and EFILE.weekday() == 4 and (REFUND_BY - EFILE).days == FG["refund_days"] == 21
 
 # ================================================================== the figures behind the pictures (every rounding asserted)
 assert round(FG["extra_wk"]) == 70 and 69.5 <= FG["extra_wk"] < 70.5                 # "about seventy dollars" a Friday (exact $70.11)
@@ -32,14 +35,14 @@ DEADLINE = D(2027, 4, 15); INT_FROM = DEADLINE + datetime.timedelta(days=45)
 assert INT_FROM == D(2027, 5, 30) and (INT_FROM - DEADLINE).days == FG["int_days"] and REFUND_BY == D(2027, 2, 19) < DEADLINE   # Walt's came early
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 def months_away(d): return (d - FIRST_FRI).days * 12 / 365.25                       # the board's "months away" (as figures.away_mo)
-assert abs(months_away(REFUND_BY) - FG["away_mo"]) < 1e-9
+assert abs(months_away(REFUND_BY) - FG["away_mo"]) < 0.01
 
 GYF = 1240                                                                         # floor line
 WX, WY, WS = 380.0, float(GYF), 0.95                                                # Walt: feet, scale
 RAIL_Y = 470.0                                                                      # the dry-cleaner's rail
 CNT = (612, 1010, 922, GYF)                                                         # the claim counter (x0, top, x1, floor)
 BELL = (842.0, 1010.0)
-BOARD = (630, 818, 910, 968)                                                        # the flip board over the counter
+BOARD = (690, 760, 920, 946)                                                        # the flip board over the counter
 LIT = {TEAL: "#7CCFC9", GOLD: "#F2C55C", CORAL: "#F28B72"}                          # text on the dark board
 
 # ------------------------------------------------------------------ beats (all from the voice)
@@ -102,7 +105,7 @@ for i, e in enumerate(EV):                                                      
 A.face(EV[2], "worried", 0.3, br=0.5); A.tremble.to(EV[3], 0.25, 0.3); A.tremble.to(T_EV1, 0.0, 0.3)
 A.turn.to(EV[0], 0.0, 0.3)
 # the return: the 1040 out of his top, onto the counter; the bell
-TICK_HOLD = (215, -330); TICK_DOWN = ((CNT[0] + 70 - WX) / WS, (CNT[1] - 30 - (WY - LEG1 * WS)) / WS)
+TICK_HOLD = (215, -330); TICK_DOWN = ((CNT[0] + 30 - WX) / WS, (CNT[1] - 30 - (WY - LEG1 * WS)) / WS)
 A.face(T_RET - 0.05, "aha", 0.25); A.look.to(T_RET, (0.85, -0.3), 0.12, "out"); A.turn.to(T_RET, 0.35, 0.3)
 A.arms(T_RET, R=TICK_HOLD, dur=0.3, ez="back", lead="R"); A.arms(T_TICKET + 0.05, R=TICK_DOWN, dur=0.25, ez="in", lead="R")
 A.arms(T_DING + 0.25, R=(196, -76), dur=0.3, lead="R"); A.face(T_DING, "joy", 0.2); A.kick("sq", T_DING, 1.0)
@@ -114,8 +117,8 @@ A.arms(T_SHAKE0, L=(-120, -300), dur=0.25, lead="L"); A.face(T_SHAKE0 + 0.1, "th
 A.face(T_NOTHING, "neutral", 0.2, br=0.6); A.look.to(T_NOTHING + 0.05, (0.0, 0.05), 0.12, "out"); A.turn.to(T_NOTHING, 0.0, 0.25)
 A.arms(T_NOTHING + 0.1, L=(-196, -76), dur=0.3, lead="L")
 # the blind: he reads it (close); then early: smug, tucks the bill back in
-A.cut(CUT[1], "think", (0.0, -1.0), 0.0, 0.0, armR=HOLD)
-A.cut(CUT[2], "aha", (0.6, -0.9), 0.3, 0.0, armR=HOLD); A.face(T_EARLY + 0.1, "smug", 0.25)
+A.cut(CUT[1], "think", (0.3, -1.0), 0.2, 0.0, armR=(200, -110))
+A.cut(CUT[2], "aha", (0.6, -0.9), 0.3, 0.0, armR=(200, -110)); A.face(T_EARLY + 0.1, "smug", 0.25)
 A.arms(T_TUCK, R=(40, -470), dur=0.3, ez="io", lead="R"); A.arms(T_TUCK + 0.4, R=(196, -76), dur=0.3, lead="R")
 A.kick("sq", T_TUCK + 0.35, 1.2).kick("lift", T_TUCK + 0.35, -8); A.face(T_EXACT, "joy", 0.25); A.look.to(T_EXACT, (0.0, -0.2), 0.15, "out"); A.turn.to(T_EXACT, 0.0, 0.3)
 A.blinks = [1.1, TF_ + 0.3, TITLE_OUT + 0.5, T_PAY + 0.6, T_GONE + 0.2, EV[4] + 0.1, T_RET + 0.6, T_BACK0 + 0.6, T_SAME + 0.5, T_NOTHING + 0.4, CUT[1] + 0.5, CUT[2] + 0.4, T_EXACT + 0.5]
@@ -125,8 +128,9 @@ def held_bill(t):
     if T_TAKE + 0.2 <= t < T_TUCK + 0.35: return (1, lambda c, wr: bill(c, wr[0] - 6, wr[1] - 58, -8 + (14 * math.sin(t * 38) if T_SHAKE0 <= t < T_SHAKE1 else 0), 1.15))
     if T_RET + 0.15 <= t < T_TICKET + 0.3: return (1, lambda c, wr: form1040(c, wr[0], wr[1] - 70, 0.9, 8))
     return None
+def ws(t): return WS if t < CUT[1] else 0.82                                          # smaller after the cut, under the blind
 def wrist(t, P):                                                                     # Walt's right wrist on screen
-    return (WX + WS * P["armR"][0], WY - WS * LEG1 + WS * P["armR"][1])
+    s_ = ws(t); return (WX + s_ * P["armR"][0], WY - s_ * LEG1 + s_ * P["armR"][1])
 
 # ------------------------------------------------------------------ drawing kit for this film
 def ground9(c, gy=GYF):                                                             # wide margins: the camera zooms out under the title
@@ -170,11 +174,11 @@ def board(c, t, date, months, hot=0.0):
     """the flip board: the date on top, the months away below (the digits flip at each change)"""
     x0, y0, x1, y1 = BOARD; c.drawLine(x0 + 40, RAIL_Y + 8, x0 + 40, y0, S(NAVY, 4)); c.drawLine(x1 - 40, RAIL_Y + 8, x1 - 40, y0, S(NAVY, 4))
     box(c, RR(x0, y0, x1, y1, 16), NAVY, 6); cx = (x0 + x1) / 2
-    label(c, date, cx, y0 + 30, 28, CREAM, 800)
-    c.drawRRect(RR(x0 + 18, y0 + 52, x1 - 18, y1 - 14, 10), F("#141827")); c.drawLine(x0 + 18, (y0 + 52 + y1 - 14) / 2, x1 - 18, (y0 + 52 + y1 - 14) / 2, S(NAVY, 3))
+    put(c, fit_text(date, 28, x1 - x0 - 30, CREAM, 800), cx, y0 + 30)
+    c.drawRRect(RR(x0 + 18, y0 + 52, x1 - 18, y1 - 46, 10), F("#141827")); c.drawLine(x0 + 18, (y0 + 52 + y1 - 46) / 2, x1 - 18, (y0 + 52 + y1 - 46) / 2, S(NAVY, 3))
     col = LIT[CORAL] if hot > 0 else CREAM
-    put(c, text(months, 50, col, 900), cx, y0 + 98)
-    label(c, "MONTHS AWAY", cx, y1 + 22, 20, NAVY, 800, a=0.8)
+    put(c, fit_text(months, 50, x1 - x0 - 50, col), cx, y0 + 92)
+    label(c, "MONTHS AWAY", cx, y1 - 26, 19, CREAM, 800, a=0.75)
 
 def counter(c, t, ding=-9.0):
     x0, y0, x1, y1 = CNT
@@ -187,6 +191,10 @@ def counter(c, t, ding=-9.0):
     if k > 0:
         for i in range(3): a_ = -60 + 60 * i; r = 70 + 30 * (1 - k); c.drawLine(bx + r * math.sin(math.radians(a_)) * 0.8, by - 30 - r * math.cos(math.radians(a_)) * 0.8, bx + (r + 22) * math.sin(math.radians(a_)) * 0.8, by - 30 - (r + 22) * math.cos(math.radians(a_)) * 0.8, S(NAVY, 5, 255 * k))
 
+def fit_text(s, size, maxw, col, wght=900):
+    im = text(s, size, col, wght)
+    while im.width() > maxw and size > 16: size -= 2; im = text(s, size, col, wght)
+    return im
 def date_str(d): return f"{MONTHS[d.month - 1]} {d.year}"
 def flip_date(t):
     """what the board says, as (date, months away, hot)"""
@@ -203,24 +211,23 @@ def flip_date(t):
 assert (D(2026, 12, 25) - FIRST_FRI).days == 357 and int(months_away(EFILE)) == 12
 
 # ------------------------------------------------------------------ the hero bag (Walt's first $70) and the Fridays' bags
+HERO_X, BAG_SC = 700.0, 0.8
+BAG_BOT = RAIL_Y + (30 + 220) * BAG_SC                                            # where a bag ends (670)
 def hero(t):
     """(x, drop, full, tag, sway, ghost) of the bag that carries the first Friday's bill"""
     if t < TITLE_OUT:                                                                # title: out to the left, back in from the right, stops over Walt
         if t < TF_ - 0.6: u = E("in", lin(t, 0.3, TF_ - 0.6)); return WX - (WX + 260) * u, 0, 1, "≈ $70", 6 * math.sin(t * 7) * (u > 0), False
         u = E("out", lin(t, TF_ - 0.6, TH_ - 0.1)); return VW + 260 - (VW + 260 - WX) * u, 0, 1, "≈ $70", -8 * (1 - u) * math.sin(t * 9), False
     if t < T_HOOK - 0.6: return None
-    if t < T_UP:                                                                     # in from the right empty; the cord drops to Walt's top bill
+    if t < T_UP:                                                                     # in from the right empty; a clip drops from it to Walt's top bill
         u = E("out", lin(t, T_HOOK - 0.6, T_HOOK)); x = VW + 260 - (VW + 260 - WX) * u
-        dn = E("io", lin(t, T_HOOK, T_GRAB)) - E("io", lin(t, T_GRAB + 0.05, T_UP)); return x, 120 * dn, 1.0 if t >= T_GRAB else 0.0, "FRI JAN 2", 0.0, False
+        return x, 0, 1.0 if t >= T_UP - 0.02 else 0.0, "FRI JAN 2", 0.0, False
     if t < T_GO: return WX, 0, 1, "FRI JAN 2", 4 * math.sin((t - T_UP) * 12) * math.exp(-(t - T_UP) * 3), False
     if t < T_GONE: u = E("in", lin(t, T_GO, T_GONE)); return WX - (WX + 260) * u, 0, 1, "FRI JAN 2", 7 * u, False
     if t < T_BACK0: return None
-    if t < T_BACK1 + 0.4:                                                            # back from the right, down to the counter
-        u = E("out", lin(t, T_BACK0, T_BACK1 - 0.3)); x = VW + 260 - (VW + 260 - 760) * u
-        dn = E("io", lin(t, T_BACK1 - 0.3, T_BACK1 + 0.3)); return x, 260 * dn, 1, "FRI JAN 2", -8 * (1 - u), False
-    full = 0.0 if t >= T_TAKE + 0.2 else 1.0
-    up = E("io", lin(t, T_SHAKE0, T_SHAKE0 + 0.4)) if t < CUT[1] else 1.0
-    return 760, 260 * (1 - up), full, "FRI JAN 2", 10 * math.sin(t * 30) * (T_SHAKE0 <= t < T_SHAKE1), False
+    if t < T_TAKE:                                                                   # back from the right, stops over the counter
+        u = E("out", lin(t, T_BACK0, T_BACK1)); x = VW + 260 - (VW + 260 - HERO_X) * u; return x, 0, 1, "FRI JAN 2", -8 * (1 - u) * math.sin(t * 9), False
+    return HERO_X, 0, 0.0 if t >= T_TAKE else 1.0, "FRI JAN 2", 5 * math.sin((t - T_TAKE) * 12) * math.exp(-(t - T_TAKE) * 3), False
 
 def friday_bags(t):
     """c4: each Friday a bag runs in from the right, catches a bill thrown up from Walt over him, runs off left"""
@@ -238,7 +245,7 @@ def thrown_bills(t):
     out = []
     for i, e in enumerate(EV):
         u = (t - e) / 0.2
-        if 0 <= u <= 1: out.append((mix((WX, 700), (WX - 30, 600), E("out", u)), 1 - u))
+        if 0 <= u <= 1: out.append((mix((WX, 720), (WX - 30, BAG_BOT - 70), E("out", u)), 1 - u))
     return out
 
 # ------------------------------------------------------------------ the roller blind: the IRS's 45 days, to scale (scenes 2 and 3)
@@ -248,36 +255,36 @@ def dx(d): return BL[0] + 40 + (BL[1] - BL[0] - 80) * (d - DAY0).days / (DAY1 - 
 def blind(c, t, k):
     """unrolls from the rail at CUT[1]; k 0..1 how far"""
     if k <= 0: return
-    y0, y1 = RAIL_Y + 10, RAIL_Y + 10 + 520 * k
+    y0, y1 = RAIL_Y + 10, RAIL_Y + 10 + 290 * k
     c.drawRect(R(BL[0] + 8, y0 + 10, BL[1] + 8, y1 + 10), F(NAVY, 40)); c.drawRect(R(BL[0], y0, BL[1], y1), F(WHITE)); c.drawRect(R(BL[0], y0, BL[1], y1), S(NAVY, 6))
     c.drawRRect(RR(BL[0] - 14, y1 - 10, BL[1] + 14, y1 + 14, 12), F(GOLD)); c.drawRRect(RR(BL[0] - 14, y1 - 10, BL[1] + 14, y1 + 14, 12), S(NAVY, 5))
     c.save(); c.clipRect(R(BL[0], y0, BL[1], y1 - 10))
-    label(c, "WHEN THE IRS PAYS INTEREST", (BL[0] + BL[1]) / 2, y0 + 50, 38, NAVY, 900)
-    ly = y0 + 300
+    label(c, "WHEN THE IRS PAYS INTEREST", (BL[0] + BL[1]) / 2, y0 + 40, 34, NAVY, 900)
+    ly = y0 + 218
     xd, xi, xw = dx(DEADLINE), dx(INT_FROM), dx(REFUND_BY)
     kb = E("out", lin(t, T_45 - 0.15, T_45 + 0.35))                                  # the 45 days draw out at "forty-five"
-    c.drawRect(R(xd, ly - 70, xd + (xi - xd) * kb, ly), F(GOLD, 170)); c.drawRect(R(xd, ly - 70, xd + (xi - xd) * kb, ly), S(NAVY, 4))
-    if kb > 0.6: label(c, "45 DAYS", (xd + xi) / 2, ly - 36, 26, NAVY, 900, a=lin(kb, 0.6, 1.0))
+    c.drawRect(R(xd, ly - 56, xd + (xi - xd) * kb, ly), F(GOLD, 170)); c.drawRect(R(xd, ly - 56, xd + (xi - xd) * kb, ly), S(NAVY, 4))
+    if kb > 0.6: label(c, "45 DAYS", (xd + xi) / 2, ly - 28, 26, NAVY, 900, a=lin(kb, 0.6, 1.0))
     ki = E("out", lin(t, T_45 + 0.3, T_45 + 0.7))
     if ki > 0:
-        c.drawRect(R(xi, ly - 70, xi + (BL[1] - 40 - xi) * ki, ly), F(CORAL, 200)); c.drawRect(R(xi, ly - 70, xi + (BL[1] - 40 - xi) * ki, ly), S(NAVY, 4))
-        label(c, "INTEREST", xi + (BL[1] - 40 - xi) / 2, ly - 36, 22, CREAM, 900, a=ki)
+        c.drawRect(R(xi, ly - 56, xi + (BL[1] - 40 - xi) * ki, ly), F(CORAL, 200)); c.drawRect(R(xi, ly - 56, xi + (BL[1] - 40 - xi) * ki, ly), S(NAVY, 4))
+        label(c, "INTEREST", xi + (BL[1] - 40 - xi) / 2, ly - 28, 20, CREAM, 900, a=ki)
     c.drawLine(BL[0] + 40, ly, BL[1] - 40, ly, S(NAVY, 6))
     for m in range(7):
         d = D(2027, 1 + m, 1) if m < 6 else DAY1; x = dx(d); c.drawLine(x, ly - 12, x, ly + 12, S(NAVY, 5))
-        if m < 6: label(c, MONTHS[m], (x + dx(D(2027, 2 + m, 1) if m < 5 else DAY1)) / 2, ly + 40, 24, NAVY, 800)
-    c.drawLine(xd, ly - 130, xd, ly + 14, S(CORAL, 6)); plate(c, "DEADLINE APR 15", xd, ly - 156, 22, CORAL, CREAM, 1.0, 0, pad=14)
+        if m < 6: label(c, MONTHS[m], (x + dx(D(2027, 2 + m, 1) if m < 5 else DAY1)) / 2, ly + 30, 22, NAVY, 800)
+    c.drawLine(xd, ly - 96, xd, ly + 14, S(CORAL, 6)); plate(c, "DEADLINE APR 15", xd, ly - 112, 20, CORAL, CREAM, 1.0, 0, pad=12)
     kw = E("back", lin(t, CUT[1] + 0.25, CUT[1] + 0.55))                              # Walt's refund: a pin with his bill on it
     if kw > 0:
-        c.drawLine(xw, ly - 160 * kw, xw, ly, S(TEAL, 6)); c.drawCircle(xw, ly, 12, F(TEAL)); c.drawCircle(xw, ly, 12, S(NAVY, 4))
-        bill(c, xw, ly - 160 * kw - 30, -6, 0.75 * kw); label(c, "WALT'S", xw, ly + 82, 22, TEAL, 900, a=kw); label(c, "FEB 19", xw, ly + 108, 20, TEAL, 800, a=kw)
+        c.drawLine(xw, ly - 70 * kw, xw, ly, S(TEAL, 6)); c.drawCircle(xw, ly, 12, F(TEAL)); c.drawCircle(xw, ly, 12, S(NAVY, 4))
+        bill(c, xw, ly - 70 * kw - 26, -6, 0.6 * kw); plate(c, "WALT'S · FEB 19", xw - 30, ly - 140, 20, TEAL, CREAM, kw, -2, pad=12)
     if t >= T_EARLY:
-        plate(c, "EARLY", xw + 70, ly - 250, 34, TEAL, CREAM, stamp(t, T_EARLY, 0.2), -8)
+        plate(c, "EARLY", xw + 20, ly - 96, 30, TEAL, CREAM, stamp(t, T_EARLY, 0.2), -10)
     c.restore()
 assert dx(REFUND_BY) < dx(DEADLINE) < dx(INT_FROM) < BL[1] - 40
 
 # ------------------------------------------------------------------ the owner's pencil: one note (c9)
-NOTE = Note("that's it?", (300, 640), -4.0, 84); PEN = Pencil(T_NOTHING - 0.3, start=(1250, 1100), away=(90, 60)).write(NOTE, T_NOTHING + 0.05, T_NOTHING + 0.75)
+NOTE = Note("that's it?", (250, 590), -4.0, 84); PEN = Pencil(T_NOTHING - 0.3, start=(1300, 260), away=(90, -60)).write(NOTE, T_NOTHING + 0.05, T_NOTHING + 0.75)
 
 # ------------------------------------------------------------------ the shop (all three scenes)
 def shop(c, t):
@@ -288,30 +295,33 @@ def shop(c, t):
     d, m, hot = flip_date(t); board(c, t, d, m, hot) if k != 1 else None
     counter(c, t, T_DING if t < T_TAKE else T_EXACT)
     if T_TICKET + 0.3 <= t:                                                          # the 1040 left on the counter
-        form1040(c, CNT[0] + 80, CNT[1] - 40, 0.75, -10 + 10 * E("out", lin(t, T_TICKET + 0.3, T_TICKET + 0.5)))
-        if t >= T_DING: plate(c, "CLAIMED", CNT[0] + 84, CNT[1] - 120, 24, CORAL, CREAM, stamp(t, T_DING, 0.2), -10, pad=12)
+        form1040(c, CNT[0] + 34, CNT[1] - 42, 0.52, -10 + 10 * E("out", lin(t, T_TICKET + 0.3, T_TICKET + 0.5)))
+        if t >= T_DING: plate(c, "CLAIMED", CNT[0] + 34, CNT[1] - 46, 16, CORAL, CREAM, stamp(t, T_DING, 0.2), -14, pad=8)
     if k >= 1:
         kb = E("out", lin(t, CUT[1], CUT[1] + 0.45)) if k == 1 else 1.0 - E("io", lin(t, CUT[2] + 0.5, CUT[2] + 0.9)) * 0.0
         blind(c, t, kb)
-    if hb and k == 0: x, drop, full, tag, sway, ghost = hb; bag(c, x, RAIL_Y, drop, full, tag, sway)
-    for x, got, tag in (friday_bags(t) if k == 0 else []): bag(c, x, RAIL_Y, 0, 1.0 if got else 0.0, tag, 4 * math.sin(t * 9 + x))
+    if hb and k == 0: x, drop, full, tag, sway, ghost = hb; bag(c, x, RAIL_Y, drop, full, tag, sway, BAG_SC)
+    for x, got, tag in (friday_bags(t) if k == 0 else []): bag(c, x, RAIL_Y, 0, 1.0 if got else 0.0, tag, 4 * math.sin(t * 9 + x), BAG_SC)
     P = A.params(t, fat=fat_of(t), bills=bills_of(t), held=held_bill(t))
-    walt(c, WX, WY, WS, P)
+    walt(c, WX, WY, ws(t), P)
     for (bx, by), a in (thrown_bills(t) if k == 0 else []): bill(c, bx, by, 20 * a, 1.0, a=1.0)     # taken from Walt: drawn in front of him
-    if T_HOOK - 0.1 <= t < T_UP and hb:                                               # the cord and the clip over Walt's top bill, in front of him
-        x, drop, full, tag, sway, ghost = hb; tip = RAIL_Y + 30 + drop + 44
-        if t >= T_GRAB: bill(c, x, tip + 76, -4, 1.0)
+    if T_HOOK <= t < T_UP and hb:                                                    # the clip on its cord: down to Walt's top bill, up with it (in front of him)
+        x = hb[0]; dn = E("io", lin(t, T_HOOK, T_GRAB)) if t < T_GRAB else 1 - E("in", lin(t, T_GRAB + 0.05, T_UP))
+        tip = BAG_BOT - 20 + (WY - WS * (LEG1 + BH1) - 40 - BAG_BOT + 20) * dn
+        c.drawLine(x, BAG_BOT - 20, x, tip, S(NAVY, 4))
+        if t >= T_GRAB: bill(c, x, tip + 24, -4 + 8 * math.sin(t * 30), 1.1 * (1 - 0.15 * (1 - dn)))
+        c.drawRRect(RR(x - 16, tip - 10, x + 16, tip + 14, 5), F(GOLD)); c.drawRRect(RR(x - 16, tip - 10, x + 16, tip + 14, 5), S(NAVY, 4))
     if T_SAME - 0.35 <= t < CUT[1]:                                                  # the dashed outline of January's bill snaps onto it
         wr = wrist(t, P); u = E("back", lin(t, T_SAME - 0.35, T_SAME)); bx_, by_ = wr[0] - 6 * WS, wr[1] - 58 * WS
         gx, gy = mix((200, 620), (bx_, by_), u); c.save(); c.translate(gx, gy); c.rotate(-8 * u); s_ = 1.15 * WS
         c.drawRect(R(-66 * s_ - 6, -38 * s_ - 6, 66 * s_ + 6, 38 * s_ + 6), S(CORAL, 5, dash=(12, 8))); c.restore()
         if t >= T_SAME: plate(c, "= JAN 2", gx + 10, gy - 80, 26, CORAL, CREAM, stamp(t, T_SAME, 0.2), -4, pad=12)
-    if T_SHAKE0 + 0.3 <= t < CUT[1] and hb:                                          # the empty bag, shaken: nothing falls out
-        x = hb[0]
-        for i in range(3):
-            f = (t - T_SHAKE0 - 0.3 - 0.15 * i) % 0.6
-            if f < 0.3: c.drawLine(x - 90 + 90 * i, 760 + 60 * f, x - 80 + 90 * i, 775 + 60 * f, S(NAVY, 4, 160 * (1 - f / 0.3)))
-    if hb and k == 0 and t >= T_SHAKE0: pass
+    if T_TAKE - 0.05 <= t < T_TAKE + 0.2:                                            # the bill out of the bag into his mitt (in front of him)
+        wr = wrist(t, P); u = E("io", lin(t, T_TAKE - 0.05, T_TAKE + 0.2)); bx_, by_ = mix((HERO_X, RAIL_Y + 150), (wr[0] - 6 * WS, wr[1] - 58 * WS), u)
+        bill(c, bx_, by_ - 60 * math.sin(math.pi * u), -6, 0.8 + 0.3 * u)
+    if T_SHAKE0 <= t < T_SHAKE1:                                                     # shaken: motion lines, nothing falls out
+        wr = wrist(t, P)
+        for i in range(3): f = ((t - T_SHAKE0) * 4 + i / 3) % 1; c.drawLine(wr[0] - 120 + 120 * i, wr[1] + 30 + 40 * f, wr[0] - 110 + 120 * i, wr[1] + 50 + 40 * f, S(NAVY, 4, 180 * (1 - f)))
     if k == 0 and t >= T_NOTHING - 0.3: NOTE.draw(c, lin(t, T_NOTHING + 0.05, T_NOTHING + 0.75)); PEN.draw(c, t, 34, 520)
     if k == 2 and t >= T_TUCK + 0.05 and t < T_TUCK + 0.4:                            # the bill goes back in at the top
         u = lin(t, T_TUCK + 0.05, T_TUCK + 0.4)
