@@ -1,0 +1,1533 @@
+{
+ "part": "tax_refund/short3",
+ "phases": {
+  "voice": {
+   "inputs": {
+    "episodes/tax_refund/short3/script.json": "00c56e33546e1433d254b495295c40e8",
+    "waltkit/voice.py": "0637417ddc1e1222ed0887a50bf81f79",
+    "models/kokoro-v1.0.onnx": "9579b435abd94a5af3d00d3cd39df548",
+    "models/voices-v1.0.bin": "29895103243c07818862043c051e1db0",
+    "env.name": "cloud",
+    "env.kokoro-onnx": "0.6.1",
+    "env.onnxruntime": "1.29.0",
+    "env.numpy": "2.5.3",
+    "env.praat-parselmouth": "0.4.7",
+    "env.soundfile": "0.14.0"
+   },
+   "outputs": {
+    "voice.wav": "34c63d8b9dacc9425fb73bf4f9785944",
+    "cues.est.json": "f0d5285179be23e0fc312f84d0e8156f"
+   },
+   "seconds": 14.8,
+   "at": "2026-12-17 18:01:36"
+  },
+  "align": {
+   "inputs": {
+    "episodes/tax_refund/short3/part.json": "edde233fd2dc7b19378e919913d749c3",
+    "waltkit/align.py": "5f29a56ba03e6c9f255bb3ff74db59db",
+    "build/tax_refund/short3/voice.wav": "34c63d8b9dacc9425fb73bf4f9785944",
+    "build/tax_refund/short3/cues.est.json": "f0d5285179be23e0fc312f84d0e8156f",
+    "env.name": "cloud",
+    "env.ffmpeg": "6.1.1-3ubuntu5",
+    "env.pocketsphinx": "5.1.1"
+   },
+   "outputs": {
+    "cues.json": "a1b6a81ada67d7aa5702bcccb87e6bf7"
+   },
+   "seconds": 5.3,
+   "at": "2026-12-17 18:01:42"
+  },
+  "events": {
+   "inputs": {
+    "episodes/tax_refund/short3/part.json": "edde233fd2dc7b19378e919913d749c3",
+    "episodes/tax_refund/short3/scenes.py": "a6fe531e5ac6e7c8e87a5a3f62765b54",
+    "episodes/tax_refund/short3/script.json": "00c56e33546e1433d254b495295c40e8",
+    "episodes/tax_refund/__init__.py": "d41d8cd98f00b204e9800998ecf8427e",
+    "episodes/tax_refund/episode.json": "edc4a630899cbe7f8c70066609ccc5d1",
+    "episodes/tax_refund/props.py": "bcb2ebe2c7d9cf40f8b5671afb09d2f5",
+    "waltkit/__init__.py": "d171797d24f74a2e289986416dcaef2d",
+    "waltkit/anim.py": "42f30b97a498f48076a018e97356e1c7",
+    "waltkit/draw.py": "f5dc758d62c74b07b821bc6f14912130",
+    "waltkit/env.py": "72d97c1488177337a81c769ac01573d6",
+    "waltkit/film.py": "c2202364cde8791d1777fc357b58821c",
+    "waltkit/marks.py": "3b751a2587b44514faa046c61e9ec40a",
+    "waltkit/paths.py": "c35b5c0b44c13d704c871a084ecf4684",
+    "waltkit/rig.py": "afb6d7f99a3f7c0eb20fbc8bc4c2c2db",
+    "waltkit/rig2.py": "01e08e094e538bd7b66cc7f1e247af45",
+    "waltkit/scene.py": "fb34bc90e61bb082a2fa49f512862b7f",
+    "waltkit/assets/fonts/Caveat[wght].ttf": "ccf2f844ded8bfd50efbed532a60d068",
+    "waltkit/assets/fonts/Lora-Italic-Variable.ttf": "0d467aed03479d0751e65ec040836bfd",
+    "waltkit/assets/fonts/Lora-Variable.ttf": "e71368f221227338edf6af09034a5062",
+    "waltkit/assets/fonts/Montserrat[wght].ttf": "ef2306ad45ba56fcc5c30ea7d9f0ddab",
+    "waltkit/assets/fonts/OFL-Montserrat.txt": "2fdec60339ef243dcaca42a0c7bce717",
+    "waltkit/assets/fonts/SpecialElite-Regular.ttf": "380c56cefb3c2b2e0b42668dda82f233",
+    "build/tax_refund/short3/cues.json": "a1b6a81ada67d7aa5702bcccb87e6bf7",
+    "waltkit/facts/__init__.py": "a72aa3751906b3e2276fc583e6790939",
+    "waltkit/props/__init__.py": "06140458841df07186c54701bb46a010",
+    "waltkit/props/pencil.py": "858306cbf91a066749b7d52b3306c482",
+    "env:FPS": "60",
+    "env:HANDS": "mitt",
+    "env:FONTS": null,
+    "env:CUES": null,
+    "env:SCRIPT": null,
+    "facts": {
+     "figures": {
+      "avg_refund": [
+       3366.0,
+       "$",
+       "irs-season",
+       null,
+       [
+        [
+         -2,
+         3400
+        ]
+       ]
+      ],
+      "refunds_n": [
+       110802000.0,
+       "n",
+       "irs-season",
+       null,
+       []
+      ],
+      "gross": [
+       1232.0,
+       "$",
+       "bls-wkyeng",
+       null,
+       []
+      ],
+      "health_mo": [
+       170.98,
+       "$",
+       "bls-premiums",
+       null,
+       []
+      ],
+      "w1g": [
+       8600.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "std_a": [
+       19900.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "std_b": [
+       57900.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "std_c": [
+       1240.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "cb_a": [
+       33250.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "cb_b": [
+       60900.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "cb_c": [
+       2900.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "supp_rate": [
+       0.22,
+       "%",
+       "irs-p15-2026",
+       null,
+       []
+      ],
+      "eitc_max": [
+       8231.0,
+       "$",
+       "irs-eitc",
+       null,
+       [
+        [
+         -3,
+         8000
+        ]
+       ]
+      ],
+      "refund_days": [
+       21.0,
+       "n",
+       "irs-ir-2025-94",
+       null,
+       []
+      ],
+      "avg_feb6": [
+       2290.0,
+       "$",
+       "irs-stats-0206",
+       null,
+       []
+      ],
+      "avg_feb20": [
+       3804.0,
+       "$",
+       "irs-stats-0220",
+       null,
+       []
+      ],
+      "std_ded": [
+       16100.0,
+       "$",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "b10": [
+       12400.0,
+       "$",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "b12_top": [
+       50400.0,
+       "$",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "b22_top": [
+       105700.0,
+       "$",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "r10": [
+       0.1,
+       "%",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "r12": [
+       0.12,
+       "%",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "r22": [
+       0.22,
+       "%",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "r24": [
+       0.24,
+       "%",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "weeks": [
+       52.0,
+       "n",
+       null,
+       null,
+       []
+      ],
+      "months": [
+       12.0,
+       "n",
+       null,
+       null,
+       []
+      ],
+      "k401_rate": [
+       0.05,
+       "%",
+       null,
+       null,
+       []
+      ],
+      "bonus": [
+       2000.0,
+       "$",
+       null,
+       null,
+       []
+      ],
+      "k401": [
+       61.6,
+       "$",
+       null,
+       "k401_rate \u00d7 gross",
+       []
+      ],
+      "health": [
+       39.46,
+       "$",
+       null,
+       "health_mo \u00d7 months \u00f7 weeks",
+       []
+      ],
+      "box1": [
+       58808.88,
+       "$",
+       null,
+       "(gross \u2212 k401 \u2212 health) \u00d7 weeks",
+       []
+      ],
+      "wh_std_yr": [
+       4877.07,
+       "$",
+       null,
+       "std_c + 12% \u00d7 (box1 \u2212 w1g \u2212 std_a)",
+       []
+      ],
+      "wh_std": [
+       93.79,
+       "$",
+       null,
+       "wh_std_yr \u00f7 weeks",
+       [
+        [
+         0,
+         94
+        ]
+       ]
+      ],
+      "wh_cb_yr": [
+       8522.95,
+       "$",
+       null,
+       "cb_c + 22% \u00d7 (box1 \u2212 cb_a)",
+       []
+      ],
+      "wh_cb": [
+       163.9,
+       "$",
+       null,
+       "wh_cb_yr \u00f7 weeks",
+       [
+        [
+         0,
+         164
+        ]
+       ]
+      ],
+      "extra_wk": [
+       70.11,
+       "$",
+       null,
+       "wh_cb \u2212 wh_std",
+       [
+        [
+         0,
+         70
+        ]
+       ]
+      ],
+      "extra_yr": [
+       3645.72,
+       "$",
+       null,
+       "extra_wk \u00d7 weeks",
+       [
+        [
+         50,
+         3650
+        ]
+       ]
+      ],
+      "paid_wages": [
+       8522.8,
+       "$",
+       null,
+       "wh_cb \u00d7 weeks",
+       []
+      ],
+      "bonus_wh": [
+       440.0,
+       "$",
+       null,
+       "supp_rate \u00d7 bonus",
+       []
+      ],
+      "paid_in": [
+       8962.8,
+       "$",
+       null,
+       "paid_wages + bonus_wh",
+       [
+        [
+         50,
+         8950
+        ]
+       ]
+      ],
+      "taxable": [
+       44708.88,
+       "$",
+       null,
+       "box1 + bonus \u2212 std_ded",
+       []
+      ],
+      "tax": [
+       5117.07,
+       "$",
+       null,
+       "10% \u00d7 b10 + 12% \u00d7 (taxable \u2212 b10)",
+       [
+        [
+         50,
+         5100
+        ]
+       ]
+      ],
+      "refund": [
+       3845.73,
+       "$",
+       null,
+       "paid_in \u2212 tax",
+       [
+        [
+         50,
+         3850
+        ]
+       ]
+      ],
+      "tax_nobonus": [
+       4877.07,
+       "$",
+       null,
+       "10% \u00d7 b10 + 12% \u00d7 (box1 \u2212 std_ded \u2212 b10)",
+       []
+      ],
+      "bonus_tax": [
+       240.0,
+       "$",
+       null,
+       "tax \u2212 tax_nobonus",
+       []
+      ],
+      "bonus_over": [
+       200.0,
+       "$",
+       null,
+       "bonus_wh \u2212 bonus_tax",
+       [
+        [
+         0,
+         200
+        ]
+       ]
+      ],
+      "wh_std_52": [
+       4877.08,
+       "$",
+       null,
+       "wh_std \u00d7 weeks",
+       []
+      ],
+      "int_days": [
+       45.0,
+       "n",
+       "irs-interest",
+       null,
+       [
+        [
+         0,
+         45
+        ]
+       ]
+      ],
+      "claim_years": [
+       3.0,
+       "n",
+       "irs-claim",
+       null,
+       [
+        [
+         0,
+         3
+        ]
+       ]
+      ],
+      "away_days": [
+       413.0,
+       "n",
+       null,
+       null,
+       []
+      ],
+      "days_yr": [
+       365.25,
+       "n",
+       null,
+       null,
+       []
+      ],
+      "away_mo": [
+       13.57,
+       "n",
+       null,
+       "away_days \u00d7 months \u00f7 days_yr",
+       [
+        [
+         0,
+         14
+        ]
+       ]
+      ],
+      "cb_over": [
+       3645.73,
+       "$",
+       null,
+       "paid_wages \u2212 tax_nobonus",
+       [
+        [
+         50,
+         3650
+        ]
+       ]
+      ],
+      "w1g_27": [
+       8600.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "std27_a": [
+       20800.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "std27_b": [
+       60025.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "std27_c": [
+       1280.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "cb27_a": [
+       34313.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "cb27_b": [
+       62863.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "cb27_c": [
+       2993.5,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "std_ded_27": [
+       16600.0,
+       "$",
+       "irs-ir-2026-133",
+       null,
+       []
+      ],
+      "b10_27": [
+       12800.0,
+       "$",
+       "irs-ir-2026-133",
+       null,
+       []
+      ],
+      "b12_top_27": [
+       52025.0,
+       "$",
+       "irs-ir-2026-133",
+       null,
+       []
+      ],
+      "wh_std_27_yr": [
+       4809.07,
+       "$",
+       null,
+       "std27_c + 12% \u00d7 (box1 \u2212 w1g_27 \u2212 std27_a)",
+       []
+      ],
+      "wh_std_27": [
+       92.48,
+       "$",
+       null,
+       "wh_std_27_yr \u00f7 weeks",
+       []
+      ],
+      "wh_cb_27_yr": [
+       8382.59,
+       "$",
+       null,
+       "cb27_c + 22% \u00d7 (box1 \u2212 cb27_a)",
+       []
+      ],
+      "wh_cb_27": [
+       161.2,
+       "$",
+       null,
+       "wh_cb_27_yr \u00f7 weeks",
+       []
+      ],
+      "extra_27": [
+       68.72,
+       "$",
+       null,
+       "wh_cb_27 \u2212 wh_std_27",
+       []
+      ],
+      "tax_27": [
+       4809.07,
+       "$",
+       null,
+       "10% \u00d7 b10_27 + 12% \u00d7 (box1 \u2212 std_ded_27 \u2212 b10_27)",
+       []
+      ],
+      "fridays_27": [
+       8.0,
+       "n",
+       null,
+       null,
+       []
+      ]
+     },
+     "sources": {
+      "irs-season": [
+       "IRS filing season statistics, Oct 16, 2026",
+       "IRS \u00b7 filing season statistics \u00b7 Oct 16, 2026"
+      ],
+      "irs-f1040-2026": [
+       "IRS Form 1040 (2026)",
+       "IRS \u00b7 Form 1040 (2026)"
+      ],
+      "irs-fw2-2026": [
+       "IRS Form W-2 (2026)",
+       "IRS \u00b7 Form W-2 (2026)"
+      ],
+      "irs-p15t-2026": [
+       "IRS Pub. 15-T (2026)",
+       "IRS \u00b7 Pub. 15-T (2026)"
+      ],
+      "irs-fw4": [
+       "IRS Form W-4, Step 2(c)",
+       "IRS \u00b7 Form W-4 (2024, 2026), Step 2(c)"
+      ],
+      "irs-w4-faq": [
+       "IRS FAQs on Form W-4",
+       "IRS \u00b7 FAQs on Form W-4"
+      ],
+      "irs-p15-2026": [
+       "IRS Pub. 15 (2026)",
+       "IRS \u00b7 Pub. 15 (2026)"
+      ],
+      "irs-ir-2025-103": [
+       "IRS IR-2025-103",
+       "IRS \u00b7 IR-2025-103 \u00b7 tax year 2026"
+      ],
+      "irs-refundable": [
+       "IRS, Refundable tax credits",
+       "IRS \u00b7 Refundable tax credits"
+      ],
+      "irs-eitc": [
+       "IRS EITC tables, tax year 2026",
+       "IRS \u00b7 EITC tables \u00b7 tax year 2026"
+      ],
+      "irs-wmr": [
+       "IRS, Where's My Refund?",
+       "IRS \u00b7 Where's My Refund?"
+      ],
+      "irs-ir-2025-94": [
+       "IRS IR-2025-94",
+       "IRS \u00b7 IR-2025-94 \u00b7 refunds by direct deposit"
+      ],
+      "irs-ir-2026-43": [
+       "IRS IR-2026-43",
+       "IRS \u00b7 IR-2026-43 \u00b7 2026 filing season"
+      ],
+      "bls-wkyeng": [
+       "BLS USDL-26-1604",
+       "BLS \u00b7 USDL-26-1604 \u00b7 median, full-time, Q3 2026"
+      ],
+      "bls-premiums": [
+       "BLS, Mar 2026",
+       "BLS \u00b7 medical care premiums, March 2026"
+      ],
+      "irs-path": [
+       "IRS, refunds with the EITC or ACTC",
+       "IRS \u00b7 refunds that claim the EITC or ACTC"
+      ],
+      "irs-stats-0206": [
+       "IRS filing season statistics, Feb 6, 2026",
+       "IRS \u00b7 filing season statistics \u00b7 Feb 6, 2026"
+      ],
+      "irs-stats-0220": [
+       "IRS filing season statistics, Feb 20, 2026",
+       "IRS \u00b7 filing season statistics \u00b7 Feb 20, 2026"
+      ],
+      "irs-tc203": [
+       "IRS Topic 203",
+       "IRS \u00b7 Topic 203 \u00b7 reduced refund"
+      ],
+      "bfs-top": [
+       "Fiscal Service, Treasury Offset Program",
+       "U.S. Treasury \u00b7 Fiscal Service \u00b7 Treasury Offset Program"
+      ],
+      "irs-interest": [
+       "IRS, Interest on refunds",
+       "IRS \u00b7 interest on refunds"
+      ],
+      "usc-6611": [
+       "26 U.S.C. \u00a7 6611(e)",
+       "26 U.S.C. \u00a7 6611(e) \u00b7 interest on refunds"
+      ],
+      "irs-claim": [
+       "IRS, Time you can claim a refund",
+       "IRS \u00b7 time you can claim a credit or refund"
+      ],
+      "irs-ir-2026-37": [
+       "IRS IR-2026-37",
+       "IRS \u00b7 IR-2026-37 \u00b7 unclaimed refunds"
+      ],
+      "irs-p15t-2027": [
+       "IRS Pub. 15-T (2027)",
+       "IRS \u00b7 Pub. 15-T (2027)"
+      ],
+      "irs-ir-2026-133": [
+       "IRS IR-2026-133",
+       "IRS \u00b7 IR-2026-133 \u00b7 tax year 2027"
+      ]
+     }
+    },
+    "env.name": "cloud"
+   },
+   "outputs": {
+    "events.json": "17b2aaf9c104430b6d14b3d098ffb600"
+   },
+   "seconds": 0.2,
+   "at": "2026-12-17 18:08:59"
+  },
+  "sound": {
+   "inputs": {
+    "build/tax_refund/short3/voice.wav": "34c63d8b9dacc9425fb73bf4f9785944",
+    "build/tax_refund/short3/events.json": "17b2aaf9c104430b6d14b3d098ffb600",
+    "waltkit/sound.py": "48e5dae74ae60decd9dc46f4b85f16fb",
+    "env.name": "cloud",
+    "env.ffmpeg": "6.1.1-3ubuntu5",
+    "env.numpy": "2.5.3",
+    "env.soundfile": "0.14.0"
+   },
+   "outputs": {
+    "out/mix.wav": "1408892e8dc8b851306e071feb9ff5de"
+   },
+   "seconds": 2.5,
+   "at": "2026-12-17 18:03:48"
+  },
+  "render": {
+   "inputs": {
+    "episodes/tax_refund/short3/part.json": "edde233fd2dc7b19378e919913d749c3",
+    "episodes/tax_refund/short3/scenes.py": "a6fe531e5ac6e7c8e87a5a3f62765b54",
+    "episodes/tax_refund/short3/script.json": "00c56e33546e1433d254b495295c40e8",
+    "episodes/tax_refund/__init__.py": "d41d8cd98f00b204e9800998ecf8427e",
+    "episodes/tax_refund/episode.json": "edc4a630899cbe7f8c70066609ccc5d1",
+    "episodes/tax_refund/props.py": "bcb2ebe2c7d9cf40f8b5671afb09d2f5",
+    "waltkit/__init__.py": "d171797d24f74a2e289986416dcaef2d",
+    "waltkit/anim.py": "42f30b97a498f48076a018e97356e1c7",
+    "waltkit/draw.py": "f5dc758d62c74b07b821bc6f14912130",
+    "waltkit/env.py": "72d97c1488177337a81c769ac01573d6",
+    "waltkit/film.py": "c2202364cde8791d1777fc357b58821c",
+    "waltkit/marks.py": "3b751a2587b44514faa046c61e9ec40a",
+    "waltkit/paths.py": "c35b5c0b44c13d704c871a084ecf4684",
+    "waltkit/rig.py": "afb6d7f99a3f7c0eb20fbc8bc4c2c2db",
+    "waltkit/rig2.py": "01e08e094e538bd7b66cc7f1e247af45",
+    "waltkit/scene.py": "fb34bc90e61bb082a2fa49f512862b7f",
+    "waltkit/assets/fonts/Caveat[wght].ttf": "ccf2f844ded8bfd50efbed532a60d068",
+    "waltkit/assets/fonts/Lora-Italic-Variable.ttf": "0d467aed03479d0751e65ec040836bfd",
+    "waltkit/assets/fonts/Lora-Variable.ttf": "e71368f221227338edf6af09034a5062",
+    "waltkit/assets/fonts/Montserrat[wght].ttf": "ef2306ad45ba56fcc5c30ea7d9f0ddab",
+    "waltkit/assets/fonts/OFL-Montserrat.txt": "2fdec60339ef243dcaca42a0c7bce717",
+    "waltkit/assets/fonts/SpecialElite-Regular.ttf": "380c56cefb3c2b2e0b42668dda82f233",
+    "build/tax_refund/short3/cues.json": "a1b6a81ada67d7aa5702bcccb87e6bf7",
+    "waltkit/facts/__init__.py": "a72aa3751906b3e2276fc583e6790939",
+    "waltkit/props/__init__.py": "06140458841df07186c54701bb46a010",
+    "waltkit/props/pencil.py": "858306cbf91a066749b7d52b3306c482",
+    "env:FPS": "60",
+    "env:HANDS": "mitt",
+    "env:FONTS": null,
+    "env:CUES": null,
+    "env:SCRIPT": null,
+    "facts": {
+     "figures": {
+      "avg_refund": [
+       3366.0,
+       "$",
+       "irs-season",
+       null,
+       [
+        [
+         -2,
+         3400
+        ]
+       ]
+      ],
+      "refunds_n": [
+       110802000.0,
+       "n",
+       "irs-season",
+       null,
+       []
+      ],
+      "gross": [
+       1232.0,
+       "$",
+       "bls-wkyeng",
+       null,
+       []
+      ],
+      "health_mo": [
+       170.98,
+       "$",
+       "bls-premiums",
+       null,
+       []
+      ],
+      "w1g": [
+       8600.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "std_a": [
+       19900.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "std_b": [
+       57900.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "std_c": [
+       1240.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "cb_a": [
+       33250.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "cb_b": [
+       60900.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "cb_c": [
+       2900.0,
+       "$",
+       "irs-p15t-2026",
+       null,
+       []
+      ],
+      "supp_rate": [
+       0.22,
+       "%",
+       "irs-p15-2026",
+       null,
+       []
+      ],
+      "eitc_max": [
+       8231.0,
+       "$",
+       "irs-eitc",
+       null,
+       [
+        [
+         -3,
+         8000
+        ]
+       ]
+      ],
+      "refund_days": [
+       21.0,
+       "n",
+       "irs-ir-2025-94",
+       null,
+       []
+      ],
+      "avg_feb6": [
+       2290.0,
+       "$",
+       "irs-stats-0206",
+       null,
+       []
+      ],
+      "avg_feb20": [
+       3804.0,
+       "$",
+       "irs-stats-0220",
+       null,
+       []
+      ],
+      "std_ded": [
+       16100.0,
+       "$",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "b10": [
+       12400.0,
+       "$",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "b12_top": [
+       50400.0,
+       "$",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "b22_top": [
+       105700.0,
+       "$",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "r10": [
+       0.1,
+       "%",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "r12": [
+       0.12,
+       "%",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "r22": [
+       0.22,
+       "%",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "r24": [
+       0.24,
+       "%",
+       "irs-ir-2025-103",
+       null,
+       []
+      ],
+      "weeks": [
+       52.0,
+       "n",
+       null,
+       null,
+       []
+      ],
+      "months": [
+       12.0,
+       "n",
+       null,
+       null,
+       []
+      ],
+      "k401_rate": [
+       0.05,
+       "%",
+       null,
+       null,
+       []
+      ],
+      "bonus": [
+       2000.0,
+       "$",
+       null,
+       null,
+       []
+      ],
+      "k401": [
+       61.6,
+       "$",
+       null,
+       "k401_rate \u00d7 gross",
+       []
+      ],
+      "health": [
+       39.46,
+       "$",
+       null,
+       "health_mo \u00d7 months \u00f7 weeks",
+       []
+      ],
+      "box1": [
+       58808.88,
+       "$",
+       null,
+       "(gross \u2212 k401 \u2212 health) \u00d7 weeks",
+       []
+      ],
+      "wh_std_yr": [
+       4877.07,
+       "$",
+       null,
+       "std_c + 12% \u00d7 (box1 \u2212 w1g \u2212 std_a)",
+       []
+      ],
+      "wh_std": [
+       93.79,
+       "$",
+       null,
+       "wh_std_yr \u00f7 weeks",
+       [
+        [
+         0,
+         94
+        ]
+       ]
+      ],
+      "wh_cb_yr": [
+       8522.95,
+       "$",
+       null,
+       "cb_c + 22% \u00d7 (box1 \u2212 cb_a)",
+       []
+      ],
+      "wh_cb": [
+       163.9,
+       "$",
+       null,
+       "wh_cb_yr \u00f7 weeks",
+       [
+        [
+         0,
+         164
+        ]
+       ]
+      ],
+      "extra_wk": [
+       70.11,
+       "$",
+       null,
+       "wh_cb \u2212 wh_std",
+       [
+        [
+         0,
+         70
+        ]
+       ]
+      ],
+      "extra_yr": [
+       3645.72,
+       "$",
+       null,
+       "extra_wk \u00d7 weeks",
+       [
+        [
+         50,
+         3650
+        ]
+       ]
+      ],
+      "paid_wages": [
+       8522.8,
+       "$",
+       null,
+       "wh_cb \u00d7 weeks",
+       []
+      ],
+      "bonus_wh": [
+       440.0,
+       "$",
+       null,
+       "supp_rate \u00d7 bonus",
+       []
+      ],
+      "paid_in": [
+       8962.8,
+       "$",
+       null,
+       "paid_wages + bonus_wh",
+       [
+        [
+         50,
+         8950
+        ]
+       ]
+      ],
+      "taxable": [
+       44708.88,
+       "$",
+       null,
+       "box1 + bonus \u2212 std_ded",
+       []
+      ],
+      "tax": [
+       5117.07,
+       "$",
+       null,
+       "10% \u00d7 b10 + 12% \u00d7 (taxable \u2212 b10)",
+       [
+        [
+         50,
+         5100
+        ]
+       ]
+      ],
+      "refund": [
+       3845.73,
+       "$",
+       null,
+       "paid_in \u2212 tax",
+       [
+        [
+         50,
+         3850
+        ]
+       ]
+      ],
+      "tax_nobonus": [
+       4877.07,
+       "$",
+       null,
+       "10% \u00d7 b10 + 12% \u00d7 (box1 \u2212 std_ded \u2212 b10)",
+       []
+      ],
+      "bonus_tax": [
+       240.0,
+       "$",
+       null,
+       "tax \u2212 tax_nobonus",
+       []
+      ],
+      "bonus_over": [
+       200.0,
+       "$",
+       null,
+       "bonus_wh \u2212 bonus_tax",
+       [
+        [
+         0,
+         200
+        ]
+       ]
+      ],
+      "wh_std_52": [
+       4877.08,
+       "$",
+       null,
+       "wh_std \u00d7 weeks",
+       []
+      ],
+      "int_days": [
+       45.0,
+       "n",
+       "irs-interest",
+       null,
+       [
+        [
+         0,
+         45
+        ]
+       ]
+      ],
+      "claim_years": [
+       3.0,
+       "n",
+       "irs-claim",
+       null,
+       [
+        [
+         0,
+         3
+        ]
+       ]
+      ],
+      "away_days": [
+       413.0,
+       "n",
+       null,
+       null,
+       []
+      ],
+      "days_yr": [
+       365.25,
+       "n",
+       null,
+       null,
+       []
+      ],
+      "away_mo": [
+       13.57,
+       "n",
+       null,
+       "away_days \u00d7 months \u00f7 days_yr",
+       [
+        [
+         0,
+         14
+        ]
+       ]
+      ],
+      "cb_over": [
+       3645.73,
+       "$",
+       null,
+       "paid_wages \u2212 tax_nobonus",
+       [
+        [
+         50,
+         3650
+        ]
+       ]
+      ],
+      "w1g_27": [
+       8600.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "std27_a": [
+       20800.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "std27_b": [
+       60025.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "std27_c": [
+       1280.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "cb27_a": [
+       34313.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "cb27_b": [
+       62863.0,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "cb27_c": [
+       2993.5,
+       "$",
+       "irs-p15t-2027",
+       null,
+       []
+      ],
+      "std_ded_27": [
+       16600.0,
+       "$",
+       "irs-ir-2026-133",
+       null,
+       []
+      ],
+      "b10_27": [
+       12800.0,
+       "$",
+       "irs-ir-2026-133",
+       null,
+       []
+      ],
+      "b12_top_27": [
+       52025.0,
+       "$",
+       "irs-ir-2026-133",
+       null,
+       []
+      ],
+      "wh_std_27_yr": [
+       4809.07,
+       "$",
+       null,
+       "std27_c + 12% \u00d7 (box1 \u2212 w1g_27 \u2212 std27_a)",
+       []
+      ],
+      "wh_std_27": [
+       92.48,
+       "$",
+       null,
+       "wh_std_27_yr \u00f7 weeks",
+       []
+      ],
+      "wh_cb_27_yr": [
+       8382.59,
+       "$",
+       null,
+       "cb27_c + 22% \u00d7 (box1 \u2212 cb27_a)",
+       []
+      ],
+      "wh_cb_27": [
+       161.2,
+       "$",
+       null,
+       "wh_cb_27_yr \u00f7 weeks",
+       []
+      ],
+      "extra_27": [
+       68.72,
+       "$",
+       null,
+       "wh_cb_27 \u2212 wh_std_27",
+       []
+      ],
+      "tax_27": [
+       4809.07,
+       "$",
+       null,
+       "10% \u00d7 b10_27 + 12% \u00d7 (box1 \u2212 std_ded_27 \u2212 b10_27)",
+       []
+      ],
+      "fridays_27": [
+       8.0,
+       "n",
+       null,
+       null,
+       []
+      ]
+     },
+     "sources": {
+      "irs-season": [
+       "IRS filing season statistics, Oct 16, 2026",
+       "IRS \u00b7 filing season statistics \u00b7 Oct 16, 2026"
+      ],
+      "irs-f1040-2026": [
+       "IRS Form 1040 (2026)",
+       "IRS \u00b7 Form 1040 (2026)"
+      ],
+      "irs-fw2-2026": [
+       "IRS Form W-2 (2026)",
+       "IRS \u00b7 Form W-2 (2026)"
+      ],
+      "irs-p15t-2026": [
+       "IRS Pub. 15-T (2026)",
+       "IRS \u00b7 Pub. 15-T (2026)"
+      ],
+      "irs-fw4": [
+       "IRS Form W-4, Step 2(c)",
+       "IRS \u00b7 Form W-4 (2024, 2026), Step 2(c)"
+      ],
+      "irs-w4-faq": [
+       "IRS FAQs on Form W-4",
+       "IRS \u00b7 FAQs on Form W-4"
+      ],
+      "irs-p15-2026": [
+       "IRS Pub. 15 (2026)",
+       "IRS \u00b7 Pub. 15 (2026)"
+      ],
+      "irs-ir-2025-103": [
+       "IRS IR-2025-103",
+       "IRS \u00b7 IR-2025-103 \u00b7 tax year 2026"
+      ],
+      "irs-refundable": [
+       "IRS, Refundable tax credits",
+       "IRS \u00b7 Refundable tax credits"
+      ],
+      "irs-eitc": [
+       "IRS EITC tables, tax year 2026",
+       "IRS \u00b7 EITC tables \u00b7 tax year 2026"
+      ],
+      "irs-wmr": [
+       "IRS, Where's My Refund?",
+       "IRS \u00b7 Where's My Refund?"
+      ],
+      "irs-ir-2025-94": [
+       "IRS IR-2025-94",
+       "IRS \u00b7 IR-2025-94 \u00b7 refunds by direct deposit"
+      ],
+      "irs-ir-2026-43": [
+       "IRS IR-2026-43",
+       "IRS \u00b7 IR-2026-43 \u00b7 2026 filing season"
+      ],
+      "bls-wkyeng": [
+       "BLS USDL-26-1604",
+       "BLS \u00b7 USDL-26-1604 \u00b7 median, full-time, Q3 2026"
+      ],
+      "bls-premiums": [
+       "BLS, Mar 2026",
+       "BLS \u00b7 medical care premiums, March 2026"
+      ],
+      "irs-path": [
+       "IRS, refunds with the EITC or ACTC",
+       "IRS \u00b7 refunds that claim the EITC or ACTC"
+      ],
+      "irs-stats-0206": [
+       "IRS filing season statistics, Feb 6, 2026",
+       "IRS \u00b7 filing season statistics \u00b7 Feb 6, 2026"
+      ],
+      "irs-stats-0220": [
+       "IRS filing season statistics, Feb 20, 2026",
+       "IRS \u00b7 filing season statistics \u00b7 Feb 20, 2026"
+      ],
+      "irs-tc203": [
+       "IRS Topic 203",
+       "IRS \u00b7 Topic 203 \u00b7 reduced refund"
+      ],
+      "bfs-top": [
+       "Fiscal Service, Treasury Offset Program",
+       "U.S. Treasury \u00b7 Fiscal Service \u00b7 Treasury Offset Program"
+      ],
+      "irs-interest": [
+       "IRS, Interest on refunds",
+       "IRS \u00b7 interest on refunds"
+      ],
+      "usc-6611": [
+       "26 U.S.C. \u00a7 6611(e)",
+       "26 U.S.C. \u00a7 6611(e) \u00b7 interest on refunds"
+      ],
+      "irs-claim": [
+       "IRS, Time you can claim a refund",
+       "IRS \u00b7 time you can claim a credit or refund"
+      ],
+      "irs-ir-2026-37": [
+       "IRS IR-2026-37",
+       "IRS \u00b7 IR-2026-37 \u00b7 unclaimed refunds"
+      ],
+      "irs-p15t-2027": [
+       "IRS Pub. 15-T (2027)",
+       "IRS \u00b7 Pub. 15-T (2027)"
+      ],
+      "irs-ir-2026-133": [
+       "IRS IR-2026-133",
+       "IRS \u00b7 IR-2026-133 \u00b7 tax year 2027"
+      ]
+     }
+    },
+    "pieces": 2,
+    "env.name": "cloud",
+    "env.ffmpeg": "6.1.1-3ubuntu5",
+    "env.x264_threads": "auto (4 cores)",
+    "env.skia-python": "144.1",
+    "env.numpy": "2.5.3"
+   },
+   "outputs": {
+    "out/c0.mp4": "d2453d0fec010aca15979114be449b98",
+    "out/c1.mp4": "dfe2e034e4d4638743153b6f8365f528"
+   },
+   "seconds": 120.9,
+   "at": "2026-12-17 18:11:00"
+  },
+  "concat": {
+   "inputs": {
+    "build/tax_refund/short3/out/c0.mp4": "d2453d0fec010aca15979114be449b98",
+    "build/tax_refund/short3/out/c1.mp4": "dfe2e034e4d4638743153b6f8365f528",
+    "env.name": "cloud",
+    "env.ffmpeg": "6.1.1-3ubuntu5"
+   },
+   "outputs": {
+    "out/pic.mp4": "77bfbdff47c53d4906453480032861c0"
+   },
+   "seconds": 0.6,
+   "at": "2026-12-17 18:11:01"
+  },
+  "mux": {
+   "inputs": {
+    "episodes/tax_refund/short3/part.json": "edde233fd2dc7b19378e919913d749c3",
+    "build/tax_refund/short3/out/pic.mp4": "77bfbdff47c53d4906453480032861c0",
+    "build/tax_refund/short3/out/mix.wav": "1408892e8dc8b851306e071feb9ff5de",
+    "env.name": "cloud",
+    "env.ffmpeg": "6.1.1-3ubuntu5"
+   },
+   "outputs": {
+    "out/walt-short-03-the-claim-counter.mp4": "cefe2bf739f5a94508bc7eb51b0f9b41"
+   },
+   "seconds": 2.4,
+   "at": "2026-12-17 18:11:04"
+  }
+ },
+ "frames": {
+  "key": "2f68ed7cc046fa63a77d6c36ed2f9354",
+  "n": 2102
+ },
+ "env": {
+  "name": "cloud",
+  "arch": "x86_64",
+  "cores": 4,
+  "os": "Ubuntu 24.04.5 LTS",
+  "ffmpeg": "6.1.1-3ubuntu5",
+  "x264_threads": "auto (4 cores)",
+  "python": "3.13.18",
+  "skia-python": "144.1",
+  "numpy": "2.5.3",
+  "kokoro-onnx": "0.6.1",
+  "onnxruntime": "1.29.0",
+  "soundfile": "0.14.0",
+  "praat-parselmouth": "0.4.7",
+  "pocketsphinx": "5.1.1"
+ },
+ "kit": "8ae49b4c56d4cbab08151eed461a9b92"
+}
