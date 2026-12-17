@@ -99,10 +99,10 @@ def table(c):
     c.drawOval(R(CX - CR - 36, CY + CH - 12, CX + CR + 36, CY + CH + 2 + (CR + 36) * KY * 2 - 30), F("#EDE6D6"))
     c.drawOval(R(CX - CR - 36, CY + CH - 12, CX + CR + 36, CY + CH + 2 + (CR + 36) * KY * 2 - 30), S(NAVY, 6))
 
-def flag(c, x, y, txt1, txt2, k, col=GOLD, fg=NAVY, flip=1.0):
+def flag(c, x, y, txt1, txt2, k, col=GOLD, fg=NAVY, flip=1.0, rot=0.0):
     """a toothpick flag stuck in the cake; flip 1 -> -1 turns it over (scale y through 0)"""
     if k <= 0: return
-    c.save(); c.translate(x, y); c.scale(k, k); c.drawLine(0, 0, 0, -170, S(NAVY, 9)); c.drawLine(0, 0, 0, -170, S("#E7D3A8", 4))
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k); c.drawLine(0, 0, 0, -170, S(NAVY, 9)); c.drawLine(0, 0, 0, -170, S("#E7D3A8", 4))
     c.save(); c.translate(0, -150); c.scale(1, abs(flip) + 1e-3)
     p = skia.Path(); p.moveTo(0, -46); p.lineTo(230, -46); p.lineTo(205, 0); p.lineTo(230, 46); p.lineTo(0, 46); p.close()
     c.drawPath(p, F(col)); c.drawPath(p, S(NAVY, 6))
@@ -154,11 +154,13 @@ def box1(t):
 ARM_BASE = (1260.0, 330.0)
 PK = Track(ARM_BASE, "pt")
 PK.to(0.35, (1010, 470), 0.35).to(TN + 0.35, ARM_BASE, 0.14, "in").to(TN + 0.95, (980, 520), 0.3).to(TY + 0.15, ARM_BASE, 0.14, "in")
-PK.to(TY + 0.75, (1000, 455), 0.3).to(TT - 0.1, ARM_BASE, 0.14, "in").to(TT + 0.55, (1020, 500), 0.3).to(TITLE_OUT - 0.05, ARM_BASE, 0.16, "in")
+TV = WT("c0", "vanish")
+PK.to(TY + 0.4, (1000, 455), 0.3).to(TV, ARM_BASE, 0.12, "in").to(TV + 0.55, (960, 540), 0.3).to(TT - 0.35, (1040, 470), 0.3).to(TT - 0.1, ARM_BASE, 0.14, "in")
+PK.to(TT + 0.4, (1020, 500), 0.3).to(TT + 0.95, (950, 560), 0.3).to(TT + 1.35, ARM_BASE, 0.14, "in").to(TT + 1.65, (990, 520), 0.25).to(TITLE_OUT - 0.05, ARM_BASE, 0.16, "in")
 def arm1(t):
     """(hand, blade tip) of payroll in scene 1, or None"""
     if t < TARM:
-        h = PK(t); return (h, (h[0] - 150, h[1] + 120)) if h[0] < ARM_BASE[0] - 5 else None
+        h = PK(t); h = (h[0] + 8 * math.sin(t * 7.0), h[1] + 6 * math.sin(t * 5.3)); return (h, (h[0] - 150, h[1] + 120)) if h[0] < ARM_BASE[0] - 12 else None
     hov = (CX + 220, CY - 300 + 8 * math.sin(t * 2.7))
     c1 = (CX + CR * math.cos(math.radians(A0)), CY + CR * KY * math.sin(math.radians(A0)))
     c2 = (CX + CR * math.cos(math.radians(A0 + A22)), CY + CR * KY * math.sin(math.radians(A0 + A22)))
@@ -183,9 +185,9 @@ WX = 215.0
 A = Actor("happy", (0.6, 0.1), (-196, -76), (196, -76))
 A.cut(0.0, "happy", (0.6, 0.15), 0.25, 0.0, (-196, -76), (230, -170))                # proud, a hand near his cake
 A.kick("sq", 0.0, 1.2).kick("lift", 0.0, -6)
-for tl, side in ((0.45, 1), (TN + 0.4, 1), (TY + 0.2, 1), (TT - 0.05, 1)):          # he turns to the arm each time it peeks; it ducks out
+for tl, side in ((0.45, 1), (TN + 0.4, 1), (TY + 0.2, 1), (TV + 0.05, 1), (TT - 0.05, 1), (TT + 1.4, 1)):          # he turns to the arm each time it peeks; it ducks out
     A.look.to(tl, (0.95, -0.7), 0.12, "out"); A.turn.to(tl + 0.05, 0.45, 0.3); A.face(tl, "surprised", 0.12)
-for tl in (0.95, TN + 0.75, TY + 0.6, TT + 0.25):
+for tl in (0.95, TN + 0.75, TY + 0.6, TV + 0.6, TT + 0.25, TT + 0.95):
     A.look.to(tl, (0.55, 0.25), 0.14, "out"); A.turn.to(tl + 0.05, 0.2, 0.3); A.face(tl, "think", 0.2)
 A.arms(TT + 0.3, (-230, -150), (250, -210), 0.3, "out")
 A.look.to(TITLE_OUT, (0.6, 0.2), 0.15, "out"); A.face(TITLE_OUT, "happy", 0.25)
@@ -204,6 +206,8 @@ WAVE = (TFLY + 0.25, CUT[1] - 0.05)
 # the return: Walt at the left of the counter, smaller
 A.cut(CUT[1], "neutral", (0.95, -0.4), 0.45, 0.0)
 A.look.to(TOUT, (0.85, 0.1), 0.14, "out"); A.face(TPLAIN, "think", 0.25)
+for tk_, lk_ in ((WT("c5", "return"), (0.9, -0.3)), (WT("c5", "sees"), (0.7, 0.2)), (WT("c5", "bonus"), (0.9, -0.5))):
+    A.kick("sq", tk_, 0.9).kick("lift", tk_, -7).kick("sway", tk_, 4); A.look.to(tk_, lk_, 0.12, "out")
 A.look.to(TKNIFE, (0.85, -0.6), 0.12, "out"); A.face(TCUTK, "surprised", 0.1); A.look.to(TCUTK + 0.05, (0.85, 0.15), 0.12, "out"); A.kick("sq", TCUTK, 0.8)
 A.face(TSTEP, "aha", 0.25); A.look.to(TKEEP, (0.95, -0.4), 0.12, "out"); A.face(TKEEP + 0.1, "neutral", 0.25)
 A.look.to(THOME, (0.6, 0.0), 0.1, "out"); A.face(THOME, "surprised", 0.12); A.arms(THOME, (-250, -400), (250, -400), 0.25, "back")
@@ -281,8 +285,9 @@ def s_return(c, t):
     if sc > 0 and t < THOME:                                                          # its flag: BONUS -> PAY
         fl = 1 - 2 * E("io", (t - TPLAIN + 0.1) / 0.3); fx, fy = RX + 95, RY - 10
         if t < TCUTK + 0.1 or True:
-            if fl >= 0: flag(c, fx, fy, "BONUS", None, min(1, out) * 0.9, GOLD, NAVY, fl)
-            else: flag(c, fx, fy, "PAY", None, 0.9, CREAM, NAVY, fl)
+            wig = 7 * math.sin(2 * math.pi * 1.6 * (t - TOUT)) * (1 - lin(t, TPLAIN + 0.4, TPLAIN + 0.8))
+            if fl >= 0: flag(c, fx, fy, "BONUS", None, min(1, out) * 0.9, GOLD, NAVY, fl, wig)
+            else: flag(c, fx, fy, "PAY", None, 0.9, CREAM, NAVY, fl, wig)
     if TKNIFE <= t < TCUTK + 0.6:                                                       # the 12% knife comes down along its line
         u = E("io", (t - TKNIFE) / (TCUTK - TKNIFE)); ua = E("in", (t - TCUTK - 0.2) / 0.4); am = math.radians(KN_ANG)
         rim = (RX + CR * RS * math.cos(am), RY + CR * RS * KY * math.sin(am)); lift = 300 * (1 - u) + 500 * ua
